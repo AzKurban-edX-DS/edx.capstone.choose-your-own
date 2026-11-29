@@ -254,37 +254,37 @@ stopifnot(dir.exists(dnn_mcc.tuner.scripts.dir))
 put_log("Root directory for the Basic DNN-Based model's scripts:
 %1", dnn_mcc.tuner.scripts.dir)
 
-###### Directories for CNN-Based Scripts ---------------------------------------
+###### Directories for CNN-based Scripts ---------------------------------------
 
 models.cnn_scripts.dir <- file.path(model_scripts.dir, "cnn")
 stopifnot(dir.exists(models.cnn_scripts.dir))
 
-put_log("Root directory for the `CNN-Based` model's scripts:
+put_log("Root directory for the `CNN-based` model's scripts:
 %1", models.cnn_scripts.dir)
 #---
 
 cnn_mcc.scripts.dir <- file.path(models.cnn_scripts.dir, "mcc")
 stopifnot(dir.exists(cnn_mcc.scripts.dir))
 
-put_log("Root directory for the `CNN-Based MCC` model's scripts:
+put_log("Root directory for the `CNN-based MCC` model's scripts:
 %1", cnn_mcc.scripts.dir)
 
 cnn_mcc.basic.scripts.dir <- file.path(cnn_mcc.scripts.dir, "basic")
 stopifnot(dir.exists(cnn_mcc.basic.scripts.dir))
 
-put_log("Root directory for the `CNN-Based Basic MCC` model's scripts:
+put_log("Root directory for the `CNN-based Basic MCC` model's scripts:
 %1", cnn_mcc.basic.scripts.dir)
 
 cnn_mcc.tuner.scripts.dir <- file.path(cnn_mcc.scripts.dir, "tuner")
 stopifnot(dir.exists(cnn_mcc.tuner.scripts.dir))
 
-put_log("Root directory for the `CNN-Based MCC` model tuner's scripts:
+put_log("Root directory for the `CNN-based MCC` model tuner's scripts:
 %1", cnn_mcc.tuner.scripts.dir)
 
 cnn_mcc.tuner.classes.scripts.dir <- file.path(cnn_mcc.tuner.scripts.dir, "classes")
 stopifnot(dir.exists(cnn_mcc.tuner.classes.scripts.dir))
 
-put_log("Root directory for the `CNN-Based MCC` model tuner-related subclass definitions:
+put_log("Root directory for the `CNN-based MCC` model tuner-related subclass definitions:
 %1", cnn_mcc.tuner.classes.scripts.dir)
 
 ### Data Directories -----------------------------------------------------------
@@ -407,7 +407,7 @@ if(!dir.exists(dnn_mcc.tuner.plots.dat.dir))
   dir.create(dnn_mcc.tuner.plots.dat.dir)
 
 
-###### Directories for CNN-Based Data -------------------------------------------
+###### Directories for CNN-based Data -------------------------------------------
 
 data.dl.cnn.dir <- file.path(dl.keras3.dir, "cnn")
 
@@ -531,9 +531,9 @@ tdnn_mcc.final.eval.script.path <- file.path(dnn_mcc.tuner.scripts.dir,
                                        "3.tdnn-mcc.final.eval.R")
 stopifnot(file.exists(tdnn_mcc.final.eval.script.path))
 
-### CNN-Based Scripts ----------------------------------------------------------
-#### CNN-Based MCC Scripts -----------------------------------------------------
-##### CNN-Based Basic (CNNB) MCC Scripts ----------------------------------------
+### CNN-based Scripts ----------------------------------------------------------
+#### CNN-based MCC Scripts -----------------------------------------------------
+##### CNN-based Basic (CNNB) MCC Scripts ----------------------------------------
 cnnb_mcc.script.path <- file.path(cnn_mcc.basic.scripts.dir, "1.cnnb-mcc.R")
 stopifnot(file.exists(cnnb_mcc.script.path))
 
@@ -541,7 +541,7 @@ cnnb_mcc.eval.script.path <- file.path(cnn_mcc.basic.scripts.dir,
                                             "2.cnnb-mcc.eval.R")
 stopifnot(file.exists(cnnb_mcc.eval.script.path))
 
-##### CNN-Based MCC Tuner-Related Scripts --------------------------------------
+##### CNN-based MCC Tuner-Related Scripts --------------------------------------
 
 cnn_mcc.arch_tuner.script.path <- file.path(cnn_mcc.tuner.scripts.dir, 
                                             "1.cnn-mcc.arch-tuner.R")
@@ -561,7 +561,7 @@ tcnn_mcc.final_test.script.path <-
 
 stopifnot(file.exists(tcnn_mcc.final_test.script.path))
 
-###### CNN-Based MCC Tuner-Related Subclasses Scripts --------------------------
+###### CNN-based MCC Tuner-Related Subclasses Scripts --------------------------
 
 cnn_mcc.hypermodel.script.path <- file.path(cnn_mcc.tuner.classes.scripts.dir, 
                                             "cnn-mcc.hyper-model.R")

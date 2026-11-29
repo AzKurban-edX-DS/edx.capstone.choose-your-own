@@ -15,8 +15,7 @@ stopifnot(file.exists(ds.flatten.split.file,
                       k1_8nn_pca.model.backup.path),
           exists("k_best.nn_pca.model.backup.path"))
 
-## Prepare Train Datasets ------------------------------------------------------
-
+## Load Flattened Training Set -------------------------------------------------
 
 start <- put_start_date()
 
@@ -99,6 +98,8 @@ put_end_date(start)
 put_log("The pre-trained Model has been loaded from the following file:
 %1", k1_8nn_pca.model.backup.path)
 
+acc.max.idx <- which.max(k1_8nn_pca.model$results$Accuracy)
+k1_8nn_pca.max_accuracy <- k1_8nn_pca.model$results$Accuracy[acc.max.idx]
 k1_8nn.best <- k1_8nn_pca.model$results$k[acc.max.idx]
 
 cl <- makeCluster(N_pcCores)
