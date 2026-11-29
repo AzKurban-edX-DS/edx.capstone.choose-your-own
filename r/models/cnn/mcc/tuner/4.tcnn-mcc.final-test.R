@@ -174,12 +174,12 @@ put_log("Saving the Multiclass Classifier model Evaluation Results...")
 saveRDS(tcnn_mcc.final.eval.result,
         file = tcnn_mcc.final.eval_result.file)
 
-put_log("The Evaluation Results data of the CNN-Based Multiclass Classifier Model 
+put_log("The Evaluation Results data of the CNN-based Multiclass Classifier Model 
 have been backed up to the following file:
 %1", tcnn_mcc.final.eval_result.file)
 
 cnn_mcc.final.accuracy <- mean(cnn.prediction.values.idx == targets.idx)
-put_log("CNN-Based Multiclass Classifier Model accuracy: %1", cnn_mcc.final.accuracy)
+put_log("CNN-based Multiclass Classifier Model accuracy: %1", cnn_mcc.final.accuracy)
 # 0.94872136387853
 metric <- metric_f1_score(average = 'macro', name = 'macro_f1', threshold = 0.5)
 
@@ -189,7 +189,7 @@ result
 # tf.Tensor(0.9201387, shape=(), dtype=float32)
 
 cnn_mcc.final.f1_macro <- result$numpy()
-put_log("CNN-Based Multiclass Classifier Model, Macro F1 Score: %1", 
+put_log("CNN-based Multiclass Classifier Model, Macro F1 Score: %1", 
         cnn_mcc.final.f1_macro)
 # 0.920138716697693
 

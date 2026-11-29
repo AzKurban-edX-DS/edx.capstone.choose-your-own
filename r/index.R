@@ -569,7 +569,7 @@ source(model_visualization.shared.script.path,
 
 log_close()
 
-### DNN-Based MCC Model Tuning -------------------------------------------------
+### DNN-Based MCC Model Tuner --------------------------------------------------
 
 stopifnot(file.exists(dnn_mcc.tuner.script.path,
                       tdnn_mcc.final.retrain.script.path,
@@ -735,7 +735,7 @@ log_close()
 ## CNN-based MCC Model ---------------------------------------------------------
 # Reference: https://tensorflow.rstudio.com/guides/keras/basics.html#callbacks
 
-### CNN-Based Basic MCC Model --------------------------------------------------
+### CNN-based Basic MCC Model --------------------------------------------------
 stopifnot(file.exists(cnnb_mcc.script.path,
                       cnnb_mcc.eval.script.path))
 
@@ -889,7 +889,7 @@ source(model_visualization.shared.script.path,
 
 log_close()
 
-### CNN-Based MCC Model Tuning -------------------------------------------------
+### CNN-based MCC Model Tuner --------------------------------------------------
 stopifnot(file.exists(cnn_mcc.arch_tuner.script.path,
                       cnn_mcc.lr_tuner.script.path,
                       tcnn_mcc.final.retrain.script.path,
@@ -986,10 +986,10 @@ stopifnot(file.exists(tcnn_mcc.final.file,
                       model_visualization.shared.script.path),
           exists("tcnn_mcc.final.plot_img.file"))
 
-put_log("Loading pre-trained Tuned CNN-Based MCC Final Model...")
+put_log("Loading pre-trained Tuned CNN-based MCC Final Model...")
 tcnn_mcc.final <- keras3::load_model(tcnn_mcc.final.file)
 
-put_log("The Tuned CNN-Based MCC Final Model has been loaded from the backup file:
+put_log("The Tuned CNN-based MCC Final Model has been loaded from the backup file:
 %1", tcnn_mcc.final.file)
 
 tcnn_mcc.final |> plot_keras_model(to_file = tcnn_mcc.final.plot_img.file,
@@ -997,10 +997,10 @@ tcnn_mcc.final |> plot_keras_model(to_file = tcnn_mcc.final.plot_img.file,
 # rm(tcnn_mcc.final)
 
 if(file.exists(tcnn_mcc.final.train_history.file)){
-  put_log("Loading the Tuned CNN-Based MCC Final Model Train History...")
+  put_log("Loading the Tuned CNN-based MCC Final Model Train History...")
   tcnn_mcc.final.train_history <- readRDS(tcnn_mcc.final.train_history.file)
   
-  put_log("The Tuned CNN-Based MCC Final Model Train History has been loaded 
+  put_log("The Tuned CNN-based MCC Final Model Train History has been loaded 
 from the following file:
 %1", tcnn_mcc.final.train_history.file)
   
@@ -1008,23 +1008,23 @@ from the following file:
   # rm(tcnn_mcc.final.train_history)
   
   best_metrics <- model.train_history.get_best_metrics(tcnn_mcc.final.train_history)
-  put_log("The best values of the Tuned CNN-Based MCC Final Model training result are as follows:
+  put_log("The best values of the Tuned CNN-based MCC Final Model training result are as follows:
 %1", capture.output(best_metrics))
 #  accuracy     f1_macro         loss val_accuracy val_f1_macro     val_loss 
 # 0.9406126    0.9207393    0.1823343    0.9454636    0.9272678    0.1663086 
 } else {
-  warning("The Tuned CNN-Based MCC Final Model History backup file does not exist:
+  warning("The Tuned CNN-based MCC Final Model History backup file does not exist:
 %1", tcnn_mcc.final.train_history.file)
 }
 
-put_log("Loading the Tuned CNN-Based MCC Final Model Evaluation Result object...")
+put_log("Loading the Tuned CNN-based MCC Final Model Evaluation Result object...")
 tcnn_mcc.final.eval.result <- readRDS(tcnn_mcc.final.eval_result.file)
 
-put_log("The Tuned CNN-Based MCC Final Model Evaluation Result object 
+put_log("The Tuned CNN-based MCC Final Model Evaluation Result object 
 has been loaded from the following file:
 %1", tcnn_mcc.final.eval_result.file)
 
-put_log("The Tuned CNN-Based MCC Final Model Evaluation Result metrics: 
+put_log("The Tuned CNN-based MCC Final Model Evaluation Result metrics: 
 %1", capture.output(c('accuracy' = tcnn_mcc.final.eval.result$accuracy,
                          'f1_macro' = tcnn_mcc.final.eval.result$f1_macro,
                          'loss' = tcnn_mcc.final.eval.result$loss)))
@@ -1043,7 +1043,7 @@ tblResults.tcnn <- tblResults.cnnb_f1 |>
                             acc_value = tcnn_mcc.final.eval.result$accuracy,
                             loss = tcnn_mcc.final.eval.result$loss,
                             f1_macro = tcnn_mcc.final.eval.result$f1_macro,
-                            comment = "Fine-Tuned CNN-Based MCC")
+                            comment = "Fine-Tuned CNN-based MCC")
 
 tblResults_F1Macro.kable(tblResults.tcnn)
 

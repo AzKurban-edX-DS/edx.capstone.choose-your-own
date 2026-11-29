@@ -11,9 +11,9 @@ stopifnot(exists("cnn_mcc.tuner.dir"),
 start <- put_start_date()
 
 ## Load Input Datasets ---------------------------------------------------------
-put_log("Loading the 0.1/0.9 `x_train/x_test` Set for the CNN-Based Tuner...")
+put_log("Loading the 0.1/0.9 `x_train/x_test` Set for the CNN-based Tuner...")
 ds <- readRDS(ds.0.1train.tcnn_mcc.tuner)
-put_log("The 0.1/0.9 `x_train/x_test` Set for the CNN-Based Tuner 
+put_log("The 0.1/0.9 `x_train/x_test` Set for the CNN-based Tuner 
 has been loaded to the following file:
 %1", ds.0.1train.tcnn_mcc.tuner)
 

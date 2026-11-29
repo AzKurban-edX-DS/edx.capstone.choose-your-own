@@ -179,7 +179,7 @@ rm(y.test.groups)
 
 ### Cache the Train/Test Set for Reuse -----------------------------------------
 
-put_log("Saving the 0.1/0.9 `x_train/x_test` Set for the CNN-Based Tuner...")
+put_log("Saving the 0.1/0.9 `x_train/x_test` Set for the CNN-based Tuner...")
 saveRDS(list(train = list(x = x_train,
                           y = y_train),
              test = list(x = x_test,
@@ -187,7 +187,7 @@ saveRDS(list(train = list(x = x_train,
              ),
         file = ds.0.1train.tcnn_mcc.tuner)
 
-put_log("The 0.1/0.9 `x_train/x_test` Set for the CNN-Based Tuner 
+put_log("The 0.1/0.9 `x_train/x_test` Set for the CNN-based Tuner 
 has been cached to the following file:
 %1", ds.0.1train.tcnn_mcc.tuner)
 

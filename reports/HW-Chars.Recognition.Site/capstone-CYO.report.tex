@@ -173,7 +173,7 @@
 \makeatother
 \subtitle{edX HarvardX: PH125.9x - Data Science: Capstone}
 \author{Azamat Kurbanaev}
-\date{2026-11-28}
+\date{2026-11-29}
 
 \begin{document}
 \maketitle
@@ -240,17 +240,17 @@ The \textbf{\emph{DNN-Based}} models are as follows:
 \item
   \textbf{\emph{Dense Neural Network-Based Basic (DNNB) MCC Model:}} described in Section {[}DNN-Based Basic (DNNB) MCC Model{]};
 \item
-  \textbf{\emph{Tuned DNN-Based MCC Model:}} described in Section \hyperref[tuned-dnn-based-tdnn-mcc-model]{Tuned DNN-Based (TDNN) MCC Model}.
+  \textbf{\emph{Tuned DNN-Based MCC Model:}} described in Section {[}Tuned DNN-Based (TDNN) MCC Model{]}.
 \end{itemize}
 
-The last models we will build and explore, the \textbf{\emph{CNN-Based}} models, are as follows:
+The last models we will build and explore, the \textbf{\emph{CNN-based}} models, are as follows:
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{\emph{CNN-Based Basic MCC Model:}} described in Section {[}CNN-Based Basic (CNNB) MCC Model{]};
+  \textbf{\emph{CNN-based Basic MCC Model:}} described in Section {[}CNN-based Basic (CNNB) MCC Model{]};
 \item
-  \textbf{\emph{Tuned CNN-Based MCC Model:}} described in Section \hyperref[tuned-cnn-based-tcnn-mcc-model]{Tuned CNN-Based (TCNN) MCC Model}.
+  \textbf{\emph{Tuned CNN-based MCC Model:}} described in Section {[}Tuned CNN-based (TCNN) MCC Model{]}.
 \end{itemize}
 
 Finally, we will conduct a final test of the best model we have developed, using a specially designated dataset, and see what we will achieve.
@@ -328,12 +328,12 @@ Once the system environment is fully configured, if you have enough time to exec
 
 This script serves as a starting point for running the project execution pipeline that culminates in a \emph{PDF report}. It coordinates the process by sequentially executing two main R scripts, ensuring the script files exist, and outputs detailed execution logs to both the console and log files.
 
-The first script it launches, \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R}{index.R}, is the entry point to the project's execution pipeline and the main script that runs all the other execution scripts sequentially.
+The first script it launches, \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R}{index.R}, is the entry point to the project's execution pipeline and the main (\emph{orchestrator}) script that runs all the other execution scripts sequentially.
 
 The second (and last) script it runs, \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/__rmd.render.R}{\_\_rmd.render.R}, renders \emph{this Report}.
 
 \begin{warningblock}
-Some scripts may take a long time when executed on their first run. In particular, the longest run on the \emph{author's laptop} (for technical specifications, see \hyperref[appndx_c]{Appendix C}) was the first run of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/tuner/2.cnn-mcc.lr-tuner.R}{2.cnn-mcc.lr-tuner.R} script (for fine-tuning the \emph{CNN-based MCC} model) and took about \textbf{17 hours}.
+Some scripts may take a long time when executed on their first run. In particular, the longest run on the \emph{author's laptop} (for technical specifications, see \hyperref[appndx_c]{Appendix C}) was the first run of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/tuner/2.cnn-mcc.lr-tuner.R}{2.cnn-mcc.lr-tuner.R} script (for fine-tuning the \emph{CNN-based MCC} model) and took about \textbf{\textcolor{red}{17 hours}}.
 
 \end{warningblock}
 
@@ -346,9 +346,9 @@ The other long-running scripts are as follows:
   \begin{itemize}
   \tightlist
   \item
-    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/tuner/1.cnn-mcc.arch-tuner.R}{1.cnn-mcc.arch-tuner.R} (took more than \textbf{6 hours} on the author's laptop);
+    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/tuner/1.cnn-mcc.arch-tuner.R}{1.cnn-mcc.arch-tuner.R} (took more than \textbf{\textcolor{RedOrange}{6 hours}} on the author's laptop);
   \item
-    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/tuner/3.tcnn-mcc.final.retrain.R}{3.tcnn-mcc.final.retrain.R} (took around \textbf{6.5 hours});
+    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/tuner/3.tcnn-mcc.final.retrain.R}{3.tcnn-mcc.final.retrain.R} (took around \textbf{\textcolor{RedOrange}{6.5 hours}});
   \end{itemize}
 \item
   For tuning, retraining, and evaluating the best \emph{kNN+PCA MCC} model:
@@ -356,11 +356,11 @@ The other long-running scripts are as follows:
   \begin{itemize}
   \tightlist
   \item
-    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/3.knn\%2Bpca.best-eval.R}{3.knn+pca.best-eval.R} (took more than \textbf{2 hours});
+    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/3.knn\%2Bpca.best-eval.R}{3.knn+pca.best-eval.R} (took more than \textbf{\textcolor{BrickRed}{2 hours}});
   \item
-    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/2.knn\%2Bpca.re-train.best-k.R}{2.knn+pca.re-train.best-k.R} (took about \textbf{2 hours});
+    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/2.knn\%2Bpca.re-train.best-k.R}{2.knn+pca.re-train.best-k.R} (took about \textbf{\textcolor{BrickRed}{2 hours}});
   \item
-    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/1.knn\%2Bpca.build\%26tune.R}{1.knn+pca.build\&tune.R} (about \emph{half an hour}).
+    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/1.knn\%2Bpca.build\%26tune.R}{1.knn+pca.build\&tune.R} (about \emph{\textcolor{Brown}{half an hour}}).
   \end{itemize}
 \item
   For tuning and retraining the best \emph{Random Forest (RF) MCC} model:
@@ -368,9 +368,9 @@ The other long-running scripts are as follows:
   \begin{itemize}
   \tightlist
   \item
-    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R}{2.rf-retraining.best-par.R} (more than \textbf{1.5 hours}).
+    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R}{2.rf-retraining.best-par.R} (more than \textbf{\emph{\textcolor{BrickRed}{1.5 hours}}}).
   \item
-    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R}{1.rf-tuning.R} (more than \textbf{\emph{an hour}}).
+    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R}{1.rf-tuning.R} (more than \textbf{\emph{\textcolor{BrickRed}{an hour}}}).
   \end{itemize}
 \item
   For tuning the \emph{DNN-Based MCC} model:
@@ -378,7 +378,7 @@ The other long-running scripts are as follows:
   \begin{itemize}
   \tightlist
   \item
-    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/tuner/1.dnn-mcc.tuner.R}{1.dnn-mcc.tuner.R} (more than \emph{half an hour}).
+    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/tuner/1.dnn-mcc.tuner.R}{1.dnn-mcc.tuner.R} (more than \emph{\textcolor{Brown}{half an hour}}).
   \end{itemize}
 \end{itemize}
 
@@ -391,11 +391,11 @@ The other long-running scripts are as follows:
   \begin{itemize}
   \tightlist
   \item
-    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/ds.kaggle.download.R}{ds.kaggle.download.R} (about \textbf{\emph{an hour}}): downloads the \href{https://www.kaggle.com/datasets/vaibhao/handwritten-characters}{Kaggle} dataset;
+    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/ds.kaggle.download.R}{ds.kaggle.download.R} (about \textbf{\emph{\textcolor{BrickRed}{an hour}}}): downloads the \href{https://www.kaggle.com/datasets/vaibhao/handwritten-characters}{Kaggle} dataset;
   \item
-    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/load-raw-image-data.R}{load-raw-image-data.R} (for the \emph{Training Set}, around \emph{40 minutes}): loads into memory the \emph{raw image data} previously downloaded from \href{https://www.kaggle.com/datasets/vaibhao/handwritten-characters}{Kaggle}.
+    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/load-raw-image-data.R}{load-raw-image-data.R} (for the \emph{Training Set}, around \emph{\textcolor{Brown}{40 minutes}}): loads into memory the \emph{raw image data} previously downloaded from \href{https://www.kaggle.com/datasets/vaibhao/handwritten-characters}{Kaggle}.
   \item
-    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/raw-img.dat2std_bin.R}{raw-img.dat2std\_bin.R} (for the \emph{Training Set}, about \emph{half an hour}): prepares \emph{standardized binary} image data;
+    \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/raw-img.dat2std_bin.R}{raw-img.dat2std\_bin.R} (for the \emph{Training Set}, about \emph{\textcolor{Brown}{half an hour}}): prepares \emph{standardized binary} image data;
   \end{itemize}
 \end{itemize}
 
@@ -521,7 +521,7 @@ The \emph{DL models} are implemented in the following sections of the script:
   \item
     \emph{DNN-Based Basic (DNNB) MCC} implemented by the script subsection \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L383-L519}{DNN-Based Basic MCC Model} and described in subsection {[}DNN-Based Basic (DNNB) MCC Model{]};
   \item
-    \emph{Fine-Tuned DNN (TDNN) MCC} implemented by the script subsection \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L520-L667}{DNN-Based MCC Model Tuning} and described in subsection \hyperref[tuned-dnn-based-tdnn-mcc-model]{Tuned DNN-Based (TDNN) MCC Model}.
+    \emph{Fine-Tuned DNN (TDNN) MCC} implemented by the script subsection \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L520-L667}{DNN-Based MCC Model Tuning} and described in subsection {[}Tuned DNN-Based (TDNN) MCC Model{]}.
   \end{itemize}
 \item
   The \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L668-L1066}{CNN-based MCC Model} script section implements the \href{https://en.wikipedia.org/wiki/Convolutional_neural_network}{Couvolutional Neural Network (CNN)} architecture. The implementation, described in detail in the {[}Convolutional Neural Network Based (CNN) MCC Models{]} section of \emph{this Report}, includes the following two models:
@@ -529,9 +529,9 @@ The \emph{DL models} are implemented in the following sections of the script:
   \begin{itemize}
   \tightlist
   \item
-    \emph{CNN-Based Basic (CNNB) MCC} implemented by the script subsection \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L671-L812}{CNN-Based Basic MCC Model} and described in subsection {[}CNN-Based Basic (CNNB) MCC Model{]};
+    \emph{CNN-based Basic (CNNB) MCC} implemented by the script subsection \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L671-L812}{CNN-based Basic MCC Model} and described in subsection {[}CNN-based Basic (CNNB) MCC Model{]};
   \item
-    \emph{Fine-Tuned CNN (TCNN) MCC} implemented by the script subsection \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L813-L1066}{CNN-Based MCC Model Tuning} and described in subsection \hyperref[tuned-cnn-based-tcnn-mcc-model]{Tuned CNN-Based (TCNN) MCC Model}.
+    \emph{Fine-Tuned CNN (TCNN) MCC} implemented by the script subsection \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L813-L1066}{CNN-based MCC Model Tuning} and described in subsection {[}Tuned CNN-based (TCNN) MCC Model{]}.
   \end{itemize}
 \end{itemize}
 
@@ -554,9 +554,9 @@ This script is called from the following model-specific sections of the \href{ht
 \item
   At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L727}{line 727} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L642-L734}{The Best Model Evaluation Results Visualization} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L572-L734}{DNN-Based MCC Model Tuning} section;
 \item
-  At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L883}{line 883} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L793-L891}{Model Evaluation Results Visualization} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L738-L891}{CNN-Based Basic MCC Model} section;
+  At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L883}{line 883} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L793-L891}{Model Evaluation Results Visualization} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L738-L891}{CNN-based Basic MCC Model} section;
 \item
-  At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L1091}{line 1091} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L978-L1178}{Final Test Results Visualization} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L892-L1178}{CNN-Based MCC Model Tuning} section.
+  At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L1091}{line 1091} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L978-L1178}{Final Test Results Visualization} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L892-L1178}{CNN-based MCC Model Tuning} section.
 \end{itemize}
 
 As already mentioned at the beginning of the \hyperref[machine-learning-model-pipelines]{Machine Learning Model Pipelines} section, the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R}{model-visualization.shared.R} script visualizes the following metrics:
@@ -573,9 +573,9 @@ As already mentioned at the beginning of the \hyperref[machine-learning-model-pi
 
 \paragraph{\texorpdfstring{The \emph{Final Test} of the Best Model}{The Final Test of the Best Model}}\label{the-final-test-of-the-best-model}
 
-The latest model we developed (described below in section \hyperref[tuned-cnn-based-tcnn-mcc-model]{Tuned CNN-Based (TCNN) MCC Model}) achieves the highest accuracy (the metric is used to assess performance). So we apply the \emph{Final Test} to this model using the \href{https://www.kaggle.com/datasets/vaibhao/handwritten-characters?select=Validation}{Validation portion} of the \emph{Kaggle dataset}.
+The latest model we developed (described below in section {[}Tuned CNN-based (TCNN) MCC Model{]}) achieves the highest accuracy (the metric is used to assess performance). So we apply the \emph{Final Test} to this model using the \href{https://www.kaggle.com/datasets/vaibhao/handwritten-characters?select=Validation}{Validation portion} of the \emph{Kaggle dataset}.
 
-The \emph{Final Test} is performed by the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/tuner/4.tcnn-mcc.final-test.R}{4.tcnn-mcc.final-test.R} script invoked from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L885}{CNN-Based MCC Model Tuning / Run Scripts} section of the \emph{main script}. The {[}TCNN MCC: Final Test{]} section below provides the details.
+The \emph{Final Test} is performed by the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/tuner/4.tcnn-mcc.final-test.R}{4.tcnn-mcc.final-test.R} script invoked from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L885}{CNN-based MCC Model Tuning / Run Scripts} section of the \emph{orchestrator} script. The {[}TCNN MCC: Final Test{]} section below provides the details.
 
 \subparagraph{The Most Frequent Error Results Review}\label{the-most-frequent-error-results-review}
 
@@ -2613,10 +2613,10 @@ To implement the \emph{k-Nearest Neighbors (kNN)} algorithm, we use the \href{ht
 
 \subsubsection{Model Building and Tuning}\label{knn_pca_mcc.build}
 
-The \emph{kNN+PCA MCC Model Building and Tuning} feature is implemented by the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/1.knn\%2Bpca.build\%26tune.R}{1.knn+pca.build\&tune.R} script, which is conditionally \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L209}{called from the \emph{Main script}} (\href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R}{index.R}) during execution.
+The \emph{kNN+PCA MCC model-building and tuning} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/1.knn\%2Bpca.build\%26tune.R}{1.knn+pca.build\&tune.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L209}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L176-L291}{kNN+PCA MCC Model} section during execution, provided that the operation's cached result does not yet exist.
 
 \begin{noteblock}
-\emph{``Conditionally''} means that the \emph{Main script} calls the \emph{secondary script} only if the results of the \emph{secondary script} execution are not yet cached on disk; otherwise, it just loads the results from the cache.
+\emph{``Conditionally''} means that the \emph{orchestrator} script (\href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R}{index.R}) calls the \emph{pipeline stage (child) script} if and only if the results of the \emph{child script} execution are not yet cached on disk. Otherwise, it just loads the results from the cache.
 
 \end{noteblock}
 
@@ -2889,7 +2889,7 @@ The \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/m
 
 \subsubsection{\texorpdfstring{Retraining the \emph{Best Model}}{Retraining the Best Model}}\label{knn_pca_mcc.retraining_best}
 
-The identification and retraining of the \emph{best model} are performed using the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/2.knn\%2Bpca.re-train.best-k.R}{2.knn+pca.re-train.best-k.R} script, which the \emph{Main script} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L218}{invokes conditionally} during execution, provided that the cached result of the operation does not yet exist.
+The \emph{identification and retraining of the best KNN+PCA MCC model} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/2.knn\%2Bpca.re-train.best-k.R}{2.knn+pca.re-train.best-k.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L218}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L176-L291}{kNN+PCA MCC Model} section during execution, provided that the operation's cached result does not yet exist.
 
 \paragraph{\texorpdfstring{Prepare \emph{Training Set}}{Prepare Training Set}}\label{knn_pca_mcc.train_set.retrain}
 
@@ -2903,7 +2903,7 @@ The script section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-
 
 \subsubsection{\texorpdfstring{The \emph{Best Model} Evaluation}{The Best Model Evaluation}}\label{knn_pca_mcc.evaluation_best}
 
-The \emph{best model} evaluation is performed using the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/3.knn\%2Bpca.best-eval.R}{3.knn+pca.best-eval.R} script, which the \emph{Main script} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L227}{invokes conditionally} during execution, provided that the cached result of the operation does not yet exist.
+The \emph{KNN+PCA MCC best model evaluation} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/3.knn\%2Bpca.best-eval.R}{3.knn+pca.best-eval.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L227}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L176-L291}{kNN+PCA MCC Model} section during execution, provided that the operation's cached result does not yet exist.
 
 \paragraph{\texorpdfstring{Prepare \emph{Test Set}}{Prepare Test Set}}\label{knn_pca_mcc.eval.test_set}
 
@@ -2921,9 +2921,9 @@ The script section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-
 
 \subsubsection{Model Building and Tuning}\label{rf.build}
 
-The model building and tuning feature are implemented by the \href{}{.R} script, which the \emph{Main script} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L}{invokes conditionally} during execution, provided that the cached result of the operation does not yet exist.
+The \emph{RF MCC model-building and tuning} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R}{1.rf-tuning.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L328}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L292-L418}{Random Forest (RF) MCC Model} section during execution, provided that the operation's cached result does not yet exist.
 
-\paragraph{\texorpdfstring{Prepare \emph{Training Set}}{Prepare Training Set}}\label{rf.train_set.tuning}
+\paragraph{\texorpdfstring{Load \emph{Train} part of the \emph{Default Flattened Split Set}}{Load Train part of the Default Flattened Split Set}}\label{rf.train_set.tuning}
 
 \hfill\break
 
@@ -2933,9 +2933,9 @@ The model building and tuning feature are implemented by the \href{}{.R} script,
 
 \subsubsection{\texorpdfstring{Retraining the \emph{Best Model}}{Retraining the Best Model}}\label{rf.retraining_best}
 
-The identification and retraining of the \emph{best model} are performed using the \href{}{.R} script, which the \emph{Main script} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L}{invokes conditionally} during execution, provided that the cached result of the operation does not yet exist.
+The \emph{identification and retraining of the best RF MCC model} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R}{2.rf-retraining.best-par.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L337}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L292-L418}{Random Forest (RF) MCC Model} section during execution, provided that the operation's cached result does not yet exist.
 
-\paragraph{\texorpdfstring{Prepare \emph{Training Set}}{Prepare Training Set}}\label{rf.retrain.train_set}
+\paragraph{\texorpdfstring{Load \emph{Default Flattened Split Set}}{Load Default Flattened Split Set}}\label{rf.retrain.train_set}
 
 \hfill\break
 
@@ -2947,7 +2947,7 @@ The script section \href{}{Load Flattened Training Set} implements a feature tha
 
 \subsubsection{\texorpdfstring{The \emph{Best Model} Evaluation}{The Best Model Evaluation}}\label{rf.evaluation_best}
 
-The \emph{best model} evaluation is performed using the \href{}{.R} script, which the \emph{Main script} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L}{invokes conditionally} during execution, provided that the cached result of the operation does not yet exist.
+The \emph{RF MCC best model evaluation} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/.R}{.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L292-L418}{Random Forest (RF) MCC Model} section during execution, provided that the operation's cached result does not yet exist.
 
 \paragraph{\texorpdfstring{Prepare \emph{Test Set}}{Prepare Test Set}}\label{rf.eval.test_set}
 
@@ -2969,7 +2969,7 @@ The \emph{best model} evaluation is performed using the \href{}{.R} script, whic
 
 \hfill\break
 
-The model building feature are implemented by the \href{}{.R} script, which the \emph{Main script} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L}{invokes conditionally} during execution, provided that the cached result of the operation does not yet exist.
+The \emph{DNN-based Basic (DNNB) MCC model building} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R}{1.dnnb-mcc.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L456}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L420-L571}{DNN-Based Basic MCC Model} section during execution, provided that the operation's cached result does not yet exist.
 
 \subparagraph{\texorpdfstring{Prepare \emph{Training Set}}{Prepare Training Set}}\label{dnnb.train_set.tuning}
 
@@ -2983,6 +2983,8 @@ The model building feature are implemented by the \href{}{.R} script, which the 
 
 \hfill\break
 
+The \emph{DNNB MCC model evaluation} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/2.dnnb-mcc.eval.R}{2.dnnb-mcc.eval.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L464}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L420-L571}{DNN-Based Basic MCC Model} section during execution, provided that the operation's cached result does not yet exist.
+
 \subparagraph{\texorpdfstring{Prepare \emph{Test Set}}{Prepare Test Set}}\label{dnnb.eval.test_set}
 
 \hfill\break
@@ -2993,19 +2995,19 @@ The model building feature are implemented by the \href{}{.R} script, which the 
 
 \newpage
 
-\subsubsection{Tuned DNN-Based (TDNN) MCC Model}\label{tuned-dnn-based-tdnn-mcc-model}
+\subsubsection{DNN-Based MCC Model Tuner}\label{dnn-based-mcc-model-tuner}
 
-\paragraph{Model Building and Tuning}\label{tdnn.build}
+\paragraph{Model Tuner}\label{tdnn.build}
 
 \hfill\break
 
-The model building and tuning feature are implemented by the \href{}{.R} script, which the \emph{Main script} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L}{invokes conditionally} during execution, provided that the cached result of the operation does not yet exist.
+The \emph{DNN-based MCC model tuning} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/tuner/1.dnn-mcc.tuner.R}{1.dnn-mcc.tuner.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L618}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L572-L734}{DNN-Based MCC Model Tuner} section during execution, provided the operation's cached result does not yet exist.
 
 \subparagraph{\texorpdfstring{Prepare \emph{Training Set}}{Prepare Training Set}}\label{tdnn.train_set.tuning}
 
 \hfill\break
 
-\subparagraph{Model Tuning}\label{tdnn.tuning}
+\subparagraph{DNN-Based Model Tuning}\label{tdnn.tuning}
 
 \hfill\break
 
@@ -3013,7 +3015,7 @@ The model building and tuning feature are implemented by the \href{}{.R} script,
 
 \hfill\break
 
-The identification and retraining of the \emph{best model} are performed using the \href{}{.R} script, which the \emph{Main script} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L}{invokes conditionally} during execution, provided that the cached result of the operation does not yet exist.
+The \emph{identification and retraining of the best Tuned DNN-based (TDNN) MCC model} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/tuner/2.tdnn-mcc.final.retrain.R}{2.tdnn-mcc.final.retrain.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L626}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L572-L734}{DNN-Based MCC Model Tuner} section during execution, provided the operation's cached result does not yet exist.
 
 \subparagraph{\texorpdfstring{Prepare \emph{Training Set}}{Prepare Training Set}}\label{tdnn.retrain.train_set}
 
@@ -3027,7 +3029,7 @@ The identification and retraining of the \emph{best model} are performed using t
 
 \hfill\break
 
-The \emph{best model} evaluation is performed using the \href{}{.R} script, which the \emph{Main script} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L}{invokes conditionally} during execution, provided that the cached result of the operation does not yet exist.
+The \emph{TDNN MCC best model evaluation} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/tuner/3.tdnn-mcc.final.eval.R}{3.tdnn-mcc.final.eval.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L634}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L572-L734}{DNN-Based MCC Model Tuner} section during execution, provided the operation's cached result does not yet exist.
 
 \subparagraph{\texorpdfstring{Prepare \emph{Test Set}}{Prepare Test Set}}\label{tdnn.eval.test_set}
 
@@ -3041,11 +3043,11 @@ The \emph{best model} evaluation is performed using the \href{}{.R} script, whic
 
 \subsection{\texorpdfstring{Based on \emph{Convolutional Neural Network} (\emph{CNN}-Based) \emph{Multiclass Classifier (MCC)} Models}{Based on Convolutional Neural Network (CNN-Based) Multiclass Classifier (MCC) Models}}\label{based-on-convolutional-neural-network-cnn-based-multiclass-classifier-mcc-models}
 
-\subsubsection{\texorpdfstring{\emph{CNN-Based Basic (CNNB) MCC} Model}{CNN-Based Basic (CNNB) MCC Model}}\label{cnnb_model}
+\subsubsection{\texorpdfstring{\emph{CNN-based Basic (CNNB) MCC} Model}{CNN-based Basic (CNNB) MCC Model}}\label{cnnb_model}
 
 \paragraph{The Model Building}\label{cnnb.build}
 
-The model building feature are implemented by the \href{}{.R} script, which the \emph{Main script} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L}{invokes conditionally} during execution, provided that the cached result of the operation does not yet exist.
+The \emph{CNN-Based Basic (CNNB) MCC model building} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/1.cnnb-mcc.R}{1.cnnb-mcc.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L777}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L738-L891}{CNN-Based Basic MCC Model} section during execution, provided the operation's cached result does not yet exist.
 
 \subparagraph{\texorpdfstring{Prepare \emph{Training Set}}{Prepare Training Set}}\label{cnnb.train_set.tuning}
 
@@ -3057,6 +3059,8 @@ The model building feature are implemented by the \href{}{.R} script, which the 
 
 \paragraph{\texorpdfstring{The \emph{CNNB MCC} Model Evaluation}{The CNNB MCC Model Evaluation}}\label{cnnb.evaluation}
 
+The \emph{CNNB MCC model evaluation} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/2.cnnb-mcc.eval.R}{2.cnnb-mcc.eval.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L785}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L738-L891}{CNN-Based Basic MCC Model} section during execution, provided the operation's cached result does not yet exist.
+
 \subparagraph{\texorpdfstring{Prepare \emph{Test Set}}{Prepare Test Set}}\label{cnnb.eval.test_set}
 
 \hfill\break
@@ -3065,9 +3069,9 @@ The model building feature are implemented by the \href{}{.R} script, which the 
 
 \hfill\break
 
-\subsubsection{Tuned CNN-Based (TCNN) MCC Model}\label{tuned-cnn-based-tcnn-mcc-model}
+\subsubsection{CNN-Based MCC Model Tuner}\label{cnn-based-mcc-model-tuner}
 
-\paragraph{Model Building and Tuning}\label{tcnn.build}
+\paragraph{Two-Step Model Tuning}\label{cnn_mcc.2step_tuner}
 
 \hfill\break
 
@@ -3075,9 +3079,9 @@ The model building feature are implemented by the \href{}{.R} script, which the 
 
 \hfill\break
 
-The model \emph{architecture} tuning feature is implemented by the \href{}{.R} script, which the \emph{Main script} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L}{invokes conditionally} during execution, provided that the cached result of the operation does not yet exist.
+The \emph{TCNN MCC model architecture tuning} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/tuner/1.cnn-mcc.arch-tuner.R}{1.cnn-mcc.arch-tuner.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L948}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L892-L1180}{CNN-based MCC Model Tuner} section during execution, provided the operation's cached result does not yet exist.
 
-Prepare \emph{Training Set}
+Load \emph{Training Set}
 
 \hfill\break
 
@@ -3089,7 +3093,7 @@ Perform Tuning
 
 \hfill\break
 
-The model \emph{learning rate} tuning feature is implemented by the \href{}{.R} script, which the \emph{Main script} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L}{invokes conditionally} during execution, provided that the cached result of the operation does not yet exist.
+The \emph{TCNN MCC model learning rate tuning} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/tuner/2.cnn-mcc.lr-tuner.R}{2.cnn-mcc.lr-tuners.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L956}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L892-L1180}{CNN-based MCC Model Tuner} section during execution, provided the operation's cached result does not yet exist.
 
 Load \emph{Training Set}
 
@@ -3103,9 +3107,9 @@ Perform Tuning
 
 \hfill\break
 
-The identification and retraining of the \emph{best model} are performed using the \href{}{.R} script, which the \emph{Main script} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L}{invokes conditionally} during execution, provided that the cached result of the operation does not yet exist.
+The \emph{identification and retraining of the best TCNN MCC model} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/tuner/3.tcnn-mcc.final.retrain.R}{3.tcnn-mcc.final.retrain.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L892-L1180}{CNN-based MCC Model Tuner} section during execution, provided the operation's cached result does not yet exist.
 
-\subparagraph{\texorpdfstring{Prepare \emph{Training Set}}{Prepare Training Set}}\label{tcnn.best.retrain.train_set}
+\subparagraph{\texorpdfstring{Load the \emph{Train/Test Set}}{Load the Train/Test Set}}\label{tcnn.best.retrain.train_set}
 
 \hfill\break
 
@@ -3115,9 +3119,7 @@ The identification and retraining of the \emph{best model} are performed using t
 
 \subsubsection{\texorpdfstring{TCNN MCC (The \emph{Best Model}): Final Test}{TCNN MCC (The Best Model): Final Test}}\label{tcnn.final_test}
 
-The \emph{Final Test} of the \emph{Best (CNN-Based MCC) Model} developed in \emph{this study} is performed using the {[}4.tcnn-mcc.final-test.R{]} script, which the \emph{Main script} invokes during execution, provided that the cached result of the operation does not yet exist.
-
-The \emph{Final Test} of the \emph{Best (CNN-Based MCC) Model} developed in \emph{this study} is performed using the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/tuner/4.tcnn-mcc.final-test.R}{4.tcnn-mcc.final-test.R} script, which the \emph{Main script} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L970}{invokes conditionally} during execution, provided that the cached result of the operation does not yet exist.
+The \emph{Final Test} of the \emph{best (CNN-based MCC) model} developed in \emph{this Study} is performed using the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/tuner/4.tcnn-mcc.final-test.R}{4.tcnn-mcc.final-test.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L892-L1180}{CNN-based MCC Model Tuner} section during execution, provided the operation's cached result does not yet exist.
 
 \paragraph{\texorpdfstring{Load the \emph{Final Test Set}}{Load the Final Test Set}}\label{tcnn.final_test_set}
 

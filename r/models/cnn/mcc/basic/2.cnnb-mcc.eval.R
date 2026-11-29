@@ -180,10 +180,10 @@ rm(cnnb_mcc.preds.ts,
 cnnb_mcc.accuracy <- 
   mean(cnnb_mcc.eval.result$predicted.values == cnnb_mcc.eval.result$targets)
 
-put_log("CNN-Based Multiclass Classifier Model accuracy: %1", cnnb_mcc.accuracy)
+put_log("CNN-based Multiclass Classifier Model accuracy: %1", cnnb_mcc.accuracy)
 # 0.921933309257253
 
-put_log("The Evaluation Results data of the CNN-Based Multiclass Classifier Model 
+put_log("The Evaluation Results data of the CNN-based Multiclass Classifier Model 
 have been backed up to the following file:
 %1", cnnb_mcc.eval.result.file)
 
