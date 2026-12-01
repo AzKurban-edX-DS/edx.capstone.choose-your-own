@@ -80,10 +80,10 @@ tblResults.AddDiffColumn <- function(tbl_results){
 }
 
 tblResults.kable <- function(tbl_results,
-                       col1width = 15,
+                       col1width = 10,
                        col2width = 5,
                        col3width = 5,
-                       col4width = 25){
+                       col4width = 20){
   tbl_results |>
     kable(align='lcl', booktabs = T, padding = 5) |>
     row_spec(0, bold = T) |>
