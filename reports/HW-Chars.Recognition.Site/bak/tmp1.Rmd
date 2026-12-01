@@ -54,6 +54,43 @@ getwd()
 dir()
 ```
 
+```{r knn_pca@}
+```
+
+```{r knn_pca@$setup, include=FALSE}
+stopifnot(file.exists(cache_file))
+foo <- readRDS(cache_file)
+```
+
+
+```{r knn_pca@visulalization$pca, echo=TRUE, out.height="100%", fig.align="left" }
+stopifnot(file.exists(pca.export_img.full_path))
+img <- magick::image_read(pca.export_img.full_path)
+img
+
+```
+
+
+::: { #ds_flattened.0.1_0.9_split .sidebar }
+::: { #ds_flattened.default_split .sidebar }
+
+::: { #knn_pca.tuning.best_results .sidebar }
+::: { #knn_pca.ds_struct .sidebar }
+
+
+::: {.noteblock data-latex=""}
+As in the [Model Tuning Stage](#knn_pca_mcc.tuning), in the *code snippet above*, we use the *parallelization* feature from the [doParallel](https://cran.r-project.org/web/packages/doParallel/index.html) package to reduce the time cost of the tuning process, as explained in [Sections 31.4 and 31.5](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#parallelization) of the *Course Textbook* [@IDS2_31.4;@IDS2_31.5.1]
+:::
+
+The implementation starts in the [Load Light (Flattened) Training Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/1.knn%2Bpca.build%26tune.R#L23-L93) section with loading the preliminary prepared and cached *Flattened Train/Test Set* as described [above](#ds_flattened.0.1_0.9_split) in the [Splitting the Flattened Training Set](#ds_flattened.0.1_0.9_split) section. 
+
+
+```{r knn_pca@retrain$setup, include=FALSE}
+# stopifnot(file.exists(k_best.nn_pca.model.backup.path))
+# k_best.nn_pca.model <- readRDS(k_best.nn_pca.model.backup.path)
+
+```
+
 ::: {.noteblock data-latex=""}
 :::
 Also, given the linear nature of the black-and-white character images in the dataset, meaning halftones play no significant role, it seems appropriate to perform image binarization, as explained in [Section 21.5.5 Binarize the data](https://rafalab.dfci.harvard.edu/dsbook-part-2/highdim/matrices-in-R.html#binarize-the-data) of the *Course Textbook (New Edition)*[@IDS2_21.5.5].

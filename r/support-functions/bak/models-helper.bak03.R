@@ -535,7 +535,7 @@ cnn.binclass.get_prediction_values <- function(preds) {
 init.plots_args <- function(targets,
                             predicted.probabilities,
                             predicted.values,
-                            plots_dat.file,
+                            plots_dat.file = NULL,
                             model_type = "Multiclass",
                             model_name = "Classifier Model",
                             alg_name = NULL,
@@ -556,7 +556,7 @@ init.plots_args <- function(targets,
                             cm.export.img_file = NULL,
                             cm.backup.file = NULL) {
   
-  if(file.exists(plots_dat.file)) {
+  if(!is.null(plots_dat.file) && file.exists(plots_dat.file)) {
     put_log("Function `init.plots_args`:
 Loading the model-related plots input data object from the backup file...")
     plots_args <- readRDS(plots_dat.file)

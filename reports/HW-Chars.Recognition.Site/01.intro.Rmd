@@ -214,10 +214,10 @@ Each model’s evaluation results are visualized by running the dedicated helper
 
 This script is called from the following model-specific sections of the [index.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R) script:
 
-- At [line 283](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L283) from the [The Best Model Evaluation Results Visualization](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L235-L291) subsection of the [kNN+PCA MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L178-L291) section; 
-- At [line 410](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L410) from the [The Best Model Evaluation Results Visualization](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L345-L418) subsection of the [Random Forest (RF) MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L292-L418) section;
+- At [line 283](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L283) from the [Visualization of the Final Model Evaluation Results](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L235-L291) subsection of the [kNN+PCA MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L178-L291) section; 
+- At [line 410](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L410) from the [Visualization of the Final Model Evaluation Results](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L345-L418) subsection of the [Random Forest (RF) MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L292-L418) section;
 - At [line 563](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L563) from the [Model Evaluation Results Visualization](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L472-L571) subsection of the [DNN-Based Basic MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L420-L571) section;
-- At [line 727](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L727) from the [The Best Model Evaluation Results Visualization](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L642-L734) subsection of the [DNN-Based MCC Model Tuning](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L572-L734) section;
+- At [line 727](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L727) from the [Visualization of the Final Model Evaluation Results](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L642-L734) subsection of the [DNN-Based MCC Model Tuning](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L572-L734) section;
 - At [line 883](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L883) from the [Model Evaluation Results Visualization](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L793-L891) subsection of the [CNN-based Basic MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L738-L891) section;
 - At [line 1091](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L1091) from the [Final Test Results Visualization](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L978-L1178) subsection of the [CNN-based MCC Model Tuning](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L892-L1178) section.
 
@@ -703,8 +703,8 @@ The feature that creates *balanced split datasets* is implemented in the [prepar
 This script itself [is invoked](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/prepare-training-set.R#L61) from the [Splitting the Flattened Dataset](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/prepare-training-set.R#L53-L70) section of the [prepare-training-set.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/prepare-training-set.R#L61) script, which also implements all other splitting operations listed above in the [The Train/Test Model-Specific Split Datasets] section.
 :::
 
-::: { #ds_flatten.default_splitting .sidebar }
-The *default splitting* is implemented in the [Splitting by Default (into 0.8/0.2 Train/Test Set)](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/prepare-flattened-datasets.R#L23-L51) section.
+::: { #ds_flattened.default_split .sidebar }
+The *Default Split of the Flatten Dataset* is implemented in the [Splitting by Default (into 0.8/0.2 Train/Test Set)](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/prepare-flattened-datasets.R#L23-L51) section.
 As always, the result of the data processing is cached on the local disk, so we can later load the dataset from the backup file:
 
 ```{r ds.flattened.split@print_backup_flle_name, echo=FALSE}
@@ -759,8 +759,8 @@ print(ds.group_by_class(ds.flattened.split$test_set$x.test),
 
 The same is true for the *0.1/0.9 Train/Test Set*. Let's verify this.
 
-::: { #ds_flatten.splitting0.1_0.9 .sidebar }
-The *Flattened Data Split* into *0.1/0.9 Train/Test Set* is implemented in the [Splitting into 0.1/0.9 Train/Test Set (for the Models' Tuning)](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/prepare-flattened-datasets.R#L52-L84) section.
+::: { #ds_flattened.0.1_0.9_split .sidebar }
+The *Split of the Flattened Dataset* into *0.1/0.9 Train/Test Set* is implemented in the [Splitting into 0.1/0.9 Train/Test Set (for the Models' Tuning)](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/prepare-flattened-datasets.R#L52-L84) section.
 
 As above, for the *default splitting*, we can load the previously cached dataset from the backup file:
 

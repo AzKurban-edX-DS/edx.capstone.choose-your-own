@@ -11,7 +11,7 @@ stopifnot(file.exists(ds.flatten.split.file,
 
 start <- put_start_date()
 
-## Load Flatten Test Set -------------------------------------------------------
+## Load Default (Flattened) Test Set -------------------------------------------
 
 start <- put_start_date()
 
@@ -73,19 +73,18 @@ put_log("The Test set is balanced with respect to the set of classes:
 }
 
 y_test <- ds$test$class_groups$classID
+rm(ds)
 
 stopifnot(sum(as.character(y_test) != rownames(x_test)) == 0)
 stopifnot(nrow(x_test) == length(y_test))
 
-rm(ds)
 
 ## Evaluating the kNN+PCA MCC Model (for the best *k* Parameter value) ---------
 
-put_log("Loading the `kNN+PCA MCC` Model (trained for the best `k` value) from the backup file...")
-
+put_log("Loading the `kNN+PCA MCC` Model (trained for the best `k` value) 
+from the backup file...")
 k_best.nn_pca.model <- readRDS(k_best.nn_pca.model.backup.path)
 put_end_date(start)
-# Time difference of 
 
 put_log("The `kNN+PCA MCC` Model trained for the best `k` value 
 has been loaded from the following backup file:
@@ -129,7 +128,7 @@ put_log("The evaluation results of the tuned `kNN+PCA MCC` Model has been saved
 to the following file:
 %1", knn_pca.eval.results.backup)
 
-put_log("Accuracy of the predicted data for the `kNN+PCA MCC` Model tuned by *k* parameter:
+put_log("Accuracy of the predicted data for the `kNN+PCA MCC` Model tuned by `k` parameter:
 %1", knn_pca.eval.results$accuracy)
 #> [1] 0.866167087998074
 

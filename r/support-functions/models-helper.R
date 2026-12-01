@@ -543,7 +543,7 @@ cnn.binclass.get_prediction_values <- function(preds) {
 create.plot_args <- function(targets,
                              predicted.probabilities,
                              predicted.values,
-                             plots_dat.file,
+                             plots_dat.file = NULL,
                              model_type = "Multiclass Classifier",
                              alg_name = NULL,
                              roc.plot_title = NULL,
@@ -646,7 +646,7 @@ init.plots_args <- function(x, ...) {
 init.plots_args.default <- function(targets,
                                     predicted.probabilities,
                                     predicted.values,
-                                    plots_dat.file,
+                                    plots_dat.file = NULL,
                                     model_type = "Multiclass Classifier",
                                     alg_name = NULL,
                                     roc.plot_title = NULL,
@@ -672,7 +672,7 @@ init.plots_args.default <- function(targets,
                                     cm.export.img_file = NULL,
                                     cm.backup.file = NULL) {
   
-  if(file.exists(plots_dat.file)) {
+  if(!is.null(plots_dat.file) && file.exists(plots_dat.file)) {
     put_log("Function `init.plots_args.default`:
 Loading the model-related plots input data object from the backup file...")
     plots_dat <- readRDS(plots_dat.file)
@@ -927,12 +927,15 @@ plot_bars.accuracy.by_class <-
       ggplot(mapping = aes(x = accuracy,
                            y = class)) +
       geom_col(fill = .fill,
+               # width = 0.9,
                color = .color) +
       labs(x = "Accuracy",
            y = "Handwritten Character Class Labels",
            title = .title) +
       scale_x_continuous(labels = scales::label_percent(accuracy = 1),
-                         expand = c(0, 0, 0.005, 0))
+                         expand = c(0, 0, 0.005, 0)) +
+      theme(axis.text.y = element_text(size = 6),
+            aspect.ratio = 1.2)
   }
 
 #### `barPlot.accuracy_by_class` Generic Function ------------------------------

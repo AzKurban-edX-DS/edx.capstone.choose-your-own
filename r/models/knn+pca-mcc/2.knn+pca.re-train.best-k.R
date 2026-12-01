@@ -15,11 +15,11 @@ stopifnot(file.exists(ds.flatten.split.file,
                       k1_8nn_pca.model.backup.path),
           exists("k_best.nn_pca.model.backup.path"))
 
-## Load Flattened Training Set -------------------------------------------------
+## Load Default (Flattened) Training Set ---------------------------------------
 
 start <- put_start_date()
 
-put_log("Loading the Split Flattened Dataset from the backup file...")
+put_log("Loading the Default Flattened Train/Test Set from the backup file...")
 
 ds <- load_datasets(ds.flatten.split.file)
 str(ds)
@@ -84,7 +84,7 @@ rm(ds)
 ## Re-Train kNN+PCA Model with the best *k% Parameter on the full Dataset ------
 # (The training takes about half an hour)
 
-put_log("Training Model `kNN+PCA` on the 80% size Training Set..." )
+put_log("Training Model `kNN+PCA MCC` on the 80% size Training Set..." )
 
 start <- put_start_date()
 
@@ -106,16 +106,17 @@ cl <- makeCluster(N_pcCores)
 registerDoParallel(cl)
 
 #flush.console()
-k_best.nn_pca.model <- caret::train(x_train, 
-                                    y_train, 
-                                    method = "knn", 
-                                    preProcess = "pca",
-                                    trControl = trainControl("cv", 
-                                                             number = 5, 
-                                                             p = 0.95,
-                                                             preProcOptions = list(thresh = 0.9),
-                                                             verboseIter = TRUE),
-                                    tuneGrid = data.frame(k = k1_8nn.best)) # *k* = 5
+k_best.nn_pca.model <- 
+  caret::train(x_train, 
+               y_train, 
+               method = "knn", 
+               preProcess = "pca",
+               trControl = trainControl("cv", 
+                                        number = 5, 
+                                        p = 0.95,
+                                        preProcOptions = list(thresh = 0.9),
+                                        verboseIter = TRUE),
+               tuneGrid = data.frame(k = k1_8nn.best)) # *k* = 5
 stopCluster(cl)
 stopImplicitCluster()
 rm(cl)
@@ -124,20 +125,15 @@ rm(cl)
 # Fitting final model on full training set
 # Warning: The following pre-processing methods were eliminated: 'pca', 'center', 'scale'
 
-put_end_date(start)
-# Sun Jul 5 08:18:14 2026 
-# Time difference of 1.875516 hours
+put_log("The Model `kNN+PCA MCC` has been trained on the 80% size Training Set")
 
-put_log("The Model `kNN+PCA` has been trained on the 80% size Training Set")
-
-put_log("Saving `kNN+PCAM`odel in the backup file: `...")
-
+put_log("Caching `kNN+PCA MCC` model...")
 saveRDS(k_best.nn_pca.model, 
         file = k_best.nn_pca.model.backup.path)
 put_end_date(start)
-# Time difference of 1.880165 hours
 
-put_log("The Model `kNN+PCA` trained on the 80% size Training Set has been cached in file:
+put_log("The model `kNN+PCA MCC` retrained on the 80% size Training Set 
+with the best *k* parameter value has been cached in the following file:
 `%1`", k_best.nn_pca.model.backup.path)
 
 ## Finalizing ------------------------------------------------------------------

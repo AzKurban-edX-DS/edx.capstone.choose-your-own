@@ -232,7 +232,7 @@ if(!file.exists(knn_pca.eval.results.backup)) {
          keep.source = TRUE)
 }
 
-### The Best Model Evaluation Results Visualization ---------------------------
+### Visualization of the Final Model Evaluation Results ------------------------
 
 open_logfile(".visual.eval-results.k(best)nn+pca")
 
@@ -342,7 +342,7 @@ if(!file.exists(fit_rf.final.backup.path)) {
          keep.source = TRUE)
 }
 
-### The Best Model Evaluation Results Visualization ---------------------------
+### Visualization of the Final Model Evaluation Results ---------------------------
 
 open_logfile(".visual.eval-results.rf-final")
 
@@ -639,7 +639,7 @@ if(!file.exists(tdnn_mcc.final.eval_result.file)) {
          keep.source = TRUE)
 }
 
-#### The Best Model Evaluation Results Visualization ---------------------------
+#### Visualization of the Final Model Evaluation Results ---------------------------
 
 open_logfile(".tdnn-mcc.visual.eval-results")
 stopifnot(file.exists(tdnn_mcc.final.file,

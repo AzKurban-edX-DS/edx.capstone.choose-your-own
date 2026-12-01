@@ -76,7 +76,7 @@ put_log("The best parameter value obtained as a result of the RF Model tuning:
 %1", capture.output(fit_rf.mtry.best))
 # 44
 
-## Prepare Input Datasets ------------------------------------------------------
+## Load Default Flattened Train/Test Set ---------------------------------------
 
 put_log("Loading the Split Flattened Dataset allocated 20% for the Text Set from the backup file...")
 
