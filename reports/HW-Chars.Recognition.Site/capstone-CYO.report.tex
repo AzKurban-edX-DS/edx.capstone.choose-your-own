@@ -173,7 +173,7 @@
 \makeatother
 \subtitle{edX HarvardX: PH125.9x - Data Science: Capstone}
 \author{Azamat Kurbanaev}
-\date{2026-11-29}
+\date{2026-12-01}
 
 \begin{document}
 \maketitle
@@ -546,13 +546,13 @@ This script is called from the following model-specific sections of the \href{ht
 \begin{itemize}
 \tightlist
 \item
-  At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L283}{line 283} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L235-L291}{The Best Model Evaluation Results Visualization} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L178-L291}{kNN+PCA MCC Model} section;
+  At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L283}{line 283} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L235-L291}{Visualization of the Final Model Evaluation Results} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L178-L291}{kNN+PCA MCC Model} section;
 \item
-  At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L410}{line 410} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L345-L418}{The Best Model Evaluation Results Visualization} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L292-L418}{Random Forest (RF) MCC Model} section;
+  At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L410}{line 410} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L345-L418}{Visualization of the Final Model Evaluation Results} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L292-L418}{Random Forest (RF) MCC Model} section;
 \item
   At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L563}{line 563} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L472-L571}{Model Evaluation Results Visualization} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L420-L571}{DNN-Based Basic MCC Model} section;
 \item
-  At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L727}{line 727} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L642-L734}{The Best Model Evaluation Results Visualization} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L572-L734}{DNN-Based MCC Model Tuning} section;
+  At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L727}{line 727} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L642-L734}{Visualization of the Final Model Evaluation Results} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L572-L734}{DNN-Based MCC Model Tuning} section;
 \item
   At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L883}{line 883} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L793-L891}{Model Evaluation Results Visualization} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L738-L891}{CNN-based Basic MCC Model} section;
 \item
@@ -786,8 +786,9 @@ We can use the following code snippet to prepare a few sample images, both 28x28
 \footnotesize
 
 \begin{verbatim}
-##  [1] "#: 28x28px" "$: 28x28px" "&: 28x28px" "@: 28x28px" "1: 32x32px" "L: 32x32px" "I: 32x32px" "J: 32x32px" "6: 32x32px"
-## [10] "B: 32x32px" "D: 32x32px" "5: 32x32px" "9: 32x32px" "G: 32x32px" "Q: 32x32px" "S: 32x32px"
+##  [1] "#: 28x28px" "$: 28x28px" "&: 28x28px" "@: 28x28px" "1: 32x32px" "L: 32x32px" "I: 32x32px"
+##  [8] "J: 32x32px" "6: 32x32px" "B: 32x32px" "D: 32x32px" "5: 32x32px" "9: 32x32px" "G: 32x32px"
+## [15] "Q: 32x32px" "S: 32x32px"
 \end{verbatim}
 
 \normalsize
@@ -1263,8 +1264,9 @@ For that purpose, we extract the preprocessed image data of the \emph{Training S
 \footnotesize
 
 \begin{verbatim}
-##  [1] "#: 28x28px" "$: 28x28px" "&: 28x28px" "@: 28x28px" "1: 28x28px" "L: 28x28px" "I: 28x28px" "J: 28x28px" "6: 28x28px"
-## [10] "B: 28x28px" "D: 28x28px" "5: 28x28px" "9: 28x28px" "G: 28x28px" "Q: 28x28px" "S: 28x28px"
+##  [1] "#: 28x28px" "$: 28x28px" "&: 28x28px" "@: 28x28px" "1: 28x28px" "L: 28x28px" "I: 28x28px"
+##  [8] "J: 28x28px" "6: 28x28px" "B: 28x28px" "D: 28x28px" "5: 28x28px" "9: 28x28px" "G: 28x28px"
+## [15] "Q: 28x28px" "S: 28x28px"
 \end{verbatim}
 
 \normalsize
@@ -1644,8 +1646,8 @@ This script itself \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-
 
 \end{noteblock}
 
-\protect\phantomsection\label{ds_flatten.default_splitting}
-The \emph{default splitting} is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/prepare-flattened-datasets.R\#L23-L51}{Splitting by Default (into 0.8/0.2 Train/Test Set)} section.
+\protect\phantomsection\label{ds_flattened.default_split}
+The \emph{Default Split of the Flatten Dataset} is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/prepare-flattened-datasets.R\#L23-L51}{Splitting by Default (into 0.8/0.2 Train/Test Set)} section.
 As always, the result of the data processing is cached on the local disk, so we can later load the dataset from the backup file:
 
 \begin{verbatim}
@@ -1829,8 +1831,8 @@ As well as for the \emph{test set}:
 
 The same is true for the \emph{0.1/0.9 Train/Test Set}. Let's verify this.
 
-\protect\phantomsection\label{ds_flatten.splitting0.1_0.9}
-The \emph{Flattened Data Split} into \emph{0.1/0.9 Train/Test Set} is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/prepare-flattened-datasets.R\#L52-L84}{Splitting into 0.1/0.9 Train/Test Set (for the Models' Tuning)} section.
+\protect\phantomsection\label{ds_flattened.0.1_0.9_split}
+The \emph{Split of the Flattened Dataset} into \emph{0.1/0.9 Train/Test Set} is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/prepare-flattened-datasets.R\#L52-L84}{Splitting into 0.1/0.9 Train/Test Set (for the Models' Tuning)} section.
 
 As above, for the \emph{default splitting}, we can load the previously cached dataset from the backup file:
 
@@ -2605,8 +2607,6 @@ This model is described in detail in the subsection \hyperref[rf_model]{Random F
 
 \newpage
 
-@\# --------
-
 \subsection{kNN+PCA MCC Model}\label{knn_pca_model}
 
 To implement the \emph{k-Nearest Neighbors (kNN)} algorithm, we use the \href{https://topepo.github.io/caret/index.html}{caret} package. Also, inspired by what we learned from \href{https://rafalab.dfci.harvard.edu/dsbook-part-2/highdim/dimension-reduction.html\#sec-pca}{Section 23.5: Principal Component Analysis (PCA)} of the \emph{Course Textbook (New Edition)}\autocite{IDS2_23.5}, we use \emph{PCA} in the \href{https://topepo.github.io/caret/model-training-and-tuning.html}{caret::train} function, which, as explained in \href{https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html\#dimension-reduction-with-pca}{Section 31.3.2: Dimension reduction with PCA} of the \emph{Textbook}, \textcolor{darkgray}{\textit{``includes PCA as one of its available preprocessing steps''}}\autocite{IDS2_31.3.2}.
@@ -2620,11 +2620,11 @@ The \emph{kNN+PCA MCC model-building and tuning} feature is implemented in the \
 
 \end{noteblock}
 
-\paragraph{\texorpdfstring{Prepare \emph{Training Set}}{Prepare Training Set}}\label{knn_pca_mcc.train_set.tuning}
+\paragraph{\texorpdfstring{Load \emph{``Light'' Flattened Training Set}}{Load ``Light'' Flattened Training Set}}\label{knn_pca_mcc.train_set.tuning}
 
 \hfill\break
 
-The implementation starts in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/1.knn\%2Bpca.build\%26tune.R\#L23-L93}{Load Light (Flattened) Training Set} section with loading the preliminary prepared and cached \emph{Flattened Split Dataset} as described \hyperref[ds_flatten.splitting0.1_0.9]{above} in the \hyperref[ds_flatten.splitting0.1_0.9]{Splitting the Flattened Training Set} section.
+The implementation starts in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/1.knn\%2Bpca.build\%26tune.R\#L23-L93}{Load Light (Flattened) Training Set} section by loading the pre-prepared, cached \emph{Flattened Train/Test Set} as \hyperref[ds_flattened.0.1_0.9_split]{described above} in the \hyperref[splitting-the-flattened-training-set]{Splitting the Flattened Training Set} section. Then it extracts the \emph{Train Set} for the \emph{model pretraining and tuning}.
 
 Below, we show a simplified \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/1.knn\%2Bpca.build\%26tune.R\#L27-L94}{code snippet} that performs this operation.
 
@@ -2873,11 +2873,14 @@ The \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/m
 
 \pandocbounded{\includegraphics[keepaspectratio]{C:/git/edx/ds/capstone/edx.capstone.choose-your-own/reports/HW-Chars.Recognition.Site/index_files/figure-latex/knn_pca@train$visual_resuls-1.pdf}}
 
+\protect\phantomsection\label{knn_pca.tuning.best_results}
+The best results of the \emph{model tuning} are as follows:
+
 \begin{Shaded}
 \begin{Highlighting}[]
-\CommentTok{\# acc.max.idx \textless{}{-} which.max(k1\_8nn\_pca.model$results$Accuracy)}
-\CommentTok{\# k1\_8nn\_pca.max\_accuracy \textless{}{-} k1\_8nn\_pca.model$results$Accuracy[acc.max.idx]}
-\CommentTok{\# k1\_8nn.best \textless{}{-} k1\_8nn\_pca.model$results$k[acc.max.idx]}
+\NormalTok{acc.max.idx }\OtherTok{\textless{}{-}} \FunctionTok{which.max}\NormalTok{(k1\_8nn\_pca.model}\SpecialCharTok{$}\NormalTok{results}\SpecialCharTok{$}\NormalTok{Accuracy)}
+\NormalTok{k1\_8nn\_pca.max\_accuracy }\OtherTok{\textless{}{-}}\NormalTok{ k1\_8nn\_pca.model}\SpecialCharTok{$}\NormalTok{results}\SpecialCharTok{$}\NormalTok{Accuracy[acc.max.idx]}
+\NormalTok{k1\_8nn.best }\OtherTok{\textless{}{-}}\NormalTok{ k1\_8nn\_pca.model}\SpecialCharTok{$}\NormalTok{results}\SpecialCharTok{$}\NormalTok{k[acc.max.idx]}
 \end{Highlighting}
 \end{Shaded}
 
@@ -2887,33 +2890,603 @@ The \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/m
 ## 1 6 0.7887179
 \end{verbatim}
 
-\subsubsection{\texorpdfstring{Retraining the \emph{Best Model}}{Retraining the Best Model}}\label{knn_pca_mcc.retraining_best}
+\subsubsection{\texorpdfstring{Retraining the \emph{Final Model}}{Retraining the Final Model}}\label{knn_pca_mcc.retraining_best}
 
 The \emph{identification and retraining of the best KNN+PCA MCC model} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/2.knn\%2Bpca.re-train.best-k.R}{2.knn+pca.re-train.best-k.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L218}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L176-L291}{kNN+PCA MCC Model} section during execution, provided that the operation's cached result does not yet exist.
 
-\paragraph{\texorpdfstring{Prepare \emph{Training Set}}{Prepare Training Set}}\label{knn_pca_mcc.train_set.retrain}
+\paragraph{\texorpdfstring{Load \emph{Default Flattened Training Set}}{Load Default Flattened Training Set}}\label{knn_pca_mcc.train_set.retrain}
 
 \hfill\break
 
-The script section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/2.knn\%2Bpca.re-train.best-k.R\#L18-L83}{Load Flattened Training Set} implements a feature that extracts the \emph{Training Set} from the \emph{Flattened Train/Test Set} prepared by \emph{default splitting}, as described above in the \hyperref[splitting-the-flattened-training-set]{Splitting the Flattened Training Set} section, after loading it from cache.
+The script section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/2.knn\%2Bpca.re-train.best-k.R\#L18-L83}{Load Default (Flattened) Training Set} extracts the \emph{Training subset} from the \emph{Flattened Train/Test Set} prepared by \emph{default splitting}, as \hyperref[ds_flattened.default_split]{described above} in the \hyperref[splitting-the-flattened-training-set]{Splitting the Flattened Training Set} section, after loading it from cache.
 
-\paragraph{\texorpdfstring{Retrain the \emph{Best Model}}{Retrain the Best Model}}\label{knn_pca_mcc.best.retrain}
+\begin{noteblock}
+As in the \hyperref[knn_pca_mcc.build]{Model Building and Tuning} section, the custom helper function \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R\#L227}{load\_datasets} is used, but this time for loading the \hyperref[ds_flattened.default_split]{Default Split of the Flattened Dataset}
+
+\end{noteblock}
+
+Below is the simplified \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/2.knn\%2Bpca.re-train.best-k.R\#L18-L82}{code snippet} that performs the operation:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\#\# Load Default (Flattened) Training Set}
+\FunctionTok{stopifnot}\NormalTok{(}\FunctionTok{file.exists}\NormalTok{(ds.flatten.split.file))}
+\NormalTok{ds }\OtherTok{\textless{}{-}} \FunctionTok{load\_datasets}\NormalTok{(ds.flatten.split.file)}
+\end{Highlighting}
+\end{Shaded}
+
+\footnotesize
+
+\begin{verbatim}
+## Function `load_datasets`: Loading dataset from the backup file... 
+## Function `load_datasets`:
+## The dataset has been loaded from the following backup file:
+## data/dataset/train/ds.flatten.20%test-split.rds
+\end{verbatim}
+
+\normalsize
+
+\protect\phantomsection\label{knn_pca.ds_struct}
+\footnotesize
+
+\begin{verbatim}
+## The Default Flattened Train/Test Set has the follwoing structure:
+## List of 2
+##  $ train:List of 2
+##   ..$ x           : logi [1:132912, 1:784] FALSE FALSE FALSE FALSE FALSE FALSE ...
+##   .. ..- attr(*, "dimnames")=List of 2
+##   .. .. ..$ : chr [1:132912] "B" "D" "Q" "S" ...
+##   .. .. ..$ : chr [1:784] "1" "2" "3" "4" ...
+##   ..$ class_groups:List of 2
+##   .. ..$ classID     : Factor w/ 39 levels "#","$","&","@",..: 16 18 30 32 19 8 6 35 39 7 ...
+##   .. ..$ groupByClass: tibble [39 x 2] (S3: tbl_df/tbl/data.frame)
+##   .. .. ..$ classID: Factor w/ 39 levels "#","$","&","@",..: 1 2 3 4 5 6 7 8 9 10 ...
+##   .. .. ..$ n      : int [1:39] 3408 3408 3408 3408 3408 3408 3408 3408 3408 3408 ...
+##  $ test :List of 3
+##   ..$ x           : logi [1:33267, 1:784] FALSE FALSE FALSE FALSE FALSE FALSE ...
+##   .. ..- attr(*, "dimnames")=List of 2
+##   .. .. ..$ : chr [1:33267] "B" "W" "B" "G" ...
+##   .. .. ..$ : chr [1:784] "1" "2" "3" "4" ...
+##   ..$ files       : chr [1:33267(1d)] "data/raw/Vaibs.HW-Chars/Train/B/2306.jpg" "data/raw/Vaibs.HW-Chars/Train/W/6426.jpg" "data/raw/Vaibs.HW-Chars/Train/B/1684.jpg" "data/raw/Vaibs.HW-Chars/Train/G/_1_1686.jpg" ...
+##   .. ..- attr(*, "dimnames")=List of 1
+##   .. .. ..$ : chr [1:33267] "B" "W" "B" "G" ...
+##   ..$ class_groups:List of 2
+##   .. ..$ classID     : Factor w/ 39 levels "#","$","&","@",..: 16 36 16 21 10 14 1 19 26 25 ...
+##   .. ..$ groupByClass: tibble [39 x 2] (S3: tbl_df/tbl/data.frame)
+##   .. .. ..$ classID: Factor w/ 39 levels "#","$","&","@",..: 1 2 3 4 5 6 7 8 9 10 ...
+##   .. .. ..$ n      : int [1:39] 853 853 853 853 853 853 853 853 853 853 ...
+\end{verbatim}
+
+\normalsize
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x\_train }\OtherTok{\textless{}{-}}\NormalTok{ ds}\SpecialCharTok{$}\NormalTok{train}\SpecialCharTok{$}\NormalTok{x}
+\end{Highlighting}
+\end{Shaded}
+
+\footnotesize
+
+\begin{verbatim}
+## The Train set is balanced with respect to the set of classes:
+## # A tibble: 39 x 2
+##    classID     n
+##    <fct>   <int>
+##  1 #        3408
+##  2 $        3408
+##  3 &        3408
+##  4 @        3408
+##  5 0        3408
+##  6 1        3408
+##  7 2        3408
+##  8 3        3408
+##  9 4        3408
+## 10 5        3408
+## 11 6        3408
+## 12 7        3408
+## 13 8        3408
+## 14 9        3408
+## 15 A        3408
+## 16 B        3408
+## 17 C        3408
+## 18 D        3408
+## 19 E        3408
+## 20 F        3408
+## 21 G        3408
+## 22 H        3408
+## 23 I        3408
+## 24 J        3408
+## 25 K        3408
+## 26 L        3408
+## 27 M        3408
+## 28 N        3408
+## 29 P        3408
+## 30 Q        3408
+## 31 R        3408
+## 32 S        3408
+## 33 T        3408
+## 34 U        3408
+## 35 V        3408
+## 36 W        3408
+## 37 X        3408
+## 38 Y        3408
+## 39 Z        3408
+\end{verbatim}
+
+\normalsize
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{y\_train }\OtherTok{\textless{}{-}}\NormalTok{ ds}\SpecialCharTok{$}\NormalTok{train}\SpecialCharTok{$}\NormalTok{class\_groups}\SpecialCharTok{$}\NormalTok{classID}
+\FunctionTok{rm}\NormalTok{(ds)}
+\end{Highlighting}
+\end{Shaded}
+
+\footnotesize
+
+\begin{verbatim}
+## The `y_train` object data structure (contains the set of Target Labels):
+## Factor w/ 39 levels "#","$","&","@",..: 16 18 30 32 19 8 6 35 39 7 ...
+\end{verbatim}
+
+\normalsize
+
+Finally, the code snippet below verifies the \emph{Train Set} consistency:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{stopifnot}\NormalTok{(}\FunctionTok{sum}\NormalTok{(}\FunctionTok{as.character}\NormalTok{(y\_train) }\SpecialCharTok{!=} \FunctionTok{rownames}\NormalTok{(x\_train)) }\SpecialCharTok{==} \DecValTok{0}\NormalTok{)}
+\FunctionTok{stopifnot}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(x\_train) }\SpecialCharTok{==} \FunctionTok{length}\NormalTok{(y\_train))}
+\end{Highlighting}
+\end{Shaded}
+
+\paragraph{\texorpdfstring{Retrain the \emph{Final Model}}{Retrain the Final Model}}\label{knn_pca_mcc.best.retrain}
 
 \hfill\break
 
-\subsubsection{\texorpdfstring{The \emph{Best Model} Evaluation}{The Best Model Evaluation}}\label{knn_pca_mcc.evaluation_best}
+The operation starts with \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/2.knn\%2Bpca.re-train.best-k.R\#L94}{loading the \emph{pretrained model}} tuned on the \hyperref[knn_pca_mcc.tuning]{previous \emph{Stage}} from the cache:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{stopifnot}\NormalTok{(}\FunctionTok{file.exists}\NormalTok{(k1\_8nn\_pca.model.backup.path))}
+\NormalTok{k1\_8nn\_pca.model }\OtherTok{\textless{}{-}} \FunctionTok{readRDS}\NormalTok{(k1\_8nn\_pca.model.backup.path)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## The Model `kNN+PCA` pre-trained on the 10% size Training Set 
+## for *k* values ranged from 1 to 8 has been loaded from the following file:
+## `data/models/knn+pca-mcc/k1-8nn+pca(0.1train-set).rds`
+\end{verbatim}
+
+To identify the \emph{best model} from the \emph{tuning results}, the same \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/2.knn\%2Bpca.re-train.best-k.R\#L101-L102}{code snippet} is used as we showed at the \hyperref[knn_pca.tuning.best_results]{Model Tuning \emph{Stage}}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{acc.max.idx }\OtherTok{\textless{}{-}} \FunctionTok{which.max}\NormalTok{(k1\_8nn\_pca.model}\SpecialCharTok{$}\NormalTok{results}\SpecialCharTok{$}\NormalTok{Accuracy)}
+\NormalTok{k1\_8nn\_pca.max\_accuracy }\OtherTok{\textless{}{-}}\NormalTok{ k1\_8nn\_pca.model}\SpecialCharTok{$}\NormalTok{results}\SpecialCharTok{$}\NormalTok{Accuracy[acc.max.idx]}
+\NormalTok{k1\_8nn.best }\OtherTok{\textless{}{-}}\NormalTok{ k1\_8nn\_pca.model}\SpecialCharTok{$}\NormalTok{results}\SpecialCharTok{$}\NormalTok{k[acc.max.idx]}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## The best `k` parameter value is as follows:
+## `k1_8nn.best`: 6
+\end{verbatim}
+
+Now, we are ready to retrain the model using the following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/2.knn\%2Bpca.re-train.best-k.R\#L105-L128}{code snippet}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{cl }\OtherTok{\textless{}{-}} \FunctionTok{makeCluster}\NormalTok{(N\_pcCores)}
+\FunctionTok{registerDoParallel}\NormalTok{(cl)}
+
+\CommentTok{\#flush.console()}
+\NormalTok{k\_best.nn\_pca.model }\OtherTok{\textless{}{-}} 
+\NormalTok{  caret}\SpecialCharTok{::}\FunctionTok{train}\NormalTok{(x\_train, }
+\NormalTok{               y\_train, }
+               \AttributeTok{method =} \StringTok{"knn"}\NormalTok{, }
+               \AttributeTok{preProcess =} \StringTok{"pca"}\NormalTok{,}
+               \AttributeTok{trControl =} \FunctionTok{trainControl}\NormalTok{(}\StringTok{"cv"}\NormalTok{, }
+                                        \AttributeTok{number =} \DecValTok{5}\NormalTok{, }
+                                        \AttributeTok{p =} \FloatTok{0.95}\NormalTok{,}
+                                        \AttributeTok{preProcOptions =} \FunctionTok{list}\NormalTok{(}\AttributeTok{thresh =} \FloatTok{0.9}\NormalTok{),}
+                                        \AttributeTok{verboseIter =} \ConstantTok{TRUE}\NormalTok{),}
+               \AttributeTok{tuneGrid =} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{k =}\NormalTok{ k1\_8nn.best)) }\CommentTok{\# *k* = 5}
+\FunctionTok{stopCluster}\NormalTok{(cl)}
+\FunctionTok{stopImplicitCluster}\NormalTok{()}
+\FunctionTok{rm}\NormalTok{(cl)}
+
+\FunctionTok{put\_log}\NormalTok{(}\StringTok{"The Model \textasciigrave{}kNN+PCA MCC\textasciigrave{} has been trained on the 80\% size Training Set"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{noteblock}
+As in the \hyperref[knn_pca_mcc.tuning]{Model Tuning Stage}, in the \emph{code snippet above}, we use the \emph{parallelization} feature from the \href{https://cran.r-project.org/web/packages/doParallel/index.html}{doParallel} package to reduce the time cost of the tuning process, as explained in \href{https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html\#parallelization}{Sections 31.4 and 31.5} of the \emph{Course Textbook} \autocite{IDS2_31.4,IDS2_31.5.1}
+
+\end{noteblock}
+
+Once the \emph{model retraining job} completes, the following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/2.knn\%2Bpca.re-train.best-k.R\#L130}{code snippet} caches the \emph{model retrained result} on the local disk:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{put\_log}\NormalTok{(}\StringTok{"Caching \textasciigrave{}kNN+PCA MCC\textasciigrave{} model..."}\NormalTok{)}
+\FunctionTok{saveRDS}\NormalTok{(k\_best.nn\_pca.model, }
+        \AttributeTok{file =}\NormalTok{ k\_best.nn\_pca.model.backup.path)}
+\end{Highlighting}
+\end{Shaded}
+
+Finally, the \emph{stage of retraining the model with the best \(k\) parameter} concludes with the following results:
+
+\begin{verbatim}
+## Summary of the final kNN+PCA MCC model 
+## retrained with the best `k` parameter:
+## k-Nearest Neighbors 
+## 
+## 132873 samples
+##    784 predictor
+##     39 classes: '#', '$', '&', '@', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z' 
+## 
+## Pre-processing: ignore (784) 
+## Resampling: Cross-Validated (5 fold) 
+## Summary of sample sizes: 106298, 106301, 106299, 106297, 106297 
+## Resampling results:
+## 
+##   Accuracy   Kappa   
+##   0.8605361  0.856866
+## 
+## Tuning parameter 'k' was held constant at a value of 6
+\end{verbatim}
+
+\begin{verbatim}
+## The model `kNN+PCA MCC` retrained on the 80% size Training Set 
+## with the best *k* parameter value has been cached in the following file:
+## `data/models/knn+pca-mcc/k_best.nn+pca.rds`
+\end{verbatim}
+
+\subsubsection{\texorpdfstring{The \emph{Final Model} Evaluation}{The Final Model Evaluation}}\label{knn_pca_mcc.evaluation_best}
 
 The \emph{KNN+PCA MCC best model evaluation} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/3.knn\%2Bpca.best-eval.R}{3.knn+pca.best-eval.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L227}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L176-L291}{kNN+PCA MCC Model} section during execution, provided that the operation's cached result does not yet exist.
 
-\paragraph{\texorpdfstring{Prepare \emph{Test Set}}{Prepare Test Set}}\label{knn_pca_mcc.eval.test_set}
+\paragraph{\texorpdfstring{Load \emph{Default Flattened Test Set}}{Load Default Flattened Test Set}}\label{knn_pca_mcc.eval.test_set}
 
 \hfill\break
 
-The script section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/3.knn\%2Bpca.best-eval.R\#L14-L81}{Load Flattened Test Set} implements a feature that extracts the \emph{Test Set} from the \emph{Flattened Train/Test Set} prepared by \emph{default splitting}, as described above in the \hyperref[splitting-the-flattened-training-set]{Splitting the Flattened Training Set} section, after loading it from cache.
+The script section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/3.knn\%2Bpca.best-eval.R\#L14-L81}{Load Default (Flattened) Test Set} extracts the \emph{Test subset} from the \emph{Flattened Train/Test Set} prepared by the \emph{default splitting}, as \hyperref[ds_flattened.default_split]{described above} in the \hyperref[splitting-the-flattened-training-set]{Splitting the Flattened Training Set} section, after it is loaded from the cache.
+As before, the custom helper function \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R\#L227}{load\_datasets} loads the \emph{Train/Test} set.
 
-\paragraph{\texorpdfstring{Evaluate the \emph{Best Model}}{Evaluate the Best Model}}\label{knn_pca_mcc.best.eval}
+Below is the simplified \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/3.knn\%2Bpca.best-eval.R\#L14-L81}{code snippet} that performs the operation:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\#\# Load Default (Flattened) Training Set}
+\FunctionTok{stopifnot}\NormalTok{(}\FunctionTok{file.exists}\NormalTok{(ds.flatten.split.file))}
+\NormalTok{ds }\OtherTok{\textless{}{-}} \FunctionTok{load\_datasets}\NormalTok{(ds.flatten.split.file)}
+\end{Highlighting}
+\end{Shaded}
+
+\footnotesize
+
+\begin{verbatim}
+## Function `load_datasets`: Loading dataset from the backup file... 
+## Function `load_datasets`:
+## The dataset has been loaded from the following backup file:
+## data/dataset/train/ds.flatten.20%test-split.rds
+\end{verbatim}
+
+\normalsize
+
+\begin{noteblock}
+The loaded dataset is the same as in the \hyperref[knn_pca.ds_struct]{previous step} because it comes from the same cache file.
+
+\end{noteblock}
+
+The following line of code stores the \emph{Test Set} in the \texttt{x\_test} object:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x\_test }\OtherTok{\textless{}{-}}\NormalTok{ ds}\SpecialCharTok{$}\NormalTok{test}\SpecialCharTok{$}\NormalTok{x}
+\end{Highlighting}
+\end{Shaded}
+
+\footnotesize
+
+\begin{verbatim}
+## The Test set is balanced with respect to the set of classes:
+## # A tibble: 39 x 2
+##    classID     n
+##    <fct>   <int>
+##  1 #         853
+##  2 $         853
+##  3 &         853
+##  4 @         853
+##  5 0         853
+##  6 1         853
+##  7 2         853
+##  8 3         853
+##  9 4         853
+## 10 5         853
+## 11 6         853
+## 12 7         853
+## 13 8         853
+## 14 9         853
+## 15 A         853
+## 16 B         853
+## 17 C         853
+## 18 D         853
+## 19 E         853
+## 20 F         853
+## 21 G         853
+## 22 H         853
+## 23 I         853
+## 24 J         853
+## 25 K         853
+## 26 L         853
+## 27 M         853
+## 28 N         853
+## 29 P         853
+## 30 Q         853
+## 31 R         853
+## 32 S         853
+## 33 T         853
+## 34 U         853
+## 35 V         853
+## 36 W         853
+## 37 X         853
+## 38 Y         853
+## 39 Z         853
+\end{verbatim}
+
+\normalsize
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{y\_test }\OtherTok{\textless{}{-}}\NormalTok{ ds}\SpecialCharTok{$}\NormalTok{test}\SpecialCharTok{$}\NormalTok{class\_groups}\SpecialCharTok{$}\NormalTok{classID}
+\FunctionTok{rm}\NormalTok{(ds)}
+\end{Highlighting}
+\end{Shaded}
+
+\footnotesize
+
+\begin{verbatim}
+## The `y_train` object data structure (contains the set of Target Labels):
+## Factor w/ 39 levels "#","$","&","@",..: 16 18 30 32 19 8 6 35 39 7 ...
+\end{verbatim}
+
+\normalsize
+
+Finally, the code snippet below verifies the \emph{Test Set} consistency:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{stopifnot}\NormalTok{(}\FunctionTok{sum}\NormalTok{(}\FunctionTok{as.character}\NormalTok{(y\_test) }\SpecialCharTok{!=} \FunctionTok{rownames}\NormalTok{(x\_test)) }\SpecialCharTok{==} \DecValTok{0}\NormalTok{)}
+\FunctionTok{stopifnot}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(x\_test) }\SpecialCharTok{==} \FunctionTok{length}\NormalTok{(y\_test))}
+\end{Highlighting}
+\end{Shaded}
+
+\paragraph{\texorpdfstring{Evaluate the \emph{Final Model}}{Evaluate the Final Model}}\label{knn_pca_mcc.best.eval}
 
 \hfill\break
+
+The operation starts with \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/3.knn\%2Bpca.best-eval.R\#L84}{loading the \emph{retrained best model}} from the cache:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{stopifnot}\NormalTok{(}\FunctionTok{file.exists}\NormalTok{(k\_best.nn\_pca.model.backup.path))}
+\NormalTok{k\_best.nn\_pca.model }\OtherTok{\textless{}{-}} \FunctionTok{readRDS}\NormalTok{(k\_best.nn\_pca.model.backup.path)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## The `kNN+PCA MCC` Model trained for the best `k` value 
+## has been loaded from the following backup file:
+## data/models/knn+pca-mcc/k_best.nn+pca.rds
+\end{verbatim}
+
+The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/3.knn\%2Bpca.best-eval.R\#L93=L}{code snippet} evaluates the final model, builds an evaluation result object, and caches it on the local disk:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{knn\_pca.eval.results }\OtherTok{\textless{}{-}} \FunctionTok{list}\NormalTok{()}
+
+\FunctionTok{put\_log}\NormalTok{(}\StringTok{"Constructing predictions using the \textasciigrave{}kNN+PCA MCC\textasciigrave{} Model trained for the best *k* value..."}\NormalTok{)}
+
+\NormalTok{cl }\OtherTok{\textless{}{-}} \FunctionTok{makeCluster}\NormalTok{(N\_pcCores)}
+\FunctionTok{registerDoParallel}\NormalTok{(cl)}
+
+\NormalTok{knn\_pca.eval.results}\SpecialCharTok{$}\NormalTok{predicted.probs }\OtherTok{\textless{}{-}}\NormalTok{ caret}\SpecialCharTok{::}\FunctionTok{predict.train}\NormalTok{(k\_best.nn\_pca.model, }
+                                                             \AttributeTok{newdata =}\NormalTok{ x\_test,}
+                                                             \AttributeTok{type =} \StringTok{"prob"}\NormalTok{,}
+                                                             \AttributeTok{verbose =} \ConstantTok{TRUE}\NormalTok{)}
+\FunctionTok{put\_end\_date}\NormalTok{(start)}
+
+\FunctionTok{stopCluster}\NormalTok{(cl)}
+\FunctionTok{stopImplicitCluster}\NormalTok{()}
+\FunctionTok{put\_end\_date}\NormalTok{(start)}
+\CommentTok{\# Time difference of 2.354987 hours}
+
+\NormalTok{knn\_pca.eval.results}\SpecialCharTok{$}\NormalTok{predicted }\OtherTok{\textless{}{-}} 
+  \FunctionTok{predicted\_probs2classes}\NormalTok{(}\FunctionTok{as.matrix}\NormalTok{(knn\_pca.eval.results}\SpecialCharTok{$}\NormalTok{predicted.probs), }
+\NormalTok{                          Y.Labels)}
+
+\FunctionTok{put\_end\_date}\NormalTok{(start)}
+
+\NormalTok{knn\_pca.eval.results}\SpecialCharTok{$}\NormalTok{accuracy }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(knn\_pca.eval.results}\SpecialCharTok{$}\NormalTok{predicted }\SpecialCharTok{==}\NormalTok{ y\_test)}
+\CommentTok{\# [1] 0.8661671}
+
+\NormalTok{knn\_pca.eval.results}\SpecialCharTok{$}\NormalTok{targets }\OtherTok{\textless{}{-}}\NormalTok{ y\_test}
+\end{Highlighting}
+\end{Shaded}
+
+Finally, the following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/3.knn\%2Bpca.best-eval.R\#L130}{code snippet} caches the \emph{best model evaluation result} on the local disk:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{put\_log}\NormalTok{(}\StringTok{"Saving the Tuned \textasciigrave{}kNN+PCA MCC\textasciigrave{} Model evaluation results..."}\NormalTok{)}
+\FunctionTok{saveRDS}\NormalTok{(knn\_pca.eval.results,}
+        \AttributeTok{file =}\NormalTok{ knn\_pca.eval.results.backup)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## The evaluation results of the final `kNN+PCA MCC` Model 
+## has been saved to the following file:
+## data/models/knn+pca-mcc/knn+pca.eval-results.rds
+\end{verbatim}
+
+\begin{verbatim}
+## Accuracy of the predicted data for the `kNN+PCA MCC` Model 
+## tuned by `k` parameter:
+## 0.866167087998074
+\end{verbatim}
+
+\subsubsection{Visualization of the Final Model Evaluation Results}\label{visualization-of-the-final-model-evaluation-results}
+
+As stated in the \hyperref[visualization-of-model-evaluation-results]{Visualization of Model Evaluation Results} section above, the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L235-L291}{Visualization of the Final Model Evaluation Results} subsection in the \emph{orchestrator script}'s \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L178-L291}{kNN+PCA MCC Model} section visualizes the \emph{evaluation results} for the \emph{kNN+PCA MCC final model}.
+
+The implementation begins by \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L239}{loading the \emph{final model evaluation results}} from the cache file:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{stopifnot}\NormalTok{(}\FunctionTok{file.exists}\NormalTok{(knn\_pca.eval.results.backup))}
+\NormalTok{knn\_pca.eval.results }\OtherTok{\textless{}{-}} \FunctionTok{readRDS}\NormalTok{(knn\_pca.eval.results.backup)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## The evaluation results of the final `kNN+PCA MCC` Model 
+## has been loaded from the following file:
+## data/models/knn+pca-mcc/knn+pca.eval-results.rds
+\end{verbatim}
+
+The next step is to \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L247}{update the \emph{result table}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tblResults.knn\_pca }\OtherTok{\textless{}{-}} 
+  \FunctionTok{tblResults.AddRow}\NormalTok{(}\AttributeTok{method =} \StringTok{\textquotesingle{}kNN+PCA\textquotesingle{}}\NormalTok{,}
+                    \AttributeTok{acc\_value =}\NormalTok{ knn\_pca.eval.results}\SpecialCharTok{$}\NormalTok{accuracy,}
+                    \AttributeTok{comment =} \StringTok{"Fine{-}tuned using Principal Component Analysis (PCA) }
+\StringTok{integrated with k{-}Nearest Neighbors (kNN) Multiclass Classification (MCC)."}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Then the following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L253}{line of code} renders the \emph{result table}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{tblResults.kable}\NormalTok{(tblResults.knn\_pca)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{tabular}{>{\raggedright\arraybackslash}p{10em}>{\centering\arraybackslash}p{5em}>{\raggedright\arraybackslash}p{5em}>{\raggedright\arraybackslash}p{20em}}
+\toprule
+\textbf{Method} & \textbf{Accuracy} & \textbf{Loss} & \textbf{Comment}\\
+\midrule
+kNN+PCA & 0.8661671 & 0.1338329 & Fine-tuned using Principal Component Analysis (PCA) 
+integrated with k-Nearest Neighbors (kNN) Multiclass Classification (MCC).\\
+\bottomrule
+\end{tabular}
+
+Finally, the following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L256}{code snippet} caches the \emph{result table} on the local disk:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{put\_log}\NormalTok{(}\StringTok{"Saving Results Table for \textasciigrave{}\textasciigrave{} Model..."}\NormalTok{)}
+\FunctionTok{saveRDS}\NormalTok{(tblResults.knn\_pca,}
+        \AttributeTok{file =}\NormalTok{ tblResults.knn\_pca.backup)}
+\end{Highlighting}
+\end{Shaded}
+
+The last step before we can call the helper script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R}{model-visualization.shared.R}, which implements the actual visualization (as explained in the \hyperref[visualization-of-model-evaluation-results]{Visualization of Model Evaluation Results} section), is to prepare the \emph{visualization script's input parameters} based on the \emph{final model evaluation results}.
+
+This is done with the following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R}{code snippet}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#\textquotesingle{} Initialize the \textasciigrave{}plots.args\textasciigrave{} object containing argument values }
+\CommentTok{\#\textquotesingle{} for the visualization helper functions being called in the following script }
+\CommentTok{\#\textquotesingle{} about to launch:}
+\NormalTok{plots.args }\OtherTok{\textless{}{-}} \FunctionTok{init.plots\_args}\NormalTok{(}\AttributeTok{targets =}\NormalTok{ knn\_pca.eval.results}\SpecialCharTok{$}\NormalTok{targets,}
+                              \AttributeTok{predicted.probabilities =}\NormalTok{ knn\_pca.eval.results}\SpecialCharTok{$}\NormalTok{predicted.probs,}
+                              \AttributeTok{predicted.values =}\NormalTok{ knn\_pca.eval.results}\SpecialCharTok{$}\NormalTok{predicted,}
+                              \AttributeTok{model\_type =} \StringTok{"MCC"}\NormalTok{,}
+                              \AttributeTok{alg\_name =} \StringTok{"kNN+PCA"}\NormalTok{,}
+                              \AttributeTok{pca.export\_img.file\_name =} \StringTok{"knn+pca{-}mcc.best.eval.pca.png"}\NormalTok{,}
+                              \AttributeTok{pca.export\_img.dir =}\NormalTok{ knn\_pca.data.plots.dat.dir,}
+                              \AttributeTok{plots\_dat.file =}\NormalTok{ knn\_pca.eval.plots\_dat.file,}
+                              \AttributeTok{cm.export.img\_file =}\NormalTok{ knn\_pca.eval.conf.mx.img\_file,}
+                              \AttributeTok{cm.print.image =}\NormalTok{ T)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## The `plots.args` object of class `modelEvalResultPlotArgs` has been created for use to generate 
+## a visual representation of the DNNB MCC model evaluation results.
+\end{verbatim}
+
+Now, we are ready to visualize the \emph{kNN MCC final model evaluation results} using the helper script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R}{model-visualization.shared.R}.
+
+\paragraph{\texorpdfstring{\href{https://en.wikipedia.org/wiki/Receiver_operating_characteristic}{ROC Curves}}{ROC Curves}}\label{roc-curves}
+
+\hfill\break
+
+The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L26}{line of code}, implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L19-L32}{Plotting ROC Curves} section of the \emph{helper script}, plots the \emph{ROC curves}\autocite{IDS2_27.6}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{plots.dat}\SpecialCharTok{$}\NormalTok{ROC }\OtherTok{\textless{}{-}} \FunctionTok{plot.ROC\_curves}\NormalTok{(plots.args)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Function `plot.ROC_curves.plotsDat`: Using `S3 Method Dispatch` to call the `plot.ROC_curves.rocCurvesDat()` function... 
+## Function `plot.ROC_curves.rocCurvesDat`: Plotting the ROC curves...
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{C:/git/edx/ds/capstone/edx.capstone.choose-your-own/reports/HW-Chars.Recognition.Site/index_files/figure-latex/knn_pca@visulalization$roc-1.pdf}}
+
+\paragraph{Per-Class Accuracy (PCA) Bar Chart}\label{per-class-accuracy-pca-bar-chart}
+
+\hfill\break
+
+The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L36}{line of code}, implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L33-L45}{Plotting Per-Class Accuracy Bar Chart} section of the \emph{helper script}, plots the \emph{PCA Bar Chart}:
+
+\begin{verbatim}
+## # A tibble: 1 x 7
+##   format width height colorspace matte filesize density
+##   <chr>  <int>  <int> <chr>      <lgl>    <int> <chr>  
+## 1 PNG     1800   2400 sRGB       FALSE    98241 118x118
+\end{verbatim}
+
+\begin{flushleft}\includegraphics[width=1\linewidth]{index_files/figure-latex/knn_pca@visulalization$pca-1} \end{flushleft}
+
+\newpage
+
+\paragraph{\texorpdfstring{\href{https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/evaluation-metrics.html\#the-confusion-matrix}{Confusion Matrix (CM)}}{Confusion Matrix (CM)}}\label{confusion-matrix-cm}
+
+\hfill\break
+
+The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L}{code snippet} :
+
+The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L52}{line of code}, implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L46-L}{Plotting Confusion Matrix} section of the \emph{helper script}, provides a \emph{visual presentation} of the \emph{Confusion Matrix}\autocite{IDS2_27.3}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{plots.dat}\SpecialCharTok{$}\NormalTok{CM }\OtherTok{\textless{}{-}} \FunctionTok{plot.confusion\_matrix}\NormalTok{(plots.args)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 1 x 7
+##   format width height colorspace matte filesize density
+##   <chr>  <int>  <int> <chr>      <lgl>    <int> <chr>  
+## 1 PNG     2100   2100 sRGB       FALSE   347592 118x118
+\end{verbatim}
+
+\begin{flushleft}\includegraphics[width=1\linewidth]{index_files/figure-latex/knn_pca@visulalization$cm-1} \end{flushleft}
+
+\newpage
 
 \subsection{Random Forest (RF) MCC Model}\label{rf_model}
 
@@ -2923,29 +3496,36 @@ The script section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-
 
 The \emph{RF MCC model-building and tuning} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R}{1.rf-tuning.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L328}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L292-L418}{Random Forest (RF) MCC Model} section during execution, provided that the operation's cached result does not yet exist.
 
-\paragraph{\texorpdfstring{Load \emph{Train} part of the \emph{Default Flattened Split Set}}{Load Train part of the Default Flattened Split Set}}\label{rf.train_set.tuning}
+\paragraph{\texorpdfstring{Load \emph{Flattened 0.1/0.9 Train/Test Set}}{Load Flattened 0.1/0.9 Train/Test Set}}\label{rf.train_set.tuning}
 
 \hfill\break
+
+As with the \hyperref[knn_pca_mcc.train_set.tuning]{kNN+PCA MCC} model, the script section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R\#L22-L145}{Load Flattened 0.1/0.9 Train/Test Set} loads the pre-prepared, cached \emph{Flattened 0.1/0.9 Train/Test Set} as \hyperref[ds_flattened.0.1_0.9_split]{described above} in the \hyperref[splitting-the-flattened-training-set]{Splitting the Flattened Training Set} section, but this time uses both the \emph{Train} and \emph{Test} subsets for the \emph{model pretraining and tuning}.
+
+\begin{noteblock}
+Also, as with the \hyperref[knn_pca_mcc.train_set.tuning]{kNN+PCA MCC} model, the custom helper function \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R\#L227}{load\_datasets} loads datasets for building, training, and evaluating the \emph{RF MCC} model as well.
+
+\end{noteblock}
 
 \paragraph{Model Tuning}\label{rf.tuning}
 
 \hfill\break
 
-\subsubsection{\texorpdfstring{Retraining the \emph{Best Model}}{Retraining the Best Model}}\label{rf.retraining_best}
+\subsubsection{\texorpdfstring{Retraining and Evaluating the \emph{Final Model}}{Retraining and Evaluating the Final Model}}\label{rf.retraining_best}
 
-The \emph{identification and retraining of the best RF MCC model} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R}{2.rf-retraining.best-par.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L337}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L292-L418}{Random Forest (RF) MCC Model} section during execution, provided that the operation's cached result does not yet exist.
+Both the \emph{retraining and evaluation} of the \emph{RF MCC} model, with the \emph{best \texttt{mtry} parameter} identified in the same script, are performed by the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R}{2.rf-retraining.best-par.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L337}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L292-L418}{Random Forest (RF) MCC Model} section during execution, provided that the operation's cached result does not yet exist.
 
-\paragraph{\texorpdfstring{Load \emph{Default Flattened Split Set}}{Load Default Flattened Split Set}}\label{rf.retrain.train_set}
-
-\hfill\break
-
-The script section \href{}{Load Flattened Training Set} implements a feature that extracts the \emph{Training Set} from the \emph{Flattened Train/Test Set} prepared by \emph{default splitting}, as described above in the \hyperref[splitting-the-flattened-training-set]{Splitting the Flattened Training Set} section, after loading it from cache.
-
-\paragraph{\texorpdfstring{Retrain the \emph{Best Model}}{Retrain the Best Model}}\label{rf.best.retrain}
+\paragraph{\texorpdfstring{Load \emph{Default Flattened Train/Test Set}}{Load Default Flattened Train/Test Set}}\label{rf.retrain.train_set}
 
 \hfill\break
 
-\subsubsection{\texorpdfstring{The \emph{Best Model} Evaluation}{The Best Model Evaluation}}\label{rf.evaluation_best}
+As with the \hyperref[knn_pca_mcc.train_set.retrain]{kNN+PCA MCC} \emph{model retraining feature}, the script section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R\#L79-L197}{Load Default Flattened Train/Test Set} loads the pre-prepared, cached \emph{Flattened Train/Test Set} prepared by the \emph{default splitting} \hyperref[ds_flattened.default_split]{described above} in the \hyperref[splitting-the-flattened-training-set]{Splitting the Flattened Training Set} section, but this time it uses both the \emph{Train} and \emph{Test} subsets for \emph{retraining and evaluating the best model}.
+
+\paragraph{\texorpdfstring{Retrain the \emph{Final Model}}{Retrain the Final Model}}\label{rf.best.retrain}
+
+\hfill\break
+
+\subsubsection{\texorpdfstring{The \emph{Final Model} Evaluation}{The Final Model Evaluation}}\label{rf.evaluation_best}
 
 The \emph{RF MCC best model evaluation} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/.R}{.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L292-L418}{Random Forest (RF) MCC Model} section during execution, provided that the operation's cached result does not yet exist.
 
@@ -2953,7 +3533,7 @@ The \emph{RF MCC best model evaluation} feature is implemented in the \href{http
 
 \hfill\break
 
-\paragraph{\texorpdfstring{Evaluate the \emph{Best Model}}{Evaluate the Best Model}}\label{rf.best.eval}
+\paragraph{\texorpdfstring{Evaluate the \emph{Final Model}}{Evaluate the Final Model}}\label{rf.best.eval}
 
 \hfill\break
 
@@ -3011,7 +3591,7 @@ The \emph{DNN-based MCC model tuning} feature is implemented in the \href{https:
 
 \hfill\break
 
-\paragraph{\texorpdfstring{Retraining the \emph{Best Model}}{Retraining the Best Model}}\label{tdnn.retraining_best}
+\paragraph{\texorpdfstring{Retraining the \emph{Final Model}}{Retraining the Final Model}}\label{tdnn.retraining_best}
 
 \hfill\break
 
@@ -3021,11 +3601,11 @@ The \emph{identification and retraining of the best Tuned DNN-based (TDNN) MCC m
 
 \hfill\break
 
-\subparagraph{\texorpdfstring{Retrain the \emph{Best Model}}{Retrain the Best Model}}\label{tdnn.best.retrain}
+\subparagraph{\texorpdfstring{Retrain the \emph{Final Model}}{Retrain the Final Model}}\label{tdnn.best.retrain}
 
 \hfill\break
 
-\paragraph{\texorpdfstring{The \emph{Best Model} Evaluation}{The Best Model Evaluation}}\label{tdnn.evaluation_best}
+\paragraph{\texorpdfstring{The \emph{Final Model} Evaluation}{The Final Model Evaluation}}\label{tdnn.evaluation_best}
 
 \hfill\break
 
@@ -3035,7 +3615,7 @@ The \emph{TDNN MCC best model evaluation} feature is implemented in the \href{ht
 
 \hfill\break
 
-\subparagraph{\texorpdfstring{Evaluate the \emph{Best Model}}{Evaluate the Best Model}}\label{tdnn.best.eval}
+\subparagraph{\texorpdfstring{Evaluate the \emph{Final Model}}{Evaluate the Final Model}}\label{tdnn.best.eval}
 
 \hfill\break
 
@@ -3103,7 +3683,7 @@ Perform Tuning
 
 \hfill\break
 
-\paragraph{\texorpdfstring{Retraining the \emph{Best Model}}{Retraining the Best Model}}\label{tcnn.retraining_best}
+\paragraph{\texorpdfstring{Retraining the \emph{Final Model}}{Retraining the Final Model}}\label{tcnn.retraining_best}
 
 \hfill\break
 
@@ -3113,11 +3693,11 @@ The \emph{identification and retraining of the best TCNN MCC model} feature is i
 
 \hfill\break
 
-\subparagraph{\texorpdfstring{Retrain the \emph{Best Model}}{Retrain the Best Model}}\label{tcnn.best.retrain}
+\subparagraph{\texorpdfstring{Retrain the \emph{Final Model}}{Retrain the Final Model}}\label{tcnn.best.retrain}
 
 \hfill\break
 
-\subsubsection{\texorpdfstring{TCNN MCC (The \emph{Best Model}): Final Test}{TCNN MCC (The Best Model): Final Test}}\label{tcnn.final_test}
+\subsubsection{\texorpdfstring{TCNN MCC (The \emph{Final Model}): Final Test}{TCNN MCC (The Final Model): Final Test}}\label{tcnn.final_test}
 
 The \emph{Final Test} of the \emph{best (CNN-based MCC) model} developed in \emph{this Study} is performed using the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/tuner/4.tcnn-mcc.final-test.R}{4.tcnn-mcc.final-test.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L892-L1180}{CNN-based MCC Model Tuner} section during execution, provided the operation's cached result does not yet exist.
 
@@ -3125,7 +3705,7 @@ The \emph{Final Test} of the \emph{best (CNN-based MCC) model} developed in \emp
 
 \hfill\break
 
-\paragraph{\texorpdfstring{Perform the \emph{Best Model}}{Perform the Best Model}}\label{tcnn.do.final_test}
+\paragraph{\texorpdfstring{Perform the \emph{Final Model}}{Perform the Final Model}}\label{tcnn.do.final_test}
 
 \chapter{Results}\label{results}
 

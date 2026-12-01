@@ -37,8 +37,14 @@ if(!dir.exists(data.models.rf.plots.dat.dir))
 
 The *RF MCC model-building and tuning* feature is implemented in the [1.rf-tuning.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R) script, which the *orchestrator* script [conditionally invokes](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L328) from its [Random Forest (RF) MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L292-L418) section during execution, provided that the operation's cached result does not yet exist.
 
-##### Load *Train* part of the *Default Flattened Split Set* {#rf.train_set.tuning}
+##### Load *Flattened 0.1/0.9 Train/Test Set* {#rf.train_set.tuning}
 \
+
+As with the [kNN+PCA MCC](#knn_pca_mcc.train_set.tuning) model, the script section [Load Flattened 0.1/0.9 Train/Test Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R#L22-L145) loads the pre-prepared, cached *Flattened 0.1/0.9 Train/Test Set* as [described above](#ds_flattened.0.1_0.9_split) in the [Splitting the Flattened Training Set] section, but this time uses both the *Train* and *Test* subsets for the *model pretraining and tuning*. 
+
+::: {.noteblock data-latex=""}
+Also, as with the [kNN+PCA MCC](#knn_pca_mcc.train_set.tuning) model, the custom helper function [load_datasets](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L227) loads datasets for building, training, and evaluating the *RF MCC* model as well.
+:::
 
 
 ##### Model Tuning {#rf.tuning}
@@ -46,29 +52,30 @@ The *RF MCC model-building and tuning* feature is implemented in the [1.rf-tunin
 
 
 
-#### Retraining the *Best Model* {#rf.retraining_best}
+#### Retraining and Evaluating the *Final Model* {#rf.retraining_best}
 
-The *identification and retraining of the best RF MCC model* feature is implemented in the [2.rf-retraining.best-par.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R) script, which the *orchestrator* script [conditionally invokes](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L337) from its [Random Forest (RF) MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L292-L418) section during execution, provided that the operation's cached result does not yet exist.
-
-
+Both the *retraining and evaluation* of the *RF MCC* model, with the *best `mtry` parameter* identified in the same script, are performed by the [2.rf-retraining.best-par.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R) script, which the *orchestrator* script [conditionally invokes](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L337) from its [Random Forest (RF) MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L292-L418) section during execution, provided that the operation's cached result does not yet exist.
 
 
-##### Load *Default Flattened Split Set* {#rf.retrain.train_set}
+
+
+##### Load *Default Flattened Train/Test Set* {#rf.retrain.train_set}
 \
 
-The script section [Load Flattened Training Set]() implements a feature that extracts the *Training Set* from the *Flattened Train/Test Set* prepared by *default splitting*, as described above in the [Splitting the Flattened Training Set] section, after loading it from cache.
+As with the [kNN+PCA MCC](#knn_pca_mcc.train_set.retrain) *model retraining feature*, the script section [Load Default Flattened Train/Test Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R#L79-L197) loads the pre-prepared, cached *Flattened Train/Test Set* prepared by the *default splitting* [described above](#ds_flattened.default_split) in the [Splitting the Flattened Training Set] section, but this time it uses both the *Train* and *Test* subsets for *retraining and evaluating the best model*. 
 
-##### Retrain the *Best Model* {#rf.best.retrain}
+
+##### Retrain the *Final Model* {#rf.best.retrain}
 \
 
-#### The *Best Model* Evaluation {#rf.evaluation_best}
+#### The *Final Model* Evaluation {#rf.evaluation_best}
 
 The *RF MCC best model evaluation* feature is implemented in the [.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/.R) script, which the *orchestrator* script [conditionally invokes](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L) from its [Random Forest (RF) MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L292-L418) section during execution, provided that the operation's cached result does not yet exist.
 
 ##### Prepare *Test Set* {#rf.eval.test_set}
 \
 
-##### Evaluate the *Best Model* {#rf.best.eval}
+##### Evaluate the *Final Model* {#rf.best.eval}
 \
 
 

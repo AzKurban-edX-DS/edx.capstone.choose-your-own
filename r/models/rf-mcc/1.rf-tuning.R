@@ -19,12 +19,9 @@ stopifnot(file.exists(ds.flatten.0.1split.file))
 
 start <- put_start_date()
 
-## Prepare Input Datasets ------------------------------------------------------
+## Load Flattened 0.1/0.9 Train/Test Set ---------------------------------------
 
-
-### Loading Split Flattened Dataset allocated 10% for the Training Set ---------
-
-put_log("Loading the Split Flattened Dataset from the backup file...")
+put_log("Loading the Light Flattened Train/Test Set from the backup file...")
 
 ds <- load_datasets(ds.flatten.0.1split.file)
 

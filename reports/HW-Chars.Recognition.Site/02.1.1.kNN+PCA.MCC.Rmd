@@ -14,7 +14,6 @@ This model is described in detail in the subsection [Random Forest (RF) MCC Mode
 [Section 31.5: Model tuning and diagnostics](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#sec-knn-in-practice) of the *Course Textbook* helps us understand \myquote{the process of model selection and tuning}. Specifically, *the author* demonstrates \myquote{how to train and evaluate models in `R`, choose appropriate hyperparameters, such as `k` for kNN and tree-related parameters for random forests, and assess performance using cross-validation}[@IDS2_31.5] 
 
 \newpage
-@# --------
 
 ### kNN+PCA MCC Model {#knn_pca_model}
 
@@ -56,10 +55,10 @@ The *kNN+PCA MCC model-building and tuning* feature is implemented in the [1.knn
 *"Conditionally"* means that the *orchestrator* script ([index.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R)) calls the *pipeline stage (child) script* if and only if the results of the *child script* execution are not yet cached on disk. Otherwise, it just loads the results from the cache.   
 :::
 
-##### Prepare *Training Set* {#knn_pca_mcc.train_set.tuning}
+##### Load *"Light" Flattened Training Set* {#knn_pca_mcc.train_set.tuning}
 \
 
-The implementation starts in the [Load Light (Flattened) Training Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/1.knn%2Bpca.build%26tune.R#L23-L93) section with loading the preliminary prepared and cached *Flattened Split Dataset* as described [above](#ds_flatten.splitting0.1_0.9) in the [Splitting the Flattened Training Set](#ds_flatten.splitting0.1_0.9) section. 
+The implementation starts in the [Load Light (Flattened) Training Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/1.knn%2Bpca.build%26tune.R#L23-L93) section by loading the pre-prepared, cached *Flattened Train/Test Set* as [described above](#ds_flattened.0.1_0.9_split) in the [Splitting the Flattened Training Set] section. Then it extracts the *Train Set* for the *model pretraining and tuning*.
 
 Below, we show a simplified [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/1.knn%2Bpca.build%26tune.R#L27-L94) that performs this operation.
 
@@ -164,10 +163,14 @@ The [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-o
 trellis.par.set(caretTheme())
 plot(k1_8nn_pca.model, 
      main = "`kNN+PCA` Multiclass Classifier Model Tuning Results")
+```
 
-# acc.max.idx <- which.max(k1_8nn_pca.model$results$Accuracy)
-# k1_8nn_pca.max_accuracy <- k1_8nn_pca.model$results$Accuracy[acc.max.idx]
-# k1_8nn.best <- k1_8nn_pca.model$results$k[acc.max.idx]
+::: { #knn_pca.tuning.best_results .sidebar }
+The best results of the *model tuning* are as follows:
+```{r knn_pca@train$best_model }
+acc.max.idx <- which.max(k1_8nn_pca.model$results$Accuracy)
+k1_8nn_pca.max_accuracy <- k1_8nn_pca.model$results$Accuracy[acc.max.idx]
+k1_8nn.best <- k1_8nn_pca.model$results$k[acc.max.idx]
 
 ```
 ```{r knn_pca@train$print_resuls, echo=FALSE}
@@ -175,42 +178,394 @@ print_log("The best result of tuning are as follows:
 %1", capture.output(data.frame(k = as.integer(k1_8nn.best),
                                accuracy = k1_8nn_pca.max_accuracy)))
 ```
+:::
 
-#### Retraining the *Best Model* {#knn_pca_mcc.retraining_best}
+#### Retraining the *Final Model* {#knn_pca_mcc.retraining_best}
 
 The *identification and retraining of the best KNN+PCA MCC model* feature is implemented in the [2.knn+pca.re-train.best-k.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/2.knn%2Bpca.re-train.best-k.R) script, which the *orchestrator* script [conditionally invokes](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L218) from its [kNN+PCA MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L176-L291) section during execution, provided that the operation's cached result does not yet exist.
 
 
-##### Prepare *Training Set* {#knn_pca_mcc.train_set.retrain}
+##### Load *Default Flattened Training Set* {#knn_pca_mcc.train_set.retrain}
 \
 
-The script section [Load Flattened Training Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/2.knn%2Bpca.re-train.best-k.R#L18-L83) implements a feature that extracts the *Training Set* from the *Flattened Train/Test Set* prepared by *default splitting*, as described above in the [Splitting the Flattened Training Set] section, after loading it from cache.
+The script section [Load Default (Flattened) Training Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/2.knn%2Bpca.re-train.best-k.R#L18-L83) extracts the *Training subset* from the *Flattened Train/Test Set* prepared by *default splitting*, as [described above](#ds_flattened.default_split) in the [Splitting the Flattened Training Set] section, after loading it from cache.
 
-##### Retrain the *Best Model* {#knn_pca_mcc.best.retrain}
+::: {.noteblock data-latex=""}
+As in the [Model Building and Tuning](#knn_pca_mcc.build) section, the custom helper function [load_datasets](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L227) is used, but this time for loading the [Default Split of the Flattened Dataset](#ds_flattened.default_split)
+:::
+
+Below is the simplified [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/2.knn%2Bpca.re-train.best-k.R#L18-L82) that performs the operation:
+```{r knn_pca@retrain$ds_load, output.size="footnotesize"}
+### Load Default (Flattened) Training Set
+stopifnot(file.exists(ds.flatten.split.file))
+ds <- load_datasets(ds.flatten.split.file)
+```
+
+::: { #knn_pca.ds_struct .sidebar }
+```{r knn_pca@retrain$ds_load$echo-off, echo=FALSE, output.size="footnotesize"}
+put_log("The Default Flattened Train/Test Set has the follwoing structure:
+%1", capture.output(str(ds)))
+```
+:::
+
+```{r knn_pca@retrain$ds_load$x_train}
+x_train <- ds$train$x
+```
+```{r knn_pca@retrain$ds_load$x_train.balanced, echo=FALSE, output.size="footnotesize"}
+put_log("The Train set is balanced with respect to the set of classes:
+%1", capture.output(print(ds$train$class_groups$groupByClass, n = N.classes)))
+```
+```{r knn_pca@retrain$ds_load$y_train}
+y_train <- ds$train$class_groups$classID
+rm(ds)
+```
+```{r knn_pca@retrain$ds_load$y_train.struct, echo=FALSE, output.size="footnotesize"}
+put_log("The `y_train` object data structure (contains the set of Target Labels):
+%1", capture.output(str(y_train)))
+```
+
+Finally, the code snippet below verifies the *Train Set* consistency:
+```{r knn_pca@retrain$ds_load$train_set$verify}
+stopifnot(sum(as.character(y_train) != rownames(x_train)) == 0)
+stopifnot(nrow(x_train) == length(y_train))
+```
+
+
+##### Retrain the *Final Model* {#knn_pca_mcc.best.retrain}
 \
 
-#### The *Best Model* Evaluation {#knn_pca_mcc.evaluation_best}
+```{r knn_pca@retrain$setup, include=FALSE}
+stopifnot(file.exists(k_best.nn_pca.model.backup.path))
+k_best.nn_pca.model <- readRDS(k_best.nn_pca.model.backup.path)
+
+```
+
+The operation starts with [loading the *pretrained model*](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/2.knn%2Bpca.re-train.best-k.R#L94) tuned on the [previous *Stage*](#knn_pca_mcc.tuning) from the cache:
+```{r knn_pca@retrain$load_tuning_results, eval= FALSE}
+stopifnot(file.exists(k1_8nn_pca.model.backup.path))
+k1_8nn_pca.model <- readRDS(k1_8nn_pca.model.backup.path)
+```
+```{r knn_pca@retarain$model_loaded_from, echo=FALSE}
+put_log("The Model `kNN+PCA` pre-trained on the 10% size Training Set 
+for *k* values ranged from 1 to 8 has been loaded from the following file:
+`%1`", k1_8nn_pca.model.backup.path)
+```
+
+To identify the *best model* from the *tuning results*, the same [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/2.knn%2Bpca.re-train.best-k.R#L101-L102) is used as we showed at the [Model Tuning *Stage*](#knn_pca.tuning.best_results):
+```{r knn_pca@retrain$best_model$identify, eval=FALSE}
+acc.max.idx <- which.max(k1_8nn_pca.model$results$Accuracy)
+k1_8nn_pca.max_accuracy <- k1_8nn_pca.model$results$Accuracy[acc.max.idx]
+k1_8nn.best <- k1_8nn_pca.model$results$k[acc.max.idx]
+```
+```{r knn_pca@retrain$print_resuls, echo=FALSE}
+print_log("The best `k` parameter value is as follows:
+`k1_8nn.best`: %1", as.integer(k1_8nn.best))
+```
+
+Now, we are ready to retrain the model using the following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/2.knn%2Bpca.re-train.best-k.R#L105-L128):
+```{r knn_pca@retrain$best_model, eval=FALSE}
+cl <- makeCluster(N_pcCores)
+registerDoParallel(cl)
+
+#flush.console()
+k_best.nn_pca.model <- 
+  caret::train(x_train, 
+               y_train, 
+               method = "knn", 
+               preProcess = "pca",
+               trControl = trainControl("cv", 
+                                        number = 5, 
+                                        p = 0.95,
+                                        preProcOptions = list(thresh = 0.9),
+                                        verboseIter = TRUE),
+               tuneGrid = data.frame(k = k1_8nn.best)) # *k* = 5
+stopCluster(cl)
+stopImplicitCluster()
+rm(cl)
+
+put_log("The Model `kNN+PCA MCC` has been trained on the 80% size Training Set")
+```
+
+::: {.noteblock data-latex=""}
+As in the [Model Tuning Stage](#knn_pca_mcc.tuning), in the *code snippet above*, we use the *parallelization* feature from the [doParallel](https://cran.r-project.org/web/packages/doParallel/index.html) package to reduce the time cost of the tuning process, as explained in [Sections 31.4 and 31.5](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#parallelization) of the *Course Textbook* [@IDS2_31.4;@IDS2_31.5.1]
+:::
+
+Once the *model retraining job* completes, the following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/2.knn%2Bpca.re-train.best-k.R#L130) caches the *model retrained result* on the local disk:
+```{r knn_pca@retrain$cache, eval= FALSE}
+
+put_log("Caching `kNN+PCA MCC` model...")
+saveRDS(k_best.nn_pca.model, 
+        file = k_best.nn_pca.model.backup.path)
+```
+
+Finally, the *stage of retraining the model with the best $k$ parameter* concludes with the following results:
+```{r knn_pca@retrain$model_cached, echo=FALSE}
+put_log("Summary of the final kNN+PCA MCC model 
+retrained with the best `k` parameter:
+%1", capture.output(k_best.nn_pca.model))
+
+put_log("The model `kNN+PCA MCC` retrained on the 80% size Training Set 
+with the best *k* parameter value has been cached in the following file:
+`%1`", k_best.nn_pca.model.backup.path)
+```
+
+
+#### The *Final Model* Evaluation {#knn_pca_mcc.evaluation_best}
 
 The *KNN+PCA MCC best model evaluation* feature is implemented in the [3.knn+pca.best-eval.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/3.knn%2Bpca.best-eval.R) script, which the *orchestrator* script [conditionally invokes](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L227) from its [kNN+PCA MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L176-L291) section during execution, provided that the operation's cached result does not yet exist.
 
 
-##### Prepare *Test Set* {#knn_pca_mcc.eval.test_set}
+##### Load *Default Flattened Test Set* {#knn_pca_mcc.eval.test_set}
 \
 
-The script section [Load Flattened Test Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/3.knn%2Bpca.best-eval.R#L14-L81) implements a feature that extracts the *Test Set* from the *Flattened Train/Test Set* prepared by *default splitting*, as described above in the [Splitting the Flattened Training Set] section, after loading it from cache.
+The script section [Load Default (Flattened) Test Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/3.knn%2Bpca.best-eval.R#L14-L81) extracts the *Test subset* from the *Flattened Train/Test Set* prepared by the *default splitting*, as [described above](#ds_flattened.default_split) in the [Splitting the Flattened Training Set] section, after it is loaded from the cache.
+As before, the custom helper function [load_datasets](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L227) loads the *Train/Test* set. 
+
+Below is the simplified [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/3.knn%2Bpca.best-eval.R#L14-L81) that performs the operation:
+```{r knn_pca@eval$ds_load, output.size="footnotesize"}
+### Load Default (Flattened) Training Set
+stopifnot(file.exists(ds.flatten.split.file))
+ds <- load_datasets(ds.flatten.split.file)
+```
+
+::: {.noteblock data-latex=""}
+The loaded dataset is the same as in the [previous step](#knn_pca.ds_struct) because it comes from the same cache file.
+:::
+
+The following line of code stores the *Test Set* in the `x_test` object:
+```{r knn_pca@eval$ds_load$x_train}
+x_test <- ds$test$x
+```
+```{r knn_pca@eval$ds_load$x_train.balanced, echo=FALSE, output.size="footnotesize"}
+put_log("The Test set is balanced with respect to the set of classes:
+%1", capture.output(print(ds$test$class_groups$groupByClass, n = N.classes)))
+```
+```{r knn_pca@eval$ds_load$y_train}
+y_test <- ds$test$class_groups$classID
+rm(ds)
+```
+```{r knn_pca@eval$ds_load$y_train.struct, echo=FALSE, output.size="footnotesize"}
+put_log("The `y_train` object data structure (contains the set of Target Labels):
+%1", capture.output(str(y_train)))
+```
+
+Finally, the code snippet below verifies the *Test Set* consistency:
+```{r knn_pca@eval$ds_load$train_set$verify}
+stopifnot(sum(as.character(y_test) != rownames(x_test)) == 0)
+stopifnot(nrow(x_test) == length(y_test))
+```
 
 
-##### Evaluate the *Best Model* {#knn_pca_mcc.best.eval}
+##### Evaluate the *Final Model* {#knn_pca_mcc.best.eval}
 \
 
+```{r knn_pca@eval$setup, include=FALSE}
+stopifnot(file.exists(knn_pca.eval.results.backup))
+knn_pca.eval.results <- readRDS(knn_pca.eval.results.backup)
+```
+
+The operation starts with [loading the *retrained best model*](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/3.knn%2Bpca.best-eval.R#L84) from the cache:
+```{r knn_pca@eval$load_tuned_model}
+stopifnot(file.exists(k_best.nn_pca.model.backup.path))
+k_best.nn_pca.model <- readRDS(k_best.nn_pca.model.backup.path)
+```
+```{r knn_pca@eval$model_loaded_from, echo=FALSE}
+put_log("The `kNN+PCA MCC` Model trained for the best `k` value 
+has been loaded from the following backup file:
+%1", k_best.nn_pca.model.backup.path)
+```
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/3.knn%2Bpca.best-eval.R#L93=L) evaluates the final model, builds an evaluation result object, and caches it on the local disk: 
+```{r knn_pca@eval$do, eval=FALSE}
+knn_pca.eval.results <- list()
+
+put_log("Constructing predictions using the `kNN+PCA MCC` Model trained for the best *k* value...")
+
+cl <- makeCluster(N_pcCores)
+registerDoParallel(cl)
+
+knn_pca.eval.results$predicted.probs <- caret::predict.train(k_best.nn_pca.model, 
+                                                             newdata = x_test,
+                                                             type = "prob",
+                                                             verbose = TRUE)
+put_end_date(start)
+
+stopCluster(cl)
+stopImplicitCluster()
+put_end_date(start)
+# Time difference of 2.354987 hours
+
+knn_pca.eval.results$predicted <- 
+  predicted_probs2classes(as.matrix(knn_pca.eval.results$predicted.probs), 
+                          Y.Labels)
+
+put_end_date(start)
+
+knn_pca.eval.results$accuracy <- mean(knn_pca.eval.results$predicted == y_test)
+# [1] 0.8661671
+
+knn_pca.eval.results$targets <- y_test
+
+```
+
+Finally, the following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/3.knn%2Bpca.best-eval.R#L130) caches the *best model evaluation result* on the local disk:
+```{r knn_pca@eval$save_results, eval=FALSE}
+put_log("Saving the Tuned `kNN+PCA MCC` Model evaluation results...")
+saveRDS(knn_pca.eval.results,
+        file = knn_pca.eval.results.backup)
+```
+```{r knn_pca@eval$results, echo=FALSE}
+put_log("The evaluation results of the final `kNN+PCA MCC` Model 
+has been saved to the following file:
+%1", knn_pca.eval.results.backup)
+
+put_log("Accuracy of the predicted data for the `kNN+PCA MCC` Model 
+tuned by `k` parameter:
+%1", knn_pca.eval.results$accuracy)
+```
+
+#### Visualization of the Final Model Evaluation Results
+
+As stated in the [Visualization of Model Evaluation Results] section above, the [Visualization of the Final Model Evaluation Results](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L235-L291) subsection in the *orchestrator script*'s [kNN+PCA MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L178-L291) section visualizes the *evaluation results* for the *kNN+PCA MCC final model*.
+
+The implementation begins by [loading the *final model evaluation results*](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L239) from the cache file:
+```{r knn_pca@eval@load_results}
+stopifnot(file.exists(knn_pca.eval.results.backup))
+knn_pca.eval.results <- readRDS(knn_pca.eval.results.backup)
+```
+```{r knn_pca@eval@results_loaded, echo=FALSE}
+put_log("The evaluation results of the final `kNN+PCA MCC` Model 
+has been loaded from the following file:
+%1", knn_pca.eval.results.backup)
+```
+
+
+The next step is to [update the *result table*](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L247)
+```{r knn_pca@eval@result_table$add_row}
+tblResults.knn_pca <- 
+  tblResults.AddRow(method = 'kNN+PCA',
+                    acc_value = knn_pca.eval.results$accuracy,
+                    comment = "Fine-tuned using Principal Component Analysis (PCA) 
+integrated with k-Nearest Neighbors (kNN) Multiclass Classification (MCC).")
+
+```
+
+Then the following [line of code](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L253) renders the *result table*:
+```{r knn_pca@eval@result_table$render}
+tblResults.kable(tblResults.knn_pca)
+```
+
+Finally, the following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L256) caches the *result table* on the local disk:
+```{r knn_pca@eval@result_table$cache, eval=FALSE}
+put_log("Saving Results Table for `` Model...")
+saveRDS(tblResults.knn_pca,
+        file = tblResults.knn_pca.backup)
+```
+```{r knn_pca@eval@result_table$cached, include=FALSE}
+put_log("The Results Table for `` Model has been saved to the following file:
+%1", tblResults.knn_pca.backup)
+```
+
+The last step before we can call the helper script [model-visualization.shared.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R), which implements the actual visualization (as explained in the [Visualization of Model Evaluation Results] section), is to prepare the *visualization script's input parameters* based on the *final model evaluation results*.
+```{r knn_pca@visulalization$input_params$setup, include=FALSE}
+knn_pca.eval.plots_dat.file.bak <- knn_pca.eval.plots_dat.file
+knn_pca.eval.plots_dat.file <- NULL
+plots.dat <- list()
+```
+
+This is done with the following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R):
+```{r knn_pca@visulalization$input_params}
+#' Initialize the `plots.args` object containing argument values 
+#' for the visualization helper functions being called in the following script 
+#' about to launch:
+plots.args <- init.plots_args(targets = knn_pca.eval.results$targets,
+                              predicted.probabilities = knn_pca.eval.results$predicted.probs,
+                              predicted.values = knn_pca.eval.results$predicted,
+                              model_type = "MCC",
+                              alg_name = "kNN+PCA",
+                              pca.export_img.file_name = "knn+pca-mcc.best.eval.pca.png",
+                              pca.export_img.dir = knn_pca.data.plots.dat.dir,
+                              plots_dat.file = knn_pca.eval.plots_dat.file,
+                              cm.export.img_file = knn_pca.eval.conf.mx.img_file,
+                              cm.print.image = T)
+```
+```{r knn_pca@visulalization$input_params.created, echo=FALSE}
+put_log("The `plots.args` object of class `%1` has been created for use to generate 
+a visual representation of the DNNB MCC model evaluation results.",
+        class(plots.args))
+```
+```{r knn_pca@visulalization$input_params$restore, include=FALSE}
+knn_pca.eval.plots_dat.file <- knn_pca.eval.plots_dat.file.bak
+pca.export_img.file_name <- "knn+pca-mcc.best.eval.pca.png"
+pca.export_img.full_path <- file.path(knn_pca.data.plots.dat.dir, pca.export_img.file_name)
+
+```
+```{r knn_pca@visulalization$input_params$hidden, include=FALSE}
+#' Initialize the `plots.args` object containing argument values 
+#' for the visualization helper functions being called in the following script 
+#' about to launch:
+plots.args <- init.plots_args(targets = knn_pca.eval.results$targets,
+                              predicted.probabilities = knn_pca.eval.results$predicted.probs,
+                              predicted.values = knn_pca.eval.results$predicted,
+                              model_type = "MCC",
+                              alg_name = "kNN+PCA",
+                              pca.export_img.file_name = pca.export_img.file_name,
+                              pca.export_img.dir = knn_pca.data.plots.dat.dir,
+                              plots_dat.file = knn_pca.eval.plots_dat.file,
+                              cm.export.img_file = knn_pca.eval.conf.mx.img_file,
+                              cm.print.image = T)
+```
+
+Now, we are ready to visualize the *kNN MCC final model evaluation results* using the helper script [model-visualization.shared.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R).
+
+##### [ROC Curves](https://en.wikipedia.org/wiki/Receiver_operating_characteristic)
+\
+
+The following [line of code](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L26), implemented in the [Plotting ROC Curves](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L19-L32) section of the *helper script*, plots the *ROC curves*[@IDS2_27.6]:
+```{r knn_pca@visulalization$roc}
+plots.dat$ROC <- plot.ROC_curves(plots.args)
+```
+
+##### Per-Class Accuracy (PCA) Bar Chart
+\
+
+The following [line of code](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L36), implemented in the [Plotting Per-Class Accuracy Bar Chart](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L33-L45) section of the *helper script*, plots the *PCA Bar Chart*:
+```{r knn_pca@visulalization$pca.no-eval, eval=FALSE, include=FALSE}
+plots.args$PCA$export_img.height <- 8
+plots.args$PCA$export_img.width <- 6
+
+plots.dat$PCA <- barPlot.accuracy_by_class(plots.args)
+```
+```{r knn_pca@visulalization$pca, echo=FALSE, out.width="100%", fig.height=10, fig.align="left" }
+stopifnot(file.exists(pca.export_img.full_path))
+img <- magick::image_read(pca.export_img.full_path)
+print(img)
+
+```
+
+\newpage
+
+##### [Confusion Matrix (CM)](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/evaluation-metrics.html#the-confusion-matrix)
+\
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L) :
+
+The following [line of code](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L52), implemented in the [Plotting Confusion Matrix](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L46-L) section of the *helper script*, provides a *visual presentation* of the *Confusion Matrix*[@IDS2_27.3]:
+```{r knn_pca@visulalization$cm$no-eval, eval=FALSE}
+plots.dat$CM <- plot.confusion_matrix(plots.args)
+```
+```{r knn_pca@visulalization$cm, echo=FALSE, out.width="100%", fig.align="left" }
+stopifnot(file.exists(knn_pca.eval.conf.mx.img_file))
+img <- magick::image_read(knn_pca.eval.conf.mx.img_file)
+print(img)
+
+```
 
 
 
 
-
-
-
-
-```{r intro.datasets-knn_pca@close-log, include=FALSE}
+```{r knn_pca@close-log, include=FALSE}
 log_close()
 ```
+
+\newpage

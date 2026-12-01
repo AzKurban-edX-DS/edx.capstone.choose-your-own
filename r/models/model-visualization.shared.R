@@ -55,7 +55,7 @@ plots.dat$CM <- plot.confusion_matrix(plots.args)
 class(plots.dat$CM)
 summary(plots.dat$CM)
 
-if(class(plots.args) == 'modelEvalResultPlotArgs') {
+if(!is.null(plots.args$plots_dat.file) && class(plots.args) == 'modelEvalResultPlotArgs') {
   put_log("Saving the model-related plots input data object to file...")
   
   saveRDS(plots.dat,
