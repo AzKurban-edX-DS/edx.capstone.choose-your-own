@@ -173,7 +173,7 @@
 \makeatother
 \subtitle{edX HarvardX: PH125.9x - Data Science: Capstone}
 \author{Azamat Kurbanaev}
-\date{2026-12-01}
+\date{2026-12-03}
 
 \begin{document}
 \maketitle
@@ -478,17 +478,7 @@ The \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/m
 
 The workflow systematically develops and tests four distinct machine learning architectures, logs evaluation metrics in a comparative results table, and concludes with an in-depth error analysis of common misclassifications.
 
-Additionally, for each model, it generates a visual representation of the following metrics:
-
-\begin{itemize}
-\tightlist
-\item
-  \href{https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc\#:~:text=Precision\%2Drecall\%20curves\%20are\%20created,x\%2Daxis\%20across\%20all\%20thresholds.}{ROC curves};
-\item
-  \href{https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/evaluation-metrics.html\#the-confusion-matrix}{Confusion Matrix};
-\item
-  (\emph{A custom metric}) \textbf{\emph{Per-Class Accuracy (PCA)}} (calculated by the user-defined helper function \hyperref[func.MCClassifier.accuracy.by_class]{MCClassifier.accuracy.by\_class} described in section \hyperref[appndx_a.mh.calc_pca.bar_chart]{Models Helper / Calculating PCA \& Constructing Bar Chart} of \hyperref[appndx_a]{Appendix A}).
-\end{itemize}
+Additionally, for each model's evaluation results, it generates a visual representation using a dedicated helper script (shared across all models), \hyperref[appndx_b.model_visual.shared]{model-visualization.shared.R}, described below in \hyperref[appndx_b.model_visual.shared]{Appendix B}.
 
 \paragraph{\texorpdfstring{\href{https://soulpageit.com/ai-glossary/shallow-learning-explained/}{Shallow Learning (SL)} Models}{Shallow Learning (SL) Models}}\label{shallow-learning-sl-models}
 
@@ -539,36 +529,36 @@ The \emph{DL models} are implemented in the following sections of the script:
 
 \hfill\break
 
-Each model's evaluation results are visualized by running the dedicated helper script (shared across all models), \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R}{model-visualization.shared.R}, which implements the visualization feature.
+Each model's evaluation results are visualized by running the dedicated helper script (shared across all models), \hyperref[appndx_b.model_visual.shared]{model-visualization.shared.R}, describe in \hyperref[appndx_b.model_visual.shared]{Appendix B} to \emph{this Report}.
 
 This script is called from the following model-specific sections of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R}{index.R} script:
 
 \begin{itemize}
 \tightlist
 \item
-  At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L283}{line 283} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L235-L291}{Visualization of the Final Model Evaluation Results} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L178-L291}{kNN+PCA MCC Model} section;
+  At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L283}{line 283} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L235-L291}{Visualization of Evaluation Results} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L178-L291}{kNN+PCA MCC Model} section;
 \item
-  At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L410}{line 410} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L345-L418}{Visualization of the Final Model Evaluation Results} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L292-L418}{Random Forest (RF) MCC Model} section;
+  At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L410}{line 410} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L345-L418}{Visualization of Evaluation Results} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L292-L418}{Random Forest (RF) MCC Model} section;
 \item
   At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L563}{line 563} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L472-L571}{Model Evaluation Results Visualization} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L420-L571}{DNN-Based Basic MCC Model} section;
 \item
-  At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L727}{line 727} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L642-L734}{Visualization of the Final Model Evaluation Results} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L572-L734}{DNN-Based MCC Model Tuning} section;
+  At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L727}{line 727} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L642-L734}{Visualization of Evaluation Results} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L572-L734}{DNN-Based MCC Model Tuning} section;
 \item
   At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L883}{line 883} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L793-L891}{Model Evaluation Results Visualization} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L738-L891}{CNN-based Basic MCC Model} section;
 \item
   At \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L1091}{line 1091} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L978-L1178}{Final Test Results Visualization} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L892-L1178}{CNN-based MCC Model Tuning} section.
 \end{itemize}
 
-As already mentioned at the beginning of the \hyperref[machine-learning-model-pipelines]{Machine Learning Model Pipelines} section, the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R}{model-visualization.shared.R} script visualizes the following metrics:
+As already mentioned at the beginning of the \hyperref[machine-learning-model-pipelines]{Machine Learning Model Pipelines} section, the \hyperref[appndx_b.model_visual.shared]{model-visualization.shared.R} script visualizes the following metrics:
 
 \begin{itemize}
 \tightlist
 \item
-  \href{https://www.geeksforgeeks.org/machine-learning/roc-curves-for-multiclass-classification-in-r/}{ROC curves} (implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L19-L32}{Plotting ROC Curves} section of the script);
+  \href{https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc\#:~:text=Precision\%2Drecall\%20curves\%20are\%20created,x\%2Daxis\%20across\%20all\%20thresholds.}{ROC curves};
 \item
-  \textbf{\emph{Per-Class Accuracy (PCA)}} (implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L33-L45}{Plotting Per-Class Accuracy Bar Chart} section);
+  \href{https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/evaluation-metrics.html\#the-confusion-matrix}{Confusion Matrix};
 \item
-  \href{https://cran.r-project.org/web/packages/cvms/vignettes/Creating_a_confusion_matrix.html}{Confusion Matrix} (implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L46-L69}{Plotting Confusion Matrix} section).
+  (\emph{A custom metric}) \textbf{\emph{Per-Class Accuracy (PCA)}} (calculated by the user-defined helper function \hyperref[func.MCClassifier.accuracy.by_class]{MCClassifier.accuracy.by\_class} described in section \hyperref[appndx_a.mh.calc_pca.bar_chart]{Models Helper / Calculating PCA \& Constructing Bar Chart} of \hyperref[appndx_a]{Appendix A}).
 \end{itemize}
 
 \paragraph{\texorpdfstring{The \emph{Final Test} of the Best Model}{The Final Test of the Best Model}}\label{the-final-test-of-the-best-model}
@@ -786,9 +776,8 @@ We can use the following code snippet to prepare a few sample images, both 28x28
 \footnotesize
 
 \begin{verbatim}
-##  [1] "#: 28x28px" "$: 28x28px" "&: 28x28px" "@: 28x28px" "1: 32x32px" "L: 32x32px" "I: 32x32px"
-##  [8] "J: 32x32px" "6: 32x32px" "B: 32x32px" "D: 32x32px" "5: 32x32px" "9: 32x32px" "G: 32x32px"
-## [15] "Q: 32x32px" "S: 32x32px"
+##  [1] "#: 28x28px" "$: 28x28px" "&: 28x28px" "@: 28x28px" "1: 32x32px" "L: 32x32px" "I: 32x32px" "J: 32x32px"
+##  [9] "6: 32x32px" "B: 32x32px" "D: 32x32px" "5: 32x32px" "9: 32x32px" "G: 32x32px" "Q: 32x32px" "S: 32x32px"
 \end{verbatim}
 
 \normalsize
@@ -1264,9 +1253,8 @@ For that purpose, we extract the preprocessed image data of the \emph{Training S
 \footnotesize
 
 \begin{verbatim}
-##  [1] "#: 28x28px" "$: 28x28px" "&: 28x28px" "@: 28x28px" "1: 28x28px" "L: 28x28px" "I: 28x28px"
-##  [8] "J: 28x28px" "6: 28x28px" "B: 28x28px" "D: 28x28px" "5: 28x28px" "9: 28x28px" "G: 28x28px"
-## [15] "Q: 28x28px" "S: 28x28px"
+##  [1] "#: 28x28px" "$: 28x28px" "&: 28x28px" "@: 28x28px" "1: 28x28px" "L: 28x28px" "I: 28x28px" "J: 28x28px"
+##  [9] "6: 28x28px" "B: 28x28px" "D: 28x28px" "5: 28x28px" "9: 28x28px" "G: 28x28px" "Q: 28x28px" "S: 28x28px"
 \end{verbatim}
 
 \normalsize
@@ -3340,11 +3328,8 @@ Finally, the following \href{https://github.com/AzKurban-edX-DS/edx.capstone.cho
 ## 0.866167087998074
 \end{verbatim}
 
-\subsubsection{Visualization of the Final Model Evaluation Results}\label{visualization-of-the-final-model-evaluation-results}
-
-As stated in the \hyperref[visualization-of-model-evaluation-results]{Visualization of Model Evaluation Results} section above, the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L235-L291}{Visualization of the Final Model Evaluation Results} subsection in the \emph{orchestrator script}'s \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L178-L291}{kNN+PCA MCC Model} section visualizes the \emph{evaluation results} for the \emph{kNN+PCA MCC final model}.
-
-The implementation begins by \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L239}{loading the \emph{final model evaluation results}} from the cache file:
+Let's show the results we achieved in a summary table.
+For that, the \emph{orchestrator script} first \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L239}{loads the \emph{final model evaluation results}} from the cache file:
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -3359,7 +3344,7 @@ The implementation begins by \href{https://github.com/AzKurban-edX-DS/edx.capsto
 ## data/models/knn+pca-mcc/knn+pca.eval-results.rds
 \end{verbatim}
 
-The next step is to \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L247}{update the \emph{result table}}
+Then the script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L247}{update the \emph{Result Table}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -3371,7 +3356,7 @@ The next step is to \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose
 \end{Highlighting}
 \end{Shaded}
 
-Then the following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L253}{line of code} renders the \emph{result table}:
+Next, the following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L253}{line of code} renders the \emph{result table}:
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -3388,6 +3373,20 @@ integrated with k-Nearest Neighbors (kNN) Multiclass Classification (MCC).\\
 \bottomrule
 \end{tabular}
 
+\begin{noteblock}
+
+In the \emph{code snippets} above, the following custom helper functions defined in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R\#L5-L130}{Results Tibble} section of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R}{common-helper.R} script are used:
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R\#L19}{tblResults.AddRow}
+\item
+  \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R\#L82}{tblResults.kable}
+\end{itemize}
+
+\end{noteblock}
+
 Finally, the following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L256}{code snippet} caches the \emph{result table} on the local disk:
 
 \begin{Shaded}
@@ -3398,9 +3397,17 @@ Finally, the following \href{https://github.com/AzKurban-edX-DS/edx.capstone.cho
 \end{Highlighting}
 \end{Shaded}
 
-The last step before we can call the helper script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R}{model-visualization.shared.R}, which implements the actual visualization (as explained in the \hyperref[visualization-of-model-evaluation-results]{Visualization of Model Evaluation Results} section), is to prepare the \emph{visualization script's input parameters} based on the \emph{final model evaluation results}.
+\newpage
 
-This is done with the following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R}{code snippet}:
+\paragraph{Visualization of the Results}\label{visualization-of-the-results}
+
+\hfill\break
+
+As stated in the \hyperref[visualization-of-model-evaluation-results]{Visualization of Model Evaluation Results} section above, the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L235-L291}{Visualization of Evaluation Results} subsection in the \emph{orchestrator script}'s \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L178-L291}{kNN+PCA MCC Model} section visualizes the \emph{evaluation results} for the \emph{kNN+PCA MCC final model}.
+
+To call the helper script \hyperref[appndx_b.model_visual.shared]{model-visualization.shared.R}, which implements the actual visualization, we must prepare the input parameters for the \emph{visualization script} based on the \emph{final model} evaluation results.
+
+This is done with the following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L264}{code snippet}:
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -3410,8 +3417,9 @@ This is done with the following \href{https://github.com/AzKurban-edX-DS/edx.cap
 \NormalTok{plots.args }\OtherTok{\textless{}{-}} \FunctionTok{init.plots\_args}\NormalTok{(}\AttributeTok{targets =}\NormalTok{ knn\_pca.eval.results}\SpecialCharTok{$}\NormalTok{targets,}
                               \AttributeTok{predicted.probabilities =}\NormalTok{ knn\_pca.eval.results}\SpecialCharTok{$}\NormalTok{predicted.probs,}
                               \AttributeTok{predicted.values =}\NormalTok{ knn\_pca.eval.results}\SpecialCharTok{$}\NormalTok{predicted,}
-                              \AttributeTok{model\_type =} \StringTok{"MCC"}\NormalTok{,}
-                              \AttributeTok{alg\_name =} \StringTok{"kNN+PCA"}\NormalTok{,}
+                              \CommentTok{\# model\_type = "MCC",}
+                              \CommentTok{\# alg\_name = "kNN+PCA",}
+                              \AttributeTok{pca.plot\_title =} \StringTok{"Per{-}Class Accuracy for the kNN+PCA MCC Model"}\NormalTok{,}
                               \AttributeTok{pca.export\_img.file\_name =} \StringTok{"knn+pca{-}mcc.best.eval.pca.png"}\NormalTok{,}
                               \AttributeTok{pca.export\_img.dir =}\NormalTok{ knn\_pca.data.plots.dat.dir,}
                               \AttributeTok{plots\_dat.file =}\NormalTok{ knn\_pca.eval.plots\_dat.file,}
@@ -3425,64 +3433,11 @@ This is done with the following \href{https://github.com/AzKurban-edX-DS/edx.cap
 ## a visual representation of the DNNB MCC model evaluation results.
 \end{verbatim}
 
-Now, we are ready to visualize the \emph{kNN MCC final model evaluation results} using the helper script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R}{model-visualization.shared.R}.
-
-\paragraph{\texorpdfstring{\href{https://en.wikipedia.org/wiki/Receiver_operating_characteristic}{ROC Curves}}{ROC Curves}}\label{roc-curves}
-
-\hfill\break
-
-The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L26}{line of code}, implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L19-L32}{Plotting ROC Curves} section of the \emph{helper script}, plots the \emph{ROC curves}\autocite{IDS2_27.6}:
-
-\begin{Shaded}
-\begin{Highlighting}[]
-\NormalTok{plots.dat}\SpecialCharTok{$}\NormalTok{ROC }\OtherTok{\textless{}{-}} \FunctionTok{plot.ROC\_curves}\NormalTok{(plots.args)}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{verbatim}
-## Function `plot.ROC_curves.plotsDat`: Using `S3 Method Dispatch` to call the `plot.ROC_curves.rocCurvesDat()` function... 
-## Function `plot.ROC_curves.rocCurvesDat`: Plotting the ROC curves...
-\end{verbatim}
+Below are the visual presentations of the \emph{kNN MCC final model evaluation results} produced by the helper script \href{appndx_b.model_visual.shared}{model-visualization.shared.R}.
 
 \pandocbounded{\includegraphics[keepaspectratio]{C:/git/edx/ds/capstone/edx.capstone.choose-your-own/reports/HW-Chars.Recognition.Site/index_files/figure-latex/knn_pca@visulalization$roc-1.pdf}}
 
-\paragraph{Per-Class Accuracy (PCA) Bar Chart}\label{per-class-accuracy-pca-bar-chart}
-
-\hfill\break
-
-The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L36}{line of code}, implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L33-L45}{Plotting Per-Class Accuracy Bar Chart} section of the \emph{helper script}, plots the \emph{PCA Bar Chart}:
-
-\begin{verbatim}
-## # A tibble: 1 x 7
-##   format width height colorspace matte filesize density
-##   <chr>  <int>  <int> <chr>      <lgl>    <int> <chr>  
-## 1 PNG     1800   2400 sRGB       FALSE    98241 118x118
-\end{verbatim}
-
 \begin{flushleft}\includegraphics[width=1\linewidth]{index_files/figure-latex/knn_pca@visulalization$pca-1} \end{flushleft}
-
-\newpage
-
-\paragraph{\texorpdfstring{\href{https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/evaluation-metrics.html\#the-confusion-matrix}{Confusion Matrix (CM)}}{Confusion Matrix (CM)}}\label{confusion-matrix-cm}
-
-\hfill\break
-
-The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L}{code snippet} :
-
-The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L52}{line of code}, implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L46-L}{Plotting Confusion Matrix} section of the \emph{helper script}, provides a \emph{visual presentation} of the \emph{Confusion Matrix}\autocite{IDS2_27.3}:
-
-\begin{Shaded}
-\begin{Highlighting}[]
-\NormalTok{plots.dat}\SpecialCharTok{$}\NormalTok{CM }\OtherTok{\textless{}{-}} \FunctionTok{plot.confusion\_matrix}\NormalTok{(plots.args)}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{verbatim}
-## # A tibble: 1 x 7
-##   format width height colorspace matte filesize density
-##   <chr>  <int>  <int> <chr>      <lgl>    <int> <chr>  
-## 1 PNG     2100   2100 sRGB       FALSE   347592 118x118
-\end{verbatim}
 
 \begin{flushleft}\includegraphics[width=1\linewidth]{index_files/figure-latex/knn_pca@visulalization$cm-1} \end{flushleft}
 
@@ -5457,6 +5412,122 @@ The download process consists of the following two steps:
 \item
   \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/ds.kaggle.download.R\#L29-L41}{Conditionally cleans up} the local dataset directory structure by safely deleting the duplicated subdirectory, if it exists.
 \end{enumerate}
+
+\section{\texorpdfstring{\href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R}{model-visualization.shared.R} script}{model-visualization.shared.R script}}\label{appndx_b.model_visual.shared}
+
+This dedicated helper script, shared across all models, visualizes each model's evaluation results. For each model, it provides a visual presentation of the following metrics:
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://www.geeksforgeeks.org/machine-learning/roc-curves-for-multiclass-classification-in-r/}{ROC curves} (implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L19-L32}{Plotting ROC Curves} section of the script);
+\item
+  \textbf{\emph{Per-Class Accuracy (PCA)}} (implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L33-L45}{Plotting Per-Class Accuracy Bar Chart} section);
+\item
+  \href{https://cran.r-project.org/web/packages/cvms/vignettes/Creating_a_confusion_matrix.html}{Confusion Matrix} (implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L46-L69}{Plotting Confusion Matrix} section).
+\end{itemize}
+
+To use this script, the client code must prepare input arguments and store them in the \texttt{plots.args} object passed to the dedicated helper \emph{visualization functions} used by the script.
+
+For this purpose the custom \emph{generic helper function} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L614}{init.plots\_args}, defined in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L614-L716}{\texttt{init.plots\_args} Generic Function} section of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L614}{models-helper.R} script, can be used, as shown in the example \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L264}{code snippet} below, where the function is called by the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L264}{orchestrator script} to prepare the arguments for visualization of the \hyperref[knn_pca_mcc.evaluation_best]{\emph{kNN+PCA MCC final model} evaluation results}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#\textquotesingle{} Initialize the \textasciigrave{}plots.args\textasciigrave{} object containing argument values }
+\CommentTok{\#\textquotesingle{} for the visualization helper functions being called in the following script }
+\CommentTok{\#\textquotesingle{} about to launch:}
+\NormalTok{plots.args }\OtherTok{\textless{}{-}} \FunctionTok{init.plots\_args}\NormalTok{(}\AttributeTok{targets =}\NormalTok{ knn\_pca.eval.results}\SpecialCharTok{$}\NormalTok{targets,}
+                              \AttributeTok{predicted.probabilities =}\NormalTok{ knn\_pca.eval.results}\SpecialCharTok{$}\NormalTok{predicted.probs,}
+                              \AttributeTok{predicted.values =}\NormalTok{ knn\_pca.eval.results}\SpecialCharTok{$}\NormalTok{predicted,}
+                              \CommentTok{\# model\_type = "MCC",}
+                              \CommentTok{\# alg\_name = "kNN+PCA",}
+                              \AttributeTok{pca.plot\_title =} \StringTok{"Per{-}Class Accuracy for the kNN+PCA MCC Model"}\NormalTok{,}
+                              \AttributeTok{pca.export\_img.file\_name =} \StringTok{"knn+pca{-}mcc.best.eval.pca.png"}\NormalTok{,}
+                              \AttributeTok{pca.export\_img.dir =}\NormalTok{ knn\_pca.data.plots.dat.dir,}
+                              \AttributeTok{plots\_dat.file =}\NormalTok{ knn\_pca.eval.plots\_dat.file,}
+                              \AttributeTok{cm.export.img\_file =}\NormalTok{ knn\_pca.eval.conf.mx.img\_file,}
+                              \AttributeTok{cm.print.image =}\NormalTok{ T)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Function `init.plots_args.default`: Loading the model-related plots input data object from the backup file... 
+## Function `init.plots_args.default`:
+## The model-related plots input data object has been loaded from the following file:
+## data/models/knn+pca-mcc/plots.dat/knn+pca-tuned.eval.plots_dat.rds
+\end{verbatim}
+
+The remaining sections below provide examples of visualizations for each of the metrics listed above.
+For demonstration, we use \hyperref[knn_pca_mcc.evaluation_best]{the evaluation results of the \emph{kNN+PCA MCC} final model}.
+
+\subsection{\texorpdfstring{\href{https://en.wikipedia.org/wiki/Receiver_operating_characteristic}{ROC Curves}}{ROC Curves}}\label{roc-curves}
+
+\hfill\break
+
+The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L26}{line of code}, implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L19-L32}{Plotting ROC Curves} section, plots the \emph{ROC curves}\autocite{IDS2_27.6} using the custom \emph{generic helper function} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L755}{plot.ROC\_curves}, defined in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L755-L866}{\texttt{plot.ROC\_curves} Generic Function} section of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L755}{models-helper.R} script:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{plots.dat}\SpecialCharTok{$}\NormalTok{ROC }\OtherTok{\textless{}{-}} \FunctionTok{plot.ROC\_curves}\NormalTok{(plots.args)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Function `plot.ROC_curves.plotsDat`: Using `S3 Method Dispatch` to call the `plot.ROC_curves.rocCurvesDat()` function... 
+## Function `plot.ROC_curves.rocCurvesDat`: Plotting the ROC curves...
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{C:/git/edx/ds/capstone/edx.capstone.choose-your-own/reports/HW-Chars.Recognition.Site/index_files/figure-latex/appndx_b@model_visual.shared$roc-1.pdf}}
+
+\newpage
+
+\subsection{Per-Class Accuracy (PCA) Bar Chart}\label{per-class-accuracy-pca-bar-chart}
+
+\hfill\break
+
+The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L36}{line of code}, implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L33-L45}{Plotting Per-Class Accuracy Bar Chart} section, plots the \emph{PCA Bar Chart} using the custom \emph{generic helper function} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L941}{barPlot.accuracy\_by\_class}, defined in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L941-L1086}{\texttt{barPlot.accuracy\_by\_class} Generic Function} section of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L941}{models-helper.R} script:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{plots.dat}\SpecialCharTok{$}\NormalTok{PCA }\OtherTok{\textless{}{-}} \FunctionTok{barPlot.accuracy\_by\_class}\NormalTok{(plots.args)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 1 x 7
+##   format width height colorspace matte filesize density
+##   <chr>  <int>  <int> <chr>      <lgl>    <int> <chr>  
+## 1 PNG     1709   2931 sRGB       FALSE   110582 118x118
+\end{verbatim}
+
+\begin{flushleft}\includegraphics[width=1\linewidth]{index_files/figure-latex/appndx_b@model_visual.shared$pca-1} \end{flushleft}
+
+\newpage
+
+\subsection{\texorpdfstring{\href{https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/evaluation-metrics.html\#the-confusion-matrix}{Confusion Matrix (CM)}}{Confusion Matrix (CM)}}\label{confusion-matrix-cm}
+
+\hfill\break
+
+The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L52}{line of code}, implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L46-L}{Plotting Confusion Matrix} section of the \emph{helper script}, provides a \emph{visual presentation} of the \emph{Confusion Matrix}\autocite{IDS2_27.3} using the custom \emph{generic helper function} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L1252}{plot.confusion\_matrix}, defined in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L1252-L1455}{\texttt{plot.confusion\_matrix} Generic Function} section of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L1252}{models-helper.R} script:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{plots.dat}\SpecialCharTok{$}\NormalTok{CM }\OtherTok{\textless{}{-}} \FunctionTok{plot.confusion\_matrix}\NormalTok{(plots.args)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 1 x 7
+##   format width height colorspace matte filesize density
+##   <chr>  <int>  <int> <chr>      <lgl>    <int> <chr>  
+## 1 PNG     1709   2931 sRGB       FALSE   643792 118x118
+\end{verbatim}
+
+\begin{flushleft}\includegraphics[width=1\linewidth]{index_files/figure-latex/appndx_b@model_visual.shared$cm-1} \end{flushleft}
+
+\newpage
+
+\section{---------------------------}\label{section}
 
 \chapter{Appendix C: Device (Laptop) Used for Development \& Testing}\label{appndx_c}
 

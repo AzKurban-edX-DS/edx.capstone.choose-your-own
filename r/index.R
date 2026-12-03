@@ -232,7 +232,7 @@ if(!file.exists(knn_pca.eval.results.backup)) {
          keep.source = TRUE)
 }
 
-### Visualization of the Final Model Evaluation Results ------------------------
+### Visualization of Evaluation Results ------------------------
 
 open_logfile(".visual.eval-results.k(best)nn+pca")
 
@@ -242,7 +242,6 @@ put_end_date(start)
 
 put_log("The Predicted Data of the Fine-Tuned `kNN+PCA MCC` Model has been loaded from the following file:
 %1", knn_pca.eval.results.backup)
-
 
 tblResults.knn_pca <- 
   tblResults.AddRow(method = 'kNN+PCA',
@@ -264,8 +263,9 @@ put_log("The Results Table for `` Model has been saved to the following file:
 plots.args <- init.plots_args(targets = knn_pca.eval.results$targets,
                               predicted.probabilities = knn_pca.eval.results$predicted.probs,
                               predicted.values = knn_pca.eval.results$predicted,
-                              model_type = "MCC",
-                              alg_name = "kNN+PCA",
+                              # model_type = "MCC",
+                              # alg_name = "kNN+PCA",
+                              pca.plot_title = "Per-Class Accuracy (PCA) for the kNN+PCA MCC Model",
                               pca.export_img.file_name = "knn+pca-mcc.best.eval.pca.png",
                               pca.export_img.dir = knn_pca.data.plots.dat.dir,
                               plots_dat.file = knn_pca.eval.plots_dat.file,
@@ -342,7 +342,7 @@ if(!file.exists(fit_rf.final.backup.path)) {
          keep.source = TRUE)
 }
 
-### Visualization of the Final Model Evaluation Results ---------------------------
+### Visualization of Evaluation Results ---------------------------
 
 open_logfile(".visual.eval-results.rf-final")
 
@@ -639,7 +639,7 @@ if(!file.exists(tdnn_mcc.final.eval_result.file)) {
          keep.source = TRUE)
 }
 
-#### Visualization of the Final Model Evaluation Results ---------------------------
+#### Visualization of Evaluation Results ---------------------------
 
 open_logfile(".tdnn-mcc.visual.eval-results")
 stopifnot(file.exists(tdnn_mcc.final.file,

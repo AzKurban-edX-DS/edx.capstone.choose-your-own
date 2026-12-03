@@ -548,6 +548,7 @@ create.plot_args <- function(targets,
                              alg_name = NULL,
                              roc.plot_title = NULL,
                              roc.plot_name = "ROC Curves",
+                             roc.plot.logging_off = FALSE,
                              pca.plot_title = NULL,
                              pca.plot_name = "Class-wise Evaluation Result",
                              pca.color = "black",
@@ -556,6 +557,7 @@ create.plot_args <- function(targets,
                              pca.export_img.dir = NULL,
                              pca.export_img.width = NA,
                              pca.export_img.height = NA,
+                             pca.plot.logging_off = FALSE,
                              cm.plot_title = NULL,
                              cm.plot_name = "Confusion Matrix",
                              cm.palette = "Greens",
@@ -567,7 +569,8 @@ create.plot_args <- function(targets,
                              cm.print.plot_object = FALSE,
                              cm.print.image = FALSE,
                              cm.export.img_file = NULL,
-                             cm.backup.file = NULL) {
+                             cm.backup.file = NULL,
+                             cm.plot.logging_off = FALSE) {
   
   stopifnot(class(predicted.values) == "factor", 
             sum(levels(predicted.values) == levels(Y.Labels)) == N.classes)
@@ -583,6 +586,7 @@ create.plot_args <- function(targets,
                          alg_name = alg_name,
                          roc.plot_title = roc.plot_title,
                          roc.plot_name = roc.plot_name,
+                         roc.plot.logging_off = roc.plot.logging_off,
                          pca.plot_title = pca.plot_title,
                          pca.plot_name = pca.plot_name,
                          pca.color = pca.color,
@@ -591,6 +595,7 @@ create.plot_args <- function(targets,
                          pca.export_img.dir = pca.export_img.dir,
                          pca.export_img.width = pca.export_img.width,
                          pca.export_img.height = pca.export_img.height,
+                         pca.plot.logging_off = pca.plot.logging_off,
                          cm.plot_title = cm.plot_title,
                          cm.plot_name = cm.plot_name,
                          cm.palette = cm.palette,
@@ -607,7 +612,8 @@ create.plot_args <- function(targets,
                          cm.print.plot_object = cm.print.plot_object,
                          cm.print.image = cm.print.image,
                          cm.export.img_file = cm.export.img_file,
-                         cm.backup.file = cm.backup.file), 
+                         cm.backup.file = cm.backup.file,
+                         cm.plot.logging_off = cm.plot.logging_off), 
                     class = "modelEvalResultPlotArgs"))
 }
 
@@ -651,6 +657,7 @@ init.plots_args.default <- function(targets,
                                     alg_name = NULL,
                                     roc.plot_title = NULL,
                                     roc.plot_name = "ROC Curves",
+                                    roc.plot.logging_off = FALSE,
                                     pca.plot_title = NULL,
                                     pca.plot_name = "Per-Class Accuracy",
                                     pca.color = "black",
@@ -659,6 +666,7 @@ init.plots_args.default <- function(targets,
                                     pca.export_img.dir = NULL,
                                     pca.export_img.width = NA,
                                     pca.export_img.height = NA,
+                                    pca.plot.logging_off = FALSE,
                                     cm.plot_title = NULL,
                                     cm.plot_name = "Confusion Matrix",
                                     cm.palette = "Greens",
@@ -670,7 +678,8 @@ init.plots_args.default <- function(targets,
                                     cm.print.plot_object = FALSE,
                                     cm.print.image = FALSE,
                                     cm.export.img_file = NULL,
-                                    cm.backup.file = NULL) {
+                                    cm.backup.file = NULL,
+                                    cm.plot.logging_off = FALSE) {
   
   if(!is.null(plots_dat.file) && file.exists(plots_dat.file)) {
     put_log("Function `init.plots_args.default`:
@@ -784,7 +793,8 @@ to call the `plot.ROC_curves.default()` function...")
                   x$roc.plot_title,
                   x$roc.plot_name,
                   x$model_type,
-                  x$alg_name)
+                  x$alg_name,
+                  x$roc.plot.logging_off)
 }
 
 #' @details
@@ -796,8 +806,12 @@ to call the `plot.ROC_curves.default()` function...")
 #' @returns An object of the `rocCurvesDat` class representing the `ROC Curves` data.
 plot.ROC_curves.plotsDat <- function(x) {
   
-  put_log("Function `plot.ROC_curves.plotsDat`:
+  if(!ifelse(is.null(x$ROC$plot.logging_off), 
+             FALSE, 
+             x$ROC$plot.logging_off)) {
+    put_log("Function `plot.ROC_curves.plotsDat`:
 Using `S3 Method Dispatch` to call the `plot.ROC_curves.rocCurvesDat()` function...")
+  }
   plot.ROC_curves(x$ROC)
   
   # An object of the `rocCurvesDat` class. 
@@ -824,25 +838,30 @@ plot.ROC_curves.default <- function(targets,
                                     title = NULL,
                                     plot_name = "ROC Curves",
                                     model_type = "Multiclass Classifier",
-                                    alg_name = NULL) {
+                                    alg_name = NULL,
+                                    plot.logging_off = FALSE) {
   plot_title <- build.plot_title(title,
                                  plot_name,
                                  model_type,
                                  alg_name)
   
-  put_log("Function `plot.ROC_curves.default`:
+  if(!plot.logging_off) {
+    put_log("Function `plot.ROC_curves.default`:
 Calculating a ROC curve for each class of the Multiclass Classifier (MCC)...")
-  roc_curves <- calc.roc_curves(targets,
-                                predicted_probabilities,
-                                Y.Labels)
+    roc_curves <- calc.roc_curves(targets,
+                                  predicted_probabilities,
+                                  Y.Labels)
+  }
   
   roc_curves.dat <- structure(list(roc_curves = roc_curves,
+                                   plot.logging_off = plot.logging_off,
                                    title = plot_title), class = "rocCurvesDat")
-  
-  put_log("Function `plot.ROC_curves.default`:
+  if(!plot.logging_off) {
+    put_log("Function `plot.ROC_curves.default`:
 Using S3 Method Dispatch
 to call the `plot.ROC_curves.rocCurvesDat()` function...")
-  plot.ROC_curves(roc_curves.dat)
+    plot.ROC_curves(roc_curves.dat)
+  }
  
   # An object of the `rocCurvesDat` class. 
   return(roc_curves.dat)
@@ -853,8 +872,13 @@ to call the `plot.ROC_curves.rocCurvesDat()` function...")
 #' evaluation results passed as the `rocCurvesDat` class object in the `x` argument.
 #' @param x An object of the `rocCurvesDat` class.
 plot.ROC_curves.rocCurvesDat <- function(x) {
-  put_log("Function `plot.ROC_curves.rocCurvesDat`:
+  
+  if(!ifelse(is.null(x$plot.logging_off), 
+             FALSE, 
+             x$plot.logging_off))
+    put_log("Function `plot.ROC_curves.rocCurvesDat`:
 Plotting the ROC curves...")
+  
   plot(x$roc_curves[[1]], 
        main = x$title)
   
@@ -934,7 +958,7 @@ plot_bars.accuracy.by_class <-
            title = .title) +
       scale_x_continuous(labels = scales::label_percent(accuracy = 1),
                          expand = c(0, 0, 0.005, 0)) +
-      theme(axis.text.y = element_text(size = 6),
+      theme(axis.text.y = element_text(size = 10),
             aspect.ratio = 1.2)
   }
 
@@ -1063,7 +1087,10 @@ Plotting a bar chart of the model's per-class accuracies...")
                                           .title = x$title,
                                           .color = x$color,
                                           .fill = x$fill)
-  print(bar_plot)
+  print(bar_plot,
+        info = !ifelse(is.null(x$plot.logging_off),
+                      FALSE,
+                      plot.logging_off))
   
   stopifnot(!is.null(x$export_img.file_name))
   

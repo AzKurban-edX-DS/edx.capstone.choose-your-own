@@ -424,11 +424,8 @@ tuned by `k` parameter:
 %1", knn_pca.eval.results$accuracy)
 ```
 
-#### Visualization of the Final Model Evaluation Results
-
-As stated in the [Visualization of Model Evaluation Results] section above, the [Visualization of the Final Model Evaluation Results](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L235-L291) subsection in the *orchestrator script*'s [kNN+PCA MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L178-L291) section visualizes the *evaluation results* for the *kNN+PCA MCC final model*.
-
-The implementation begins by [loading the *final model evaluation results*](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L239) from the cache file:
+Let's show the results we achieved in a summary table.
+For that, the *orchestrator script* first [loads the *final model evaluation results*](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L239) from the cache file:
 ```{r knn_pca@eval@load_results}
 stopifnot(file.exists(knn_pca.eval.results.backup))
 knn_pca.eval.results <- readRDS(knn_pca.eval.results.backup)
@@ -438,9 +435,9 @@ put_log("The evaluation results of the final `kNN+PCA MCC` Model
 has been loaded from the following file:
 %1", knn_pca.eval.results.backup)
 ```
+ 
 
-
-The next step is to [update the *result table*](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L247)
+Then the script [update the *Result Table*](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L246)
 ```{r knn_pca@eval@result_table$add_row}
 tblResults.knn_pca <- 
   tblResults.AddRow(method = 'kNN+PCA',
@@ -450,12 +447,20 @@ integrated with k-Nearest Neighbors (kNN) Multiclass Classification (MCC).")
 
 ```
 
-Then the following [line of code](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L253) renders the *result table*:
+Next, the following [line of code](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L252) renders the *result table*:
 ```{r knn_pca@eval@result_table$render}
 tblResults.kable(tblResults.knn_pca)
 ```
 
-Finally, the following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L256) caches the *result table* on the local disk:
+::: {.noteblock data-latex=""}
+In the *code snippets* above, the following custom helper functions defined in the [Results Tibble](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L5-L130) section of the [common-helper.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R) script are used:
+
+- [tblResults.AddRow](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L19)
+- [tblResults.kable](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L82)
+
+:::
+
+Finally, the following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L255) caches the *result table* on the local disk:
 ```{r knn_pca@eval@result_table$cache, eval=FALSE}
 put_log("Saving Results Table for `` Model...")
 saveRDS(tblResults.knn_pca,
@@ -466,14 +471,22 @@ put_log("The Results Table for `` Model has been saved to the following file:
 %1", tblResults.knn_pca.backup)
 ```
 
-The last step before we can call the helper script [model-visualization.shared.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R), which implements the actual visualization (as explained in the [Visualization of Model Evaluation Results] section), is to prepare the *visualization script's input parameters* based on the *final model evaluation results*.
+\newpage
+
+##### Visualization of the Results
+\
+
+As stated in the [Visualization of Model Evaluation Results] section above, the [Visualization of Evaluation Results](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L235-L291) subsection in the *orchestrator script*'s [kNN+PCA MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L178-L291) section visualizes the *evaluation results* for the *kNN+PCA MCC final model*.
+
+
+To call the helper script [model-visualization.shared.R](#appndx_b.model_visual.shared), which implements the actual visualization, we must prepare the input parameters for the *visualization script* based on the *final model* evaluation results.
 ```{r knn_pca@visulalization$input_params$setup, include=FALSE}
 knn_pca.eval.plots_dat.file.bak <- knn_pca.eval.plots_dat.file
 knn_pca.eval.plots_dat.file <- NULL
 plots.dat <- list()
 ```
 
-This is done with the following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R):
+This is done with the following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L263):
 ```{r knn_pca@visulalization$input_params}
 #' Initialize the `plots.args` object containing argument values 
 #' for the visualization helper functions being called in the following script 
@@ -481,8 +494,9 @@ This is done with the following [code snippet](https://github.com/AzKurban-edX-D
 plots.args <- init.plots_args(targets = knn_pca.eval.results$targets,
                               predicted.probabilities = knn_pca.eval.results$predicted.probs,
                               predicted.values = knn_pca.eval.results$predicted,
-                              model_type = "MCC",
-                              alg_name = "kNN+PCA",
+                              # model_type = "MCC",
+                              # alg_name = "kNN+PCA",
+                              pca.plot_title = "Per-Class Accuracy for the kNN+PCA MCC Model",
                               pca.export_img.file_name = "knn+pca-mcc.best.eval.pca.png",
                               pca.export_img.dir = knn_pca.data.plots.dat.dir,
                               plots_dat.file = knn_pca.eval.plots_dat.file,
@@ -516,20 +530,17 @@ plots.args <- init.plots_args(targets = knn_pca.eval.results$targets,
                               cm.print.image = T)
 ```
 
-Now, we are ready to visualize the *kNN MCC final model evaluation results* using the helper script [model-visualization.shared.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R).
+Below are the visual presentations of the *kNN MCC final model evaluation results* produced by the helper script [model-visualization.shared.R](appndx_b.model_visual.shared).
 
-##### [ROC Curves](https://en.wikipedia.org/wiki/Receiver_operating_characteristic)
-\
+```{r knn_pca@visulalization$roc, echo=FALSE}
+if(!is.null(plots.args$ROC)){
+  plots.args$ROC$plot.logging_off <- TRUE
+} else {
+  plots.args$roc.plot.logging_off <- TRUE
+}
 
-The following [line of code](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L26), implemented in the [Plotting ROC Curves](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L19-L32) section of the *helper script*, plots the *ROC curves*[@IDS2_27.6]:
-```{r knn_pca@visulalization$roc}
 plots.dat$ROC <- plot.ROC_curves(plots.args)
 ```
-
-##### Per-Class Accuracy (PCA) Bar Chart
-\
-
-The following [line of code](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L36), implemented in the [Plotting Per-Class Accuracy Bar Chart](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L33-L45) section of the *helper script*, plots the *PCA Bar Chart*:
 ```{r knn_pca@visulalization$pca.no-eval, eval=FALSE, include=FALSE}
 plots.args$PCA$export_img.height <- 8
 plots.args$PCA$export_img.width <- 6
@@ -539,32 +550,17 @@ plots.dat$PCA <- barPlot.accuracy_by_class(plots.args)
 ```{r knn_pca@visulalization$pca, echo=FALSE, out.width="100%", fig.height=10, fig.align="left" }
 stopifnot(file.exists(pca.export_img.full_path))
 img <- magick::image_read(pca.export_img.full_path)
-print(img)
+print(img, info = FALSE)
 
-```
-
-\newpage
-
-##### [Confusion Matrix (CM)](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/evaluation-metrics.html#the-confusion-matrix)
-\
-
-The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L) :
-
-The following [line of code](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L52), implemented in the [Plotting Confusion Matrix](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L46-L) section of the *helper script*, provides a *visual presentation* of the *Confusion Matrix*[@IDS2_27.3]:
-```{r knn_pca@visulalization$cm$no-eval, eval=FALSE}
-plots.dat$CM <- plot.confusion_matrix(plots.args)
 ```
 ```{r knn_pca@visulalization$cm, echo=FALSE, out.width="100%", fig.align="left" }
 stopifnot(file.exists(knn_pca.eval.conf.mx.img_file))
 img <- magick::image_read(knn_pca.eval.conf.mx.img_file)
-print(img)
+print(img, info = F)
 
 ```
 
-
-
-
-```{r knn_pca@close-log, include=FALSE}
+```{r knn_pca@finalize, include=FALSE}
 log_close()
 ```
 
