@@ -129,7 +129,7 @@ Besides, any of these scripts can be launched separately, or the execution can b
 :::
 
 ::: {.importantblock data-latex=""}
-If the interrupted execution resumes in another *`R` Session*, the [Workspace Setup](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L5-L160) Section (with all its subsections) of the [index.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R) script **\underline{must be run first}** at the very beginning of the *Session*. 
+If the interrupted execution resumes in another *`R` Session*, the [Workspace Setup](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L5-L174) Section (with all its subsections) of the [index.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R) script **\underline{must be run first}** at the very beginning of the *Session*. 
 :::
 
 ### The Main `R` Script
@@ -144,7 +144,7 @@ During execution, this script runs several support scripts located in the [suppo
 
 #### Setup & Initialization
 
-The [Workspace Setup](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L5-L160) Section of the [index.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R) code configures and initializes the *Global Environment* for the current `R` session, as well as downloads, prepares, and preprocesses the *project’s datasets*.
+The [Workspace Setup](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L5-L174) Section of the [index.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R) code configures and initializes the *Global Environment* for the current `R` session, as well as downloads, prepares, and preprocesses the *project’s datasets*.
 
 ::: {.importantblock data-latex=""}
 Code in this Section \underline{must run at the very beginning} of every _`R` session_ **\underline{before any other script executes}**.
@@ -155,20 +155,20 @@ The code in *this Section* first calls the [r-global.path.R](https://github.com/
 Next, in the [Project Environment Setup](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L10-L20) subsection, it executes the [setup.R](#appndx_b.setup) script, which installs the full set of required packages (those not yet installed), loads the required libraries, and completes the remaining initialization.
 
 
-The remaining operations (carried out in the [Preparing Input Data](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L21-L160) subsection) relate to downloading and preparing the *project datasets*.
+The remaining operations (carried out in the [Preparing Input Data](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L21-L174) subsection) relate to downloading and preparing the *project datasets*.
 
 #### Downloading & Preprocessing Input Datasets
 
-The code in the [Preparing Input Data](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L21-L160) subsection of the [Workspace Setup](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L5-L160) section downloads and prepares the *project datasets* in the following order:
+The code in the [Preparing Input Data](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L21-L174) subsection of the [Workspace Setup](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L5-L174) section downloads and prepares the *project datasets* in the following order:
 
 1. In the [Download the Kaggle Dataset](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L22-L32) subsection, it runs the [ds.kaggle.download.R](#appndx_b.ds.kaggle.download) script to retrieve the [Kaggle dataset](https://www.kaggle.com/datasets/vaibhao/handwritten-characters).
 2. In the [Prepare Training Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L33-L109) subsection, the script prepares the *training datasets* by executing dedicated auxiliary scripts in the following order:
     1. In the [Training Set: Load Raw Image Data](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L38-L58) subsection, it runs the [load-raw-image-data.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/load-raw-image-data.R) script to load the *raw image data* of the *Training Set*.
     2. In the [Training Set: Prepare Standardized Binary Image Data](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L59-L99) subsection, it runs the [raw-img.dat2std_bin.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/raw-img.dat2std_bin.R) script to *standardize and binarize* the raw image data for the *Training Set*.
     3. In the [Prepare Training Datasets](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L100-L109) subsection, it runs the [prepare-training-set.R](#appndx_b.prepare_training_set) script to split the data of the *Training Set* and prepare *ready to use* datasets for training the *Handwritten Character Recognition (HCR)* models.
-3. In the [Prepare Final Test Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L110-L160) subsection, the script prepares the *final test datasets* by executing dedicated auxiliary scripts in the following order:
+3. In the [Prepare Final Test Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L116-L174) subsection, the script prepares the *final test datasets* by executing dedicated auxiliary scripts in the following order:
     1. In the [Final Test Set: Load Raw Image Data](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L114-L132) subsection, it runs the [load-raw-image-data.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/load-raw-image-data.R) script to load the *raw image data* of the *Validation Set*.
-    2. In the [Final Test Set: Prepare Standardized Binary Image Data](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L133-L160) subsection, it runs the [raw-img.dat2std_bin.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/raw-img.dat2std_bin.R) script to *standardize and binarize* the raw image data for the *Final Test Set*.
+    2. In the [Final Test Set: Prepare Standardized Binary Image Data](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L139-L174) subsection, it runs the [raw-img.dat2std_bin.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/raw-img.dat2std_bin.R) script to *standardize and binarize* the raw image data for the *Final Test Set*.
 
 #### Machine Learning Model Pipelines
 
