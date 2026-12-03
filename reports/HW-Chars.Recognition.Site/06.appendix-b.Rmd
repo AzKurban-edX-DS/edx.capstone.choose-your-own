@@ -1,4 +1,7 @@
 # Appendix B: Support Scripts {#appndx_b}
+```{r appendix_b@setup, include=FALSE}
+open_logfile(".appendix_b")
+```
 
 ## [r-global.path.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r-global.path.R) Script {#appndx_b.r_global.path}
 
@@ -84,3 +87,87 @@ The download process consists of the following two steps:
 1. [Conditionally downloads and unzips](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/ds.kaggle.download.R#L14-L26) the *Kaggle Dataset (KDS)* using the user-defined helper function [kaggle_cli.download](#func.kaggle_cli.download) described above in [Appendix A](#appndx_a), if the local directory, whose path is passed to the function in the [data.local_path](#func.kaggle_cli.download.args.data.local_path) argument, does not exist. 
 2. [Conditionally cleans up](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/ds.kaggle.download.R#L29-L41) the local dataset directory structure by safely deleting the duplicated subdirectory, if it exists.
 
+## [model-visualization.shared.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R) script {#appndx_b.model_visual.shared}
+
+This dedicated helper script, shared across all models, visualizes each model's evaluation results. For each model, it provides a visual presentation of the following metrics:
+
+* [ROC curves](https://www.geeksforgeeks.org/machine-learning/roc-curves-for-multiclass-classification-in-r/) (implemented in the [Plotting ROC Curves](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L19-L32) section of the script);
+* ***Per-Class Accuracy (PCA)*** (implemented in the [Plotting Per-Class Accuracy Bar Chart](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L33-L45) section);
+* [Confusion Matrix](https://cran.r-project.org/web/packages/cvms/vignettes/Creating_a_confusion_matrix.html) (implemented in the [Plotting Confusion Matrix](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L46-L69) section).
+
+To use this script, the client code must prepare input arguments and store them in the `plots.args` object passed to the dedicated helper *visualization functions* used by the script.
+
+For this purpose the custom *generic helper function* [init.plots_args](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L620), defined in the [`init.plots_args` Generic Function](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L620-L725) section of the [models-helper.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L620) script, can be used, as shown in the example [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L263) below, where the function is called by the [orchestrator script](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L263) to prepare the arguments for visualization of the [*kNN+PCA MCC final model* evaluation results](#knn_pca_mcc.evaluation_best): 
+```{r appndx_b@model_visual.shared$input_params}
+#' Initialize the `plots.args` object containing argument values 
+#' for the visualization helper functions being called in the following script 
+#' about to launch:
+plots.args <- init.plots_args(targets = knn_pca.eval.results$targets,
+                              predicted.probabilities = knn_pca.eval.results$predicted.probs,
+                              predicted.values = knn_pca.eval.results$predicted,
+                              # model_type = "MCC",
+                              # alg_name = "kNN+PCA",
+                              pca.plot_title = "Per-Class Accuracy (PCA) for the kNN+PCA MCC Model",
+                              pca.export_img.file_name = "knn+pca-mcc.best.eval.pca.png",
+                              pca.export_img.dir = knn_pca.data.plots.dat.dir,
+                              plots_dat.file = knn_pca.eval.plots_dat.file,
+                              cm.export.img_file = knn_pca.eval.conf.mx.img_file,
+                              cm.print.image = T)
+```
+
+The remaining sections below provide examples of visualizations for each of the metrics listed above.
+For demonstration, we use [the evaluation results of the *kNN+PCA MCC* final model](#knn_pca_mcc.evaluation_best).
+
+### [ROC Curves](https://en.wikipedia.org/wiki/Receiver_operating_characteristic)
+\
+
+The following [line of code](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L26), implemented in the [Plotting ROC Curves](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L19-L32) section, plots the *ROC curves*[@IDS2_27.6] using the custom *generic helper function* [plot.ROC_curves](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L764), defined in the [`plot.ROC_curves` Generic Function](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L764-L889) section of the [models-helper.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L764) script:
+```{r appndx_b@model_visual.shared$roc}
+plots.dat$ROC <- plot.ROC_curves(plots.args)
+```
+
+\newpage
+
+### Per-Class Accuracy (PCA) Bar Chart
+\
+
+The following [line of code](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L36), implemented in the [Plotting Per-Class Accuracy Bar Chart](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L33-L45) section, plots the *PCA Bar Chart* using the custom *generic helper function* [barPlot.accuracy_by_class](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L965), defined in the [`barPlot.accuracy_by_class` Generic Function](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L965-L1113) section of the [models-helper.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L965) script:
+```{r appndx_b@model_visual.shared$pca.no-eval, eval=FALSE, include=FALSE}
+plots.args$PCA$export_img.height <- 8
+plots.args$PCA$export_img.width <- 6
+```
+```{r appndx_b@model_visual.shared$pca_plot.no-eval, eval=FALSE}
+plots.dat$PCA <- barPlot.accuracy_by_class(plots.args)
+```
+```{r appndx_b@model_visual.shared$pca, echo=FALSE, out.width="100%", fig.height=10, fig.align="left" }
+stopifnot(file.exists(pca.export_img.full_path))
+img <- magick::image_read(pca.export_img.full_path)
+print(img)
+
+```
+
+\newpage
+
+### [Confusion Matrix (CM)](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/evaluation-metrics.html#the-confusion-matrix)
+\
+
+The following [line of code](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L52), implemented in the [Plotting Confusion Matrix](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R#L46-L69) section of the *helper script*, provides a *visual presentation* of the *Confusion Matrix*[@IDS2_27.3] using the custom *generic helper function* [plot.confusion_matrix](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L1279), defined in the [`plot.confusion_matrix` Generic Function](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L1279-L1482) section of the [models-helper.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L1279) script:
+```{r appndx_b@model_visual.shared$cm$no-eval, eval=FALSE}
+plots.dat$CM <- plot.confusion_matrix(plots.args)
+```
+```{r appndx_b@model_visual.shared$cm, echo=FALSE, out.width="100%", fig.align="left" }
+stopifnot(file.exists(knn_pca.eval.conf.mx.img_file))
+img <- magick::image_read(knn_pca.eval.conf.mx.img_file)
+print(img)
+
+```
+
+
+\newpage
+
+## ---------------------------
+
+
+```{r appendix_b@finalize, include=FALSE}
+log_close()
+```
