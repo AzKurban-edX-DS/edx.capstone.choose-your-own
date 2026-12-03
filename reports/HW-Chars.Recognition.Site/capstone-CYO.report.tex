@@ -407,7 +407,7 @@ Besides, any of these scripts can be launched separately, or the execution can b
 \end{noteblock}
 
 \begin{importantblock}
-If the interrupted execution resumes in another \emph{\texttt{R} Session}, the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L5-L160}{Workspace Setup} Section (with all its subsections) of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R}{index.R} script \textbf{\underline{must be run first}} at the very beginning of the \emph{Session}.
+If the interrupted execution resumes in another \emph{\texttt{R} Session}, the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L5-L174}{Workspace Setup} Section (with all its subsections) of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R}{index.R} script \textbf{\underline{must be run first}} at the very beginning of the \emph{Session}.
 
 \end{importantblock}
 
@@ -424,7 +424,7 @@ During execution, this script runs several support scripts located in the \href{
 
 \subsubsection{Setup \& Initialization}\label{setup-initialization}
 
-The \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L5-L160}{Workspace Setup} Section of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R}{index.R} code configures and initializes the \emph{Global Environment} for the current \texttt{R} session, as well as downloads, prepares, and preprocesses the \emph{project's datasets}.
+The \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L5-L174}{Workspace Setup} Section of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R}{index.R} code configures and initializes the \emph{Global Environment} for the current \texttt{R} session, as well as downloads, prepares, and preprocesses the \emph{project's datasets}.
 
 \begin{importantblock}
 Code in this Section \underline{must run at the very beginning} of every \emph{\texttt{R} session} \textbf{\underline{before any other script executes}}.
@@ -435,11 +435,11 @@ The code in \emph{this Section} first calls the \href{https://github.com/AzKurba
 
 Next, in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L10-L20}{Project Environment Setup} subsection, it executes the \hyperref[appndx_b.setup]{setup.R} script, which installs the full set of required packages (those not yet installed), loads the required libraries, and completes the remaining initialization.
 
-The remaining operations (carried out in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L21-L160}{Preparing Input Data} subsection) relate to downloading and preparing the \emph{project datasets}.
+The remaining operations (carried out in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L21-L174}{Preparing Input Data} subsection) relate to downloading and preparing the \emph{project datasets}.
 
 \subsubsection{Downloading \& Preprocessing Input Datasets}\label{downloading-preprocessing-input-datasets}
 
-The code in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L21-L160}{Preparing Input Data} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L5-L160}{Workspace Setup} section downloads and prepares the \emph{project datasets} in the following order:
+The code in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L21-L174}{Preparing Input Data} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L5-L174}{Workspace Setup} section downloads and prepares the \emph{project datasets} in the following order:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -460,7 +460,7 @@ The code in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-you
     In the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L100-L109}{Prepare Training Datasets} subsection, it runs the \hyperref[appndx_b.prepare_training_set]{prepare-training-set.R} script to split the data of the \emph{Training Set} and prepare \emph{ready to use} datasets for training the \emph{Handwritten Character Recognition (HCR)} models.
   \end{enumerate}
 \item
-  In the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L110-L160}{Prepare Final Test Set} subsection, the script prepares the \emph{final test datasets} by executing dedicated auxiliary scripts in the following order:
+  In the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L116-L174}{Prepare Final Test Set} subsection, the script prepares the \emph{final test datasets} by executing dedicated auxiliary scripts in the following order:
 
   \begin{enumerate}
   \def\labelenumii{\arabic{enumii}.}
@@ -468,7 +468,7 @@ The code in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-you
   \item
     In the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L114-L132}{Final Test Set: Load Raw Image Data} subsection, it runs the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/load-raw-image-data.R}{load-raw-image-data.R} script to load the \emph{raw image data} of the \emph{Validation Set}.
   \item
-    In the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L133-L160}{Final Test Set: Prepare Standardized Binary Image Data} subsection, it runs the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/raw-img.dat2std_bin.R}{raw-img.dat2std\_bin.R} script to \emph{standardize and binarize} the raw image data for the \emph{Final Test Set}.
+    In the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L139-L174}{Final Test Set: Prepare Standardized Binary Image Data} subsection, it runs the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/raw-img.dat2std_bin.R}{raw-img.dat2std\_bin.R} script to \emph{standardize and binarize} the raw image data for the \emph{Final Test Set}.
   \end{enumerate}
 \end{enumerate}
 
@@ -3344,7 +3344,7 @@ For that, the \emph{orchestrator script} first \href{https://github.com/AzKurban
 ## data/models/knn+pca-mcc/knn+pca.eval-results.rds
 \end{verbatim}
 
-Then the script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L247}{update the \emph{Result Table}}
+Then the script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L246}{update the \emph{Result Table}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -3356,7 +3356,7 @@ Then the script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-you
 \end{Highlighting}
 \end{Shaded}
 
-Next, the following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L253}{line of code} renders the \emph{result table}:
+Next, the following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L252}{line of code} renders the \emph{result table}:
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -3387,7 +3387,7 @@ In the \emph{code snippets} above, the following custom helper functions defined
 
 \end{noteblock}
 
-Finally, the following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L256}{code snippet} caches the \emph{result table} on the local disk:
+Finally, the following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L255}{code snippet} caches the \emph{result table} on the local disk:
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -3407,7 +3407,7 @@ As stated in the \hyperref[visualization-of-model-evaluation-results]{Visualizat
 
 To call the helper script \hyperref[appndx_b.model_visual.shared]{model-visualization.shared.R}, which implements the actual visualization, we must prepare the input parameters for the \emph{visualization script} based on the \emph{final model} evaluation results.
 
-This is done with the following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L264}{code snippet}:
+This is done with the following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L263}{code snippet}:
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -5429,7 +5429,7 @@ This dedicated helper script, shared across all models, visualizes each model's 
 
 To use this script, the client code must prepare input arguments and store them in the \texttt{plots.args} object passed to the dedicated helper \emph{visualization functions} used by the script.
 
-For this purpose the custom \emph{generic helper function} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L614}{init.plots\_args}, defined in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L614-L716}{\texttt{init.plots\_args} Generic Function} section of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L614}{models-helper.R} script, can be used, as shown in the example \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L264}{code snippet} below, where the function is called by the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L264}{orchestrator script} to prepare the arguments for visualization of the \hyperref[knn_pca_mcc.evaluation_best]{\emph{kNN+PCA MCC final model} evaluation results}:
+For this purpose the custom \emph{generic helper function} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L620}{init.plots\_args}, defined in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L620-L725}{\texttt{init.plots\_args} Generic Function} section of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L620}{models-helper.R} script, can be used, as shown in the example \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L263}{code snippet} below, where the function is called by the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L263}{orchestrator script} to prepare the arguments for visualization of the \hyperref[knn_pca_mcc.evaluation_best]{\emph{kNN+PCA MCC final model} evaluation results}:
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -5441,7 +5441,7 @@ For this purpose the custom \emph{generic helper function} \href{https://github.
                               \AttributeTok{predicted.values =}\NormalTok{ knn\_pca.eval.results}\SpecialCharTok{$}\NormalTok{predicted,}
                               \CommentTok{\# model\_type = "MCC",}
                               \CommentTok{\# alg\_name = "kNN+PCA",}
-                              \AttributeTok{pca.plot\_title =} \StringTok{"Per{-}Class Accuracy for the kNN+PCA MCC Model"}\NormalTok{,}
+                              \AttributeTok{pca.plot\_title =} \StringTok{"Per{-}Class Accuracy (PCA) for the kNN+PCA MCC Model"}\NormalTok{,}
                               \AttributeTok{pca.export\_img.file\_name =} \StringTok{"knn+pca{-}mcc.best.eval.pca.png"}\NormalTok{,}
                               \AttributeTok{pca.export\_img.dir =}\NormalTok{ knn\_pca.data.plots.dat.dir,}
                               \AttributeTok{plots\_dat.file =}\NormalTok{ knn\_pca.eval.plots\_dat.file,}
@@ -5464,7 +5464,7 @@ For demonstration, we use \hyperref[knn_pca_mcc.evaluation_best]{the evaluation 
 
 \hfill\break
 
-The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L26}{line of code}, implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L19-L32}{Plotting ROC Curves} section, plots the \emph{ROC curves}\autocite{IDS2_27.6} using the custom \emph{generic helper function} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L755}{plot.ROC\_curves}, defined in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L755-L866}{\texttt{plot.ROC\_curves} Generic Function} section of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L755}{models-helper.R} script:
+The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L26}{line of code}, implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L19-L32}{Plotting ROC Curves} section, plots the \emph{ROC curves}\autocite{IDS2_27.6} using the custom \emph{generic helper function} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L764}{plot.ROC\_curves}, defined in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L764-L889}{\texttt{plot.ROC\_curves} Generic Function} section of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L764}{models-helper.R} script:
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -5485,7 +5485,7 @@ The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-
 
 \hfill\break
 
-The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L36}{line of code}, implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L33-L45}{Plotting Per-Class Accuracy Bar Chart} section, plots the \emph{PCA Bar Chart} using the custom \emph{generic helper function} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L941}{barPlot.accuracy\_by\_class}, defined in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L941-L1086}{\texttt{barPlot.accuracy\_by\_class} Generic Function} section of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L941}{models-helper.R} script:
+The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L36}{line of code}, implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L33-L45}{Plotting Per-Class Accuracy Bar Chart} section, plots the \emph{PCA Bar Chart} using the custom \emph{generic helper function} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L965}{barPlot.accuracy\_by\_class}, defined in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L965-L1113}{\texttt{barPlot.accuracy\_by\_class} Generic Function} section of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L965}{models-helper.R} script:
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -5508,7 +5508,7 @@ The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-
 
 \hfill\break
 
-The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L52}{line of code}, implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L46-L}{Plotting Confusion Matrix} section of the \emph{helper script}, provides a \emph{visual presentation} of the \emph{Confusion Matrix}\autocite{IDS2_27.3} using the custom \emph{generic helper function} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L1252}{plot.confusion\_matrix}, defined in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L1252-L1455}{\texttt{plot.confusion\_matrix} Generic Function} section of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L1252}{models-helper.R} script:
+The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L52}{line of code}, implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/model-visualization.shared.R\#L46-L69}{Plotting Confusion Matrix} section of the \emph{helper script}, provides a \emph{visual presentation} of the \emph{Confusion Matrix}\autocite{IDS2_27.3} using the custom \emph{generic helper function} \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L1279}{plot.confusion\_matrix}, defined in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L1279-L1482}{\texttt{plot.confusion\_matrix} Generic Function} section of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L1279}{models-helper.R} script:
 
 \begin{Shaded}
 \begin{Highlighting}[]
