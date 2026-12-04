@@ -45,7 +45,10 @@ if(!dir.exists(knn_pca.data.plots.dat.dir))
 
 
 ```
-To implement the *k-Nearest Neighbors (kNN)* algorithm, we use the [caret](https://topepo.github.io/caret/index.html) package. Also, inspired by what we learned from [Section 23.5: Principal Component Analysis (PCA)](https://rafalab.dfci.harvard.edu/dsbook-part-2/highdim/dimension-reduction.html#sec-pca) of the *Course Textbook (New Edition)*[@IDS2_23.5], we use *PCA* in the [caret::train](https://topepo.github.io/caret/model-training-and-tuning.html) function, which, as explained in  [Section 31.3.2: Dimension reduction with PCA](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#dimension-reduction-with-pca) of the *Textbook*, \myquote{includes PCA as one of its available preprocessing steps}[@IDS2_31.3.2].
+
+In *this Section*, we will implement the k-Nearest Neighbors (kNN) algorithm using the [caret](https://topepo.github.io/caret/index.html) package introduced in [Section 31.1: The caret package](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#sec-caret) of the *Textbook*. Specifically, we will use [caret::train](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#the-train-function) to train the model and [caret::predict](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#the-predict-function) to generate predictions[@IDS2_31.1].
+
+Also, inspired by what we learned from [Section 23.5: Principal Component Analysis (PCA)](https://rafalab.dfci.harvard.edu/dsbook-part-2/highdim/dimension-reduction.html#sec-pca) of the *Course Textbook (New Edition)*[@IDS2_23.5], we will use *PCA* in the [caret::train](https://topepo.github.io/caret/model-training-and-tuning.html) function, which, as explained in  [Section 31.3.2: Dimension reduction with PCA](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#dimension-reduction-with-pca) of the *Textbook*, \myquote{includes PCA as one of its available preprocessing steps}[@IDS2_31.3.2].
 
 #### Model Building and Tuning {#knn_pca_mcc.build}
 

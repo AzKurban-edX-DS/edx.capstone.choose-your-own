@@ -30,10 +30,17 @@ if(!dir.exists(data.models.rf.plots.dat.dir))
   dir.create(data.models.rf.plots.dat.dir)
 ```
 
+In this section, we build a *Multiclass Classifier (MCC)* model using *Random Forest (RF)*, another very popular algorithm described in [Section 30.5 Random Forests](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/algorithms.html#sec-random-forests) of the *Textbook*[@IDS2_30.5], which we believe helps us improve performance and achieve better results. 
 
-[Random Forests (RF)](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/algorithms.html#sec-random-forests) approach explained in [Section 30.5: Random forests] of the *Course Textbook (New Edition)*[@IDS2_30.5]
+As with the previous model, we continue using the [caret::train](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#the-train-function) function, along with the algorithm-specific [randomForest::randomForest](https://rdrr.io/cran/randomForest/man/randomForest.html) function, to train, tune, and evaluate the *RF MCC* model. At the end of this section, as with all other models in *this Study*, we update the *result table* and provide the visual representations created using the dedicated shared helper script [model-visualization.shared.R](#appndx_b.model_visual.shared).
+
+As always, to reduce the time cost of time-consuming operations we use the [parallelization](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#parallelization) feature from the [doParallel](https://cran.r-project.org/web/packages/doParallel/index.html) package[@IDS2_31.4;@IDS2_31.5.1].
 
 #### Model Building and Tuning  {#rf.build}
+```{r rf@tuning$tune$setup, include=FALSE}
+fit_rf.mtry_default.backup.path <- file.path(data.models.rf.dir, 
+                                             "fit_rf.mtry_default.ntree500.back.rds")
+```
 
 The *RF MCC model-building and tuning* feature is implemented in the [1.rf-tuning.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R) script, which the *orchestrator* script [conditionally invokes](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L328) from its [Random Forest (RF) MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L292-L418) section during execution, provided that the operation's cached result does not yet exist.
 
@@ -49,6 +56,86 @@ Also, as with the [kNN+PCA MCC](#knn_pca_mcc.train_set.tuning) model, the custom
 
 ##### Model Tuning {#rf.tuning}
 \
+
+The explanation in [Section 31.6: Improving computational efficiency](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#improving-computational-efficiency) of the *Textbook* helps us build a model-tuning strategy.
+
+Following this explanation, we start by fitting the default model in the [Pre-Train RF MCC` model with the default mtry value & ntree = 500](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R#L146-L234) section of the script.
+
+###### Fitting the Default Model
+\
+
+```{r rf@tuning$default_mtry$setup, include=FALSE}
+stopifnot(file.exists(fit_rf.mtry_default.backup.path))
+fit.set <- readRDS(fit_rf.mtry_default.backup.path)
+fit_rf.mtry_default <- fit.set$fit
+rm(fit.set)
+
+```
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R#L179) performs fitting and checking the default model:
+```{r rf@tuning$default_mtry$l179, eval=FALSE}
+  cl <- makeCluster(N_pcCores)
+  registerDoParallel(cl)
+  
+  #' Using `randomForest::randomForest` function to train with default
+  #' `mtry` value
+  fit_rf.mtry_default <- randomForest(x_train, 
+                                      y_train,
+                                      x_test,
+                                      y_test,
+                                      keep.forest = TRUE,
+                                      ntree = 500)
+  
+  put_log("The `RF MCC` Model has been trained with the default `mtry` parameter value.")
+
+  put_log("`RF MCC` Model pre-trained with the default `mtry` parameter value: Creating a Confusion Matrix...")
+  rf_conf.mx.mtry_default <- confusion_matrix(as.character(y_test),
+                                              as.character(fit_rf.mtry_default$test$predicted))
+  put_log("`RF MCC` Model pre-trained with the default `mtry` parameter value: 
+The Confusion Matrix has been created:
+%1", capture.output(rf_conf.mx.mtry_default))
+  put_end_date(start)
+  
+  stopCluster(cl)
+  stopImplicitCluster()
+  # Time difference of the last iteration 19.8342 mins
+  
+  fit_rf.mtry_default$test$accuracy <- 
+    mean(fit_rf.mtry_default$test$predicted == y_test)
+  
+  fit_rf.mtry_default$test$targets <- y_test
+  
+  put_log("Saving the pre-trained `RF MCC` Model data...")
+  saveRDS(list(fit = fit_rf.mtry_default,
+               confusion.mx = rf_conf.mx.mtry_default),
+          file = fit_rf.mtry_default.backup.path)
+  put_log("The data of the pre-trained `RF MCC` Model (with the default `mtry` parameter value) 
+has been saved to the following file:
+%1", fit_rf.mtry_default.backup.path)
+
+```
+```{r rf@tuning$default_mtry$cached_log$l166, echo=FALSE}
+  put_log("The data of the pre-trained `RF MCC` Model (with the default `mtry` parameter value) 
+has been saved to the following file:
+%1", fit_rf.mtry_default.backup.path)
+
+```
+```{r rf@tuning$default_mtry$plot$l223}
+plot(fit_rf.mtry_default, 
+     main = "`RF MCC` Model Pre-trained with the Default `mtry` Parameter Value")
+```
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

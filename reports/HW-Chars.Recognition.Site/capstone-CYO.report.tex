@@ -173,7 +173,7 @@
 \makeatother
 \subtitle{edX HarvardX: PH125.9x - Data Science: Capstone}
 \author{Azamat Kurbanaev}
-\date{2026-12-03}
+\date{2026-12-04}
 
 \begin{document}
 \maketitle
@@ -2597,7 +2597,9 @@ This model is described in detail in the subsection \hyperref[rf_model]{Random F
 
 \subsection{kNN+PCA MCC Model}\label{knn_pca_model}
 
-To implement the \emph{k-Nearest Neighbors (kNN)} algorithm, we use the \href{https://topepo.github.io/caret/index.html}{caret} package. Also, inspired by what we learned from \href{https://rafalab.dfci.harvard.edu/dsbook-part-2/highdim/dimension-reduction.html\#sec-pca}{Section 23.5: Principal Component Analysis (PCA)} of the \emph{Course Textbook (New Edition)}\autocite{IDS2_23.5}, we use \emph{PCA} in the \href{https://topepo.github.io/caret/model-training-and-tuning.html}{caret::train} function, which, as explained in \href{https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html\#dimension-reduction-with-pca}{Section 31.3.2: Dimension reduction with PCA} of the \emph{Textbook}, \textcolor{darkgray}{\textit{``includes PCA as one of its available preprocessing steps''}}\autocite{IDS2_31.3.2}.
+In \emph{this Section}, we will implement the k-Nearest Neighbors (kNN) algorithm using the \href{https://topepo.github.io/caret/index.html}{caret} package introduced in \href{https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html\#sec-caret}{Section 31.1: The caret package} of the \emph{Textbook}. Specifically, we will use \href{https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html\#the-train-function}{caret::train} to train the model and \href{https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html\#the-predict-function}{caret::predict} to generate predictions\autocite{IDS2_31.1}.
+
+Also, inspired by what we learned from \href{https://rafalab.dfci.harvard.edu/dsbook-part-2/highdim/dimension-reduction.html\#sec-pca}{Section 23.5: Principal Component Analysis (PCA)} of the \emph{Course Textbook (New Edition)}\autocite{IDS2_23.5}, we will use \emph{PCA} in the \href{https://topepo.github.io/caret/model-training-and-tuning.html}{caret::train} function, which, as explained in \href{https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html\#dimension-reduction-with-pca}{Section 31.3.2: Dimension reduction with PCA} of the \emph{Textbook}, \textcolor{darkgray}{\textit{``includes PCA as one of its available preprocessing steps''}}\autocite{IDS2_31.3.2}.
 
 \subsubsection{Model Building and Tuning}\label{knn_pca_mcc.build}
 
@@ -3445,7 +3447,11 @@ Below are the visual presentations of the \emph{kNN MCC final model evaluation r
 
 \subsection{Random Forest (RF) MCC Model}\label{rf_model}
 
-\href{https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/algorithms.html\#sec-random-forests}{Random Forests (RF)} approach explained in {[}Section 30.5: Random forests{]} of the \emph{Course Textbook (New Edition)}\autocite{IDS2_30.5}
+In this section, we build a \emph{Multiclass Classifier (MCC)} model using \emph{Random Forest (RF)}, another very popular algorithm described in \href{https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/algorithms.html\#sec-random-forests}{Section 30.5 Random Forests} of the \emph{Textbook}\autocite{IDS2_30.5}, which we believe helps us improve performance and achieve better results.
+
+As with the previous model, we continue using the \href{https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html\#the-train-function}{caret::train} function, along with the algorithm-specific \href{https://rdrr.io/cran/randomForest/man/randomForest.html}{randomForest::randomForest} function, to train, tune, and evaluate the \emph{RF MCC} model. At the end of this section, as with all other models in \emph{this Study}, we update the \emph{result table} and provide the visual representations created using the dedicated shared helper script \hyperref[appndx_b.model_visual.shared]{model-visualization.shared.R}.
+
+As always, to reduce the time cost of time-consuming operations we use the \href{https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html\#parallelization}{parallelization} feature from the \href{https://cran.r-project.org/web/packages/doParallel/index.html}{doParallel} package\autocite{IDS2_31.4,IDS2_31.5.1}.
 
 \subsubsection{Model Building and Tuning}\label{rf.build}
 
@@ -3465,6 +3471,74 @@ Also, as with the \hyperref[knn_pca_mcc.train_set.tuning]{kNN+PCA MCC} model, th
 \paragraph{Model Tuning}\label{rf.tuning}
 
 \hfill\break
+
+The explanation in \href{https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html\#improving-computational-efficiency}{Section 31.6: Improving computational efficiency} of the \emph{Textbook} helps us build a model-tuning strategy.
+
+Following this explanation, we start by fitting the default model in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R\#L146-L234}{Pre-Train RF MCC` model with the default mtry value \& ntree = 500} section of the script.
+
+\subparagraph{Fitting the Default Model}\label{fitting-the-default-model}
+
+\hfill\break
+
+The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R\#L179}{code snippet} performs fitting and checking the default model:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{  cl }\OtherTok{\textless{}{-}} \FunctionTok{makeCluster}\NormalTok{(N\_pcCores)}
+  \FunctionTok{registerDoParallel}\NormalTok{(cl)}
+  
+  \CommentTok{\#\textquotesingle{} Using \textasciigrave{}randomForest::randomForest\textasciigrave{} function to train with default}
+  \CommentTok{\#\textquotesingle{} \textasciigrave{}mtry\textasciigrave{} value}
+\NormalTok{  fit\_rf.mtry\_default }\OtherTok{\textless{}{-}} \FunctionTok{randomForest}\NormalTok{(x\_train, }
+\NormalTok{                                      y\_train,}
+\NormalTok{                                      x\_test,}
+\NormalTok{                                      y\_test,}
+                                      \AttributeTok{keep.forest =} \ConstantTok{TRUE}\NormalTok{,}
+                                      \AttributeTok{ntree =} \DecValTok{500}\NormalTok{)}
+  
+  \FunctionTok{put\_log}\NormalTok{(}\StringTok{"The \textasciigrave{}RF MCC\textasciigrave{} Model has been trained with the default \textasciigrave{}mtry\textasciigrave{} parameter value."}\NormalTok{)}
+
+  \FunctionTok{put\_log}\NormalTok{(}\StringTok{"\textasciigrave{}RF MCC\textasciigrave{} Model pre{-}trained with the default \textasciigrave{}mtry\textasciigrave{} parameter value: Creating a Confusion Matrix..."}\NormalTok{)}
+\NormalTok{  rf\_conf.mx.mtry\_default }\OtherTok{\textless{}{-}} \FunctionTok{confusion\_matrix}\NormalTok{(}\FunctionTok{as.character}\NormalTok{(y\_test),}
+                                              \FunctionTok{as.character}\NormalTok{(fit\_rf.mtry\_default}\SpecialCharTok{$}\NormalTok{test}\SpecialCharTok{$}\NormalTok{predicted))}
+  \FunctionTok{put\_log}\NormalTok{(}\StringTok{"\textasciigrave{}RF MCC\textasciigrave{} Model pre{-}trained with the default \textasciigrave{}mtry\textasciigrave{} parameter value: }
+\StringTok{The Confusion Matrix has been created:}
+\StringTok{\%1"}\NormalTok{, }\FunctionTok{capture.output}\NormalTok{(rf\_conf.mx.mtry\_default))}
+  \FunctionTok{put\_end\_date}\NormalTok{(start)}
+  
+  \FunctionTok{stopCluster}\NormalTok{(cl)}
+  \FunctionTok{stopImplicitCluster}\NormalTok{()}
+  \CommentTok{\# Time difference of the last iteration 19.8342 mins}
+  
+\NormalTok{  fit\_rf.mtry\_default}\SpecialCharTok{$}\NormalTok{test}\SpecialCharTok{$}\NormalTok{accuracy }\OtherTok{\textless{}{-}} 
+    \FunctionTok{mean}\NormalTok{(fit\_rf.mtry\_default}\SpecialCharTok{$}\NormalTok{test}\SpecialCharTok{$}\NormalTok{predicted }\SpecialCharTok{==}\NormalTok{ y\_test)}
+  
+\NormalTok{  fit\_rf.mtry\_default}\SpecialCharTok{$}\NormalTok{test}\SpecialCharTok{$}\NormalTok{targets }\OtherTok{\textless{}{-}}\NormalTok{ y\_test}
+  
+  \FunctionTok{put\_log}\NormalTok{(}\StringTok{"Saving the pre{-}trained \textasciigrave{}RF MCC\textasciigrave{} Model data..."}\NormalTok{)}
+  \FunctionTok{saveRDS}\NormalTok{(}\FunctionTok{list}\NormalTok{(}\AttributeTok{fit =}\NormalTok{ fit\_rf.mtry\_default,}
+               \AttributeTok{confusion.mx =}\NormalTok{ rf\_conf.mx.mtry\_default),}
+          \AttributeTok{file =}\NormalTok{ fit\_rf.mtry\_default.backup.path)}
+  \FunctionTok{put\_log}\NormalTok{(}\StringTok{"The data of the pre{-}trained \textasciigrave{}RF MCC\textasciigrave{} Model (with the default \textasciigrave{}mtry\textasciigrave{} parameter value) }
+\StringTok{has been saved to the following file:}
+\StringTok{\%1"}\NormalTok{, fit\_rf.mtry\_default.backup.path)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## The data of the pre-trained `RF MCC` Model (with the default `mtry` parameter value) 
+## has been saved to the following file:
+## data/models/rf-mcc/fit_rf.mtry_default.ntree500.back.rds
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(fit\_rf.mtry\_default, }
+     \AttributeTok{main =} \StringTok{"\textasciigrave{}RF MCC\textasciigrave{} Model Pre{-}trained with the Default \textasciigrave{}mtry\textasciigrave{} Parameter Value"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{C:/git/edx/ds/capstone/edx.capstone.choose-your-own/reports/HW-Chars.Recognition.Site/index_files/figure-latex/rf@tuning$default_mtry$plot$l223-1.pdf}}
 
 \subsubsection{\texorpdfstring{Retraining and Evaluating the \emph{Final Model}}{Retraining and Evaluating the Final Model}}\label{rf.retraining_best}
 

@@ -292,6 +292,21 @@
                   by averaging multiple decision trees: a forest of trees constructed with randomness. },
 }
 
+@book{IDS2_31.1,
+  author       = {Rafael A. Irizarry},
+  title        = {Introduction to Data Science, Part II, Section 31.1: The caret package},
+  date         = {2024-12-27},
+  url          = {https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#sec-caret},
+  urldate      = {2025-02-18},
+  langid       = {english},
+  langidopts   = {variant=american},
+  annotation   = {Many algorithms implemented in `R` are distributed across different packages, 
+                  developed by different authors, and often use different syntax. 
+                  The caret package tries to consolidate these differences and provide consistency. 
+                  It currently includes over 200 methods, summarized in the caret package manual.},
+}
+
+
 @book{IDS2_31.3,
   author       = {Rafael A. Irizarry},
   title        = {Introduction to Data Science, Part II, Section 31.3: Preprocessing},
@@ -370,6 +385,22 @@
   annotation   = {We start by demonstrating how we select the tuning parameter 𝑘 in the `kNN` algorithm. 
                   In `caret`, this is done using the tuneGrid argument in the train function.},
 }
+
+@book{IDS2_31.6,
+  author       = {Rafael A. Irizarry},
+  title        = {Introduction to Data Science, Part II, Section 31.6: Improving computational efficiency},
+  date         = {2024-12-27},
+  url          = {https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#improving-computational-efficiency},
+  urldate      = {2025-02-18},
+  langid       = {english},
+  langidopts   = {variant=american},
+  annotation   = {With the random forest algorithm, several parameters can be optimized, 
+                  but the main one is mtry, the number of predictors that are randomly selected for each tree. 
+                  This is also the only tuning parameter that the caret function train permits 
+                  when using the default implementation from the randomForest package.},
+}
+
+
 
 @ARTICLE{LFID_HHGE5128907,
   author      = {He, Haibo and Garcia, Edwardo A.},

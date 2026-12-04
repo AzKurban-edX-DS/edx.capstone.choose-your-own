@@ -143,7 +143,7 @@ stopifnot(sum(as.character(y_test) != rownames(x_test)) == 0)
 stopifnot(nrow(x_test) == length(y_test))
 rm(ds)
 
-## Pre-Train RF MC` model with the default mtry value & ntree = 500 ------------
+## Pre-Train RF MCC` model with the default mtry value & ntree = 500 ------------
 
 #if(!is.null(dev.list())) dev.off()
 graphics.off()
@@ -174,6 +174,8 @@ has been loaded from the following backup file:
   cl <- makeCluster(N_pcCores)
   registerDoParallel(cl)
   
+  #' Using `randomForest::randomForest` function to train with default
+  #' `mtry` value
   fit_rf.mtry_default <- randomForest(x_train, 
                                       y_train,
                                       x_test,
@@ -268,15 +270,15 @@ if(file.exists(fit_rf.mtry.coarse_tuned.backup.path)) {
   
   set.seed(N.classes)
   fit_rf.mtry.coarse_tuned <- train(x_train, 
-                             y_train,
-                             method = "rf",
-                             ntree = 200,
-                             trControl = trainControl(
-                               method = "cv",          # K-fold cross-validation
-                               number = 5,             # 5 folds
-                               verboseIter = TRUE      # <--- This activates the progress output
-                             ),
-                             tuneGrid = data.frame(mtry = mtry.coarse_tune.values))
+                                    y_train,
+                                    method = "rf",
+                                    ntree = 200,
+                                    trControl = trainControl(
+                                      method = "cv",          # K-fold cross-validation
+                                      number = 5,             # 5 folds
+                                      verboseIter = TRUE      # <--- This activates the progress output
+                                    ),
+                                    tuneGrid = data.frame(mtry = mtry.coarse_tune.values))
   stopCluster(cl)
   stopImplicitCluster()
   
