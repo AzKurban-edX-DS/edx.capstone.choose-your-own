@@ -173,7 +173,7 @@
 \makeatother
 \subtitle{edX HarvardX: PH125.9x - Data Science: Capstone}
 \author{Azamat Kurbanaev}
-\date{2026-12-04}
+\date{2026-12-05}
 
 \begin{document}
 \maketitle
@@ -776,8 +776,8 @@ We can use the following code snippet to prepare a few sample images, both 28x28
 \footnotesize
 
 \begin{verbatim}
-##  [1] "#: 28x28px" "$: 28x28px" "&: 28x28px" "@: 28x28px" "1: 32x32px" "L: 32x32px" "I: 32x32px" "J: 32x32px"
-##  [9] "6: 32x32px" "B: 32x32px" "D: 32x32px" "5: 32x32px" "9: 32x32px" "G: 32x32px" "Q: 32x32px" "S: 32x32px"
+##  [1] "#: 28x28px" "$: 28x28px" "&: 28x28px" "@: 28x28px" "1: 32x32px" "L: 32x32px" "I: 32x32px" "J: 32x32px" "6: 32x32px"
+## [10] "B: 32x32px" "D: 32x32px" "5: 32x32px" "9: 32x32px" "G: 32x32px" "Q: 32x32px" "S: 32x32px"
 \end{verbatim}
 
 \normalsize
@@ -1253,8 +1253,8 @@ For that purpose, we extract the preprocessed image data of the \emph{Training S
 \footnotesize
 
 \begin{verbatim}
-##  [1] "#: 28x28px" "$: 28x28px" "&: 28x28px" "@: 28x28px" "1: 28x28px" "L: 28x28px" "I: 28x28px" "J: 28x28px"
-##  [9] "6: 28x28px" "B: 28x28px" "D: 28x28px" "5: 28x28px" "9: 28x28px" "G: 28x28px" "Q: 28x28px" "S: 28x28px"
+##  [1] "#: 28x28px" "$: 28x28px" "&: 28x28px" "@: 28x28px" "1: 28x28px" "L: 28x28px" "I: 28x28px" "J: 28x28px" "6: 28x28px"
+## [10] "B: 28x28px" "D: 28x28px" "5: 28x28px" "9: 28x28px" "G: 28x28px" "Q: 28x28px" "S: 28x28px"
 \end{verbatim}
 
 \normalsize
@@ -3468,6 +3468,115 @@ Also, as with the \hyperref[knn_pca_mcc.train_set.tuning]{kNN+PCA MCC} model, th
 
 \end{noteblock}
 
+The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R\#L21-L145}{code snippet} prepared the \emph{Train/Test} set using for the \emph{RF MCC} model tuning:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\#\#  Load Flattened 0.1/0.9 Train/Test Set}
+\FunctionTok{stopifnot}\NormalTok{(}\FunctionTok{file.exists}\NormalTok{(ds.flatten.}\FloatTok{0.1}\NormalTok{split.file))}
+\FunctionTok{put\_log}\NormalTok{(}\StringTok{"Loading the Light Flattened Train/Test Set from the backup file..."}\NormalTok{)}
+\NormalTok{ds }\OtherTok{\textless{}{-}} \FunctionTok{load\_datasets}\NormalTok{(ds.flatten.}\FloatTok{0.1}\NormalTok{split.file)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## The Light Flattened Train/Test Set has been loaded from the following file
+## data/dataset/train/ds.flatten-split(10%train-set).rds
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x\_train }\OtherTok{\textless{}{-}}\NormalTok{ ds}\SpecialCharTok{$}\NormalTok{train}\SpecialCharTok{$}\NormalTok{x}
+\NormalTok{y\_train }\OtherTok{\textless{}{-}}\NormalTok{ ds}\SpecialCharTok{$}\NormalTok{train}\SpecialCharTok{$}\NormalTok{class\_groups}\SpecialCharTok{$}\NormalTok{classID}
+
+\CommentTok{\# Verifies the *Train Set* consistency:}
+\FunctionTok{stopifnot}\NormalTok{(}\FunctionTok{sum}\NormalTok{(}\FunctionTok{as.character}\NormalTok{(y\_train) }\SpecialCharTok{!=} \FunctionTok{rownames}\NormalTok{(x\_train)) }\SpecialCharTok{==} \DecValTok{0}\NormalTok{)}
+\FunctionTok{stopifnot}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(x\_train) }\SpecialCharTok{==} \FunctionTok{length}\NormalTok{(y\_train))}
+\end{Highlighting}
+\end{Shaded}
+
+Since the loaded dataset and the \emph{Training Set} it contains are already described in the section \hyperref[knn_pca_mcc.train_set.tuning]{Load \emph{``Light'' Flattened Training Set}} above (subsection of the \hyperref[knn_pca_model]{kNN+PCA MCC Model} section), here we focus on the \emph{Test Set} details.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x\_test }\OtherTok{\textless{}{-}}\NormalTok{ ds}\SpecialCharTok{$}\NormalTok{test}\SpecialCharTok{$}\NormalTok{x}
+\end{Highlighting}
+\end{Shaded}
+
+\footnotesize
+
+\begin{verbatim}
+## The Test set is balanced with respect to the set of classes:
+## # A tibble: 39 x 2
+##    classID     n
+##    <fct>   <int>
+##  1 #        3835
+##  2 $        3835
+##  3 &        3835
+##  4 @        3835
+##  5 0        3835
+##  6 1        3835
+##  7 2        3835
+##  8 3        3835
+##  9 4        3835
+## 10 5        3835
+## 11 6        3835
+## 12 7        3835
+## 13 8        3835
+## 14 9        3835
+## 15 A        3835
+## 16 B        3835
+## 17 C        3835
+## 18 D        3835
+## 19 E        3835
+## 20 F        3835
+## 21 G        3835
+## 22 H        3835
+## 23 I        3835
+## 24 J        3835
+## 25 K        3835
+## 26 L        3835
+## 27 M        3835
+## 28 N        3835
+## 29 P        3835
+## 30 Q        3835
+## 31 R        3835
+## 32 S        3835
+## 33 T        3835
+## 34 U        3835
+## 35 V        3835
+## 36 W        3835
+## 37 X        3835
+## 38 Y        3835
+## 39 Z        3835
+\end{verbatim}
+
+\normalsize
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{y\_test }\OtherTok{\textless{}{-}}\NormalTok{ ds}\SpecialCharTok{$}\NormalTok{test}\SpecialCharTok{$}\NormalTok{class\_groups}\SpecialCharTok{$}\NormalTok{classID}
+\FunctionTok{rm}\NormalTok{(ds)}
+\end{Highlighting}
+\end{Shaded}
+
+\footnotesize
+
+\begin{verbatim}
+## The `y_test` object data structure (contains the set of Target Labels):
+## Factor w/ 39 levels "#","$","&","@",..: 32 28 27 14 4 1 30 14 11 1 ...
+\end{verbatim}
+
+\normalsize
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Verifies the *Test Set* consistency:}
+\FunctionTok{stopifnot}\NormalTok{(}\FunctionTok{sum}\NormalTok{(}\FunctionTok{as.character}\NormalTok{(y\_test) }\SpecialCharTok{!=} \FunctionTok{rownames}\NormalTok{(x\_test)) }\SpecialCharTok{==} \DecValTok{0}\NormalTok{)}
+\FunctionTok{stopifnot}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(x\_test) }\SpecialCharTok{==} \FunctionTok{length}\NormalTok{(y\_test))}
+\end{Highlighting}
+\end{Shaded}
+
 \paragraph{Model Tuning}\label{rf.tuning}
 
 \hfill\break
@@ -3539,6 +3648,252 @@ The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-
 \end{Shaded}
 
 \pandocbounded{\includegraphics[keepaspectratio]{C:/git/edx/ds/capstone/edx.capstone.choose-your-own/reports/HW-Chars.Recognition.Site/index_files/figure-latex/rf@tuning$default_mtry$plot$l223-1.pdf}}
+
+In full accordance with the a\emph{uthor's findings} (\textcolor{darkgray}{\textit{``We see that accuracy begins to level off at around 200 trees.''}}\autocite{IDS2_31.6}), fitting the default model in our case yields the similar results. So we decided to do the same limitation as the author did in his example tuning\autocite{IDS2_31.6}:
+
+\begin{accentquote}
+So for our coarse search, we limit the number of trees to \(200\), use five-fold cross-validation instead of \(25\) bootstrap samples, and consider a coarse grid of \(mtry\) values.
+
+\end{accentquote}
+
+Also, following the recommendations provided in the book \href{https://bradleyboehmke.github.io/HOML/}{Hands-On Machine Learning with R}, \href{https://bradleyboehmke.github.io/HOML/random-forest.html}{Chapter 11: Random Forests} by \emph{Bradley Boehmke and Brandon Greenwell}, we choose a range of values for the \(m_{try}\) parameter that includes the square root of \(p\) (\(\sqrt{p}\)), where \(p\) is the number of features\autocite{HOMLR.BB_BG.Ch11}.
+
+Since in our case \(p = 784\), then the \(\sqrt{p} = 28\). Let's choose the range for the \(m_{try}\) from \(\sqrt{p}/2\) to \(2\sqrt{p}\). That is, we will search for the optimal value of the \(m_{try}\) parameter in the interval \([14, 56]\).
+
+\newpage
+
+\subparagraph{Stage 1: Coarse Tuning}\label{stage-1-coarse-tuning}
+
+\hfill\break
+
+Section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R\#L241-L356}{Stage 1. Coarse Tuning (iterating through the \texttt{mtry} values in steps of 6)} implements the \emph{RF MCC} model's \emph{coarse tuning stage}.
+
+The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R\#L261-L296}{code snippet} performs the operation and caches the results on the local disk:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{  mtry.coarse\_tune.values }\OtherTok{\textless{}{-}} \FunctionTok{seq}\NormalTok{(std\_img.side}\SpecialCharTok{/}\DecValTok{2}\NormalTok{, }\DecValTok{2}\SpecialCharTok{*}\NormalTok{std\_img.side, }\DecValTok{6}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Tuning the `RF MCC` model by the following `mtry` parameter values:
+## [1] 14 20 26 32 38 44 50 56
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{  start }\OtherTok{\textless{}{-}} \FunctionTok{put\_start\_date}\NormalTok{()}
+  
+\NormalTok{  cl }\OtherTok{\textless{}{-}} \FunctionTok{makeCluster}\NormalTok{(N\_pcCores)}
+  \FunctionTok{registerDoParallel}\NormalTok{(cl)}
+  
+  \FunctionTok{set.seed}\NormalTok{(N.classes)}
+\NormalTok{  fit\_rf.mtry.coarse\_tuned }\OtherTok{\textless{}{-}} \FunctionTok{train}\NormalTok{(x\_train, }
+\NormalTok{                                    y\_train,}
+                                    \AttributeTok{method =} \StringTok{"rf"}\NormalTok{,}
+                                    \AttributeTok{ntree =} \DecValTok{200}\NormalTok{,}
+                                    \AttributeTok{trControl =} \FunctionTok{trainControl}\NormalTok{(}
+                                      \AttributeTok{method =} \StringTok{"cv"}\NormalTok{,          }\CommentTok{\# K{-}fold cross{-}validation}
+                                      \AttributeTok{number =} \DecValTok{5}\NormalTok{,             }\CommentTok{\# 5 folds}
+                                      \AttributeTok{verboseIter =} \ConstantTok{TRUE}      \CommentTok{\# \textless{}{-}{-}{-} This activates the progress output}
+\NormalTok{                                    ),}
+                                    \AttributeTok{tuneGrid =} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{mtry =}\NormalTok{ mtry.coarse\_tune.values))}
+  \FunctionTok{stopCluster}\NormalTok{(cl)}
+  \FunctionTok{stopImplicitCluster}\NormalTok{()}
+  
+  \FunctionTok{put\_log}\NormalTok{(}\StringTok{"The \textasciigrave{}RF MCC\textasciigrave{} model has been tuned by \textasciigrave{}mtry\textasciigrave{} parameter values."}\NormalTok{)}
+  \FunctionTok{put\_end\_date}\NormalTok{(start)}
+  \CommentTok{\# Time difference of 27.74778 mins}
+  
+  \FunctionTok{put\_log}\NormalTok{(}\StringTok{"Saving the \textasciigrave{}RF MCC\textasciigrave{} model trained with the default \textasciigrave{}mtry\textasciigrave{} parameter value to the backup file..."}\NormalTok{)}
+  \FunctionTok{saveRDS}\NormalTok{(}\FunctionTok{list}\NormalTok{(}\AttributeTok{fit =}\NormalTok{ fit\_rf.mtry.coarse\_tuned,}
+               \AttributeTok{mtry =}\NormalTok{ mtry.coarse\_tune.values),}
+          \AttributeTok{file =}\NormalTok{ fit\_rf.mtry.coarse\_tuned.backup.path)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## The `RF MCC` model trained with the default `mtry` parameter value 
+## has been saved to the following backup file:
+## data/models/rf-mcc/tuning/fit_rf.mtry-coarse_tuned.ntree200.back.rds
+\end{verbatim}
+
+\begin{verbatim}
+## Results of the coarse tuning of the model by `mtry` parameter values, 
+## trained using the `Random Forest` method on a 10% sample of the`Training Set` dataset:
+## Random Forest 
+## 
+## 16575 samples
+##   784 predictor
+##    39 classes: '#', '$', '&', '@', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z' 
+## 
+## No pre-processing
+## Resampling: Cross-Validated (5 fold) 
+## Summary of sample sizes: 13260, 13260, 13260, 13260, 13260 
+## Resampling results across tuning parameters:
+## 
+##   mtry  Accuracy   Kappa    
+##   14    0.8191855  0.8144272
+##   20    0.8229864  0.8183282
+##   26    0.8219005  0.8172136
+##   32    0.8264253  0.8218576
+##   38    0.8259427  0.8213622
+##   44    0.8243741  0.8197523
+##   50    0.8249774  0.8203715
+##   56    0.8240121  0.8193808
+## 
+## Accuracy was used to select the optimal model using the largest value.
+## The final value used for the model was mtry = 32.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(fit\_rf.mtry.coarse\_tuned, }\AttributeTok{highlight =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{C:/git/edx/ds/capstone/edx.capstone.choose-your-own/reports/HW-Chars.Recognition.Site/index_files/figure-latex/rf_mcc@fit_rf.mtry.coarse_tuned$plot-1.pdf}}
+
+\begin{verbatim}
+## The best accuracy obtained from the evaluation of the coarse tuned model:
+## [1] 0.8264253
+\end{verbatim}
+
+\begin{verbatim}
+## The best parameter value obtained as a result of the coarse tuning:
+##   mtry
+## 4   32
+\end{verbatim}
+
+Now that we have identified the region where the optimal \(m_{try}\) lies, we can narrow the tuning range and decrease the step size for this parameter to achieve a more precise fit.
+
+\subparagraph{\texorpdfstring{Stage 2: Tuning with narrowed range of the \(m_{try}\) parameter}{Stage 2: Tuning with narrowed range of the m\_\{try\} parameter}}\label{stage-2-tuning-with-narrowed-range-of-the-m_try-parameter}
+
+\hfill\break
+
+Section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R\#L361-L490}{Stage 2. Tuning with the narrowed range of the \texttt{mtry}} implements the model's \emph{further fine-tuning} stage.
+
+The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R\#L384-L387}{code snippet} defines a new range for the \(m_{try}\) parameter with a step size of \(3\):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{  acc.max.idx }\OtherTok{\textless{}{-}} \FunctionTok{which.max}\NormalTok{(fit\_rf.mtry.coarse\_tuned}\SpecialCharTok{$}\NormalTok{results}\SpecialCharTok{$}\NormalTok{Accuracy)}
+\NormalTok{  mtry.fine\_tune.values }\OtherTok{\textless{}{-}} \FunctionTok{seq}\NormalTok{(mtry.coarse\_tune.values[acc.max.idx}\DecValTok{{-}1}\NormalTok{], }
+\NormalTok{                               mtry.coarse\_tune.values[acc.max.idx}\SpecialCharTok{+}\DecValTok{1}\NormalTok{], }
+                               \DecValTok{3}\NormalTok{) }\CommentTok{\# step = 3}
+  \FunctionTok{print}\NormalTok{(mtry.fine\_tune.values)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 26 29 32 35 38
+\end{verbatim}
+
+The \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R\#L390-L446}{code snippet} below performs the \emph{second stage} of the model's tuning and caches the results to disk.
+
+\begin{noteblock}
+The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R\#L384-L387}{code snippet} includes a \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R\#L394-L419}{code fragment} that was copied and pasted from the \href{https://www.geeksforgeeks.org/machine-learning/how-to-track-progress-while-building-model-with-the-caret-package/}{How to Track Progress While Building Model with the Caret Package} article to reuse the \emph{progress-tracking solution} suggested by the article,
+
+\end{noteblock}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+  \CommentTok{\# Reference:}
+  \CommentTok{\# The code snippet below was copied from the following resource:}
+  \CommentTok{\# https://www.geeksforgeeks.org/machine{-}learning/how{-}to{-}track{-}progress{-}while{-}building{-}model{-}with{-}the{-}caret{-}package/}
+  
+  \CommentTok{\# Start of copied code snippet:}
+\NormalTok{  \{  }
+    \CommentTok{\# Define the control function for cross{-}validation with custom functions}
+\NormalTok{    custom\_control }\OtherTok{\textless{}{-}} \FunctionTok{trainControl}\NormalTok{(}
+      \AttributeTok{method =} \StringTok{"cv"}\NormalTok{,}
+      \AttributeTok{number =} \DecValTok{5}\NormalTok{,}
+      \AttributeTok{verboseIter =} \ConstantTok{TRUE}\NormalTok{,}
+      \CommentTok{\# index = createFolds(y\_train, k = 5),}
+      \AttributeTok{savePredictions =} \StringTok{"final"}\NormalTok{,}
+      \AttributeTok{summaryFunction =}\NormalTok{ multiClassSummary,  }\CommentTok{\# Use multiClassSummary for multi{-}class problems}
+      \AttributeTok{classProbs =} \ConstantTok{FALSE}
+\NormalTok{    )}
+    
+    \CommentTok{\# Custom progress functions}
+\NormalTok{    startFun }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(x) \{}
+      \FunctionTok{cat}\NormalTok{(}\StringTok{"Starting training iteration"}\NormalTok{, x, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{    \}}
+\NormalTok{    endFun }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(x) \{}
+      \FunctionTok{cat}\NormalTok{(}\StringTok{"Ending training iteration"}\NormalTok{, x, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{    \}}
+    
+    \CommentTok{\# Assign custom functions to the control object}
+\NormalTok{    custom\_control}\SpecialCharTok{$}\NormalTok{start }\OtherTok{\textless{}{-}}\NormalTok{ startFun}
+\NormalTok{    custom\_control}\SpecialCharTok{$}\NormalTok{end }\OtherTok{\textless{}{-}}\NormalTok{ endFun}
+\NormalTok{  \}}
+  \CommentTok{\# End of copied code snippet}
+  
+\NormalTok{  cl }\OtherTok{\textless{}{-}} \FunctionTok{makeCluster}\NormalTok{(N\_pcCores)}
+  \FunctionTok{registerDoParallel}\NormalTok{(cl)}
+  
+  \FunctionTok{set.seed}\NormalTok{(N.classes)}
+\NormalTok{  fit\_rf.mtry.fine\_tuned }\OtherTok{\textless{}{-}} \FunctionTok{train}\NormalTok{(x\_train, }
+\NormalTok{                                  y\_train,}
+                                  \AttributeTok{method =} \StringTok{"rf"}\NormalTok{,}
+                                  \AttributeTok{ntree =} \DecValTok{200}\NormalTok{,}
+                                  \AttributeTok{trControl =}\NormalTok{ custom\_control,}
+                                  \AttributeTok{tuneGrid =} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{mtry =}\NormalTok{ mtry.fine\_tune.values))}
+  \FunctionTok{stopCluster}\NormalTok{(cl)}
+  \FunctionTok{stopImplicitCluster}\NormalTok{()}
+  
+  \FunctionTok{put\_log}\NormalTok{(}\StringTok{"The \textasciigrave{}RF MCC\textasciigrave{} model has been fine{-}tuned by \textasciigrave{}mtry\textasciigrave{} parameter values."}\NormalTok{)}
+  \FunctionTok{put\_end\_date}\NormalTok{(start)}
+  \CommentTok{\# Time difference of 27.74778 mins}
+  
+  \FunctionTok{put\_log}\NormalTok{(}\StringTok{"Saving the \textasciigrave{}RF MCC\textasciigrave{} model trained with the fine{-}tuned \textasciigrave{}mtry\textasciigrave{} parameter values to the backup file..."}\NormalTok{)}
+  \FunctionTok{saveRDS}\NormalTok{(}\FunctionTok{list}\NormalTok{(}\AttributeTok{fit =}\NormalTok{ fit\_rf.mtry.fine\_tuned,}
+               \AttributeTok{mtry =}\NormalTok{ mtry.fine\_tune.values),}
+          \AttributeTok{file =}\NormalTok{ fit\_rf.mtry.fine\_tuned.backup.path)}
+  \FunctionTok{put\_log}\NormalTok{(}\StringTok{"The \textasciigrave{}RF MCC\textasciigrave{} model trained with the fine{-}tuned \textasciigrave{}mtry\textasciigrave{} parameter values }
+\StringTok{has been saved to the following backup file:}
+\StringTok{\%1"}\NormalTok{, fit\_rf.mtry.fine\_tuned.backup.path)}
+  \FunctionTok{put\_end\_date}\NormalTok{(start)}
+  \CommentTok{\# Time difference of 32.83442 mins}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Results of the fine-tuning of the model by `mtry` parameter values, 
+## trained using the `Random Forest` method on a 10% sample of the`Training Set` dataset:
+##   mtry  Accuracy     Kappa
+## 1   26 0.8246154 0.8200000
+## 2   29 0.8239517 0.8193189
+## 3   32 0.8247964 0.8201858
+## 4   35 0.8249774 0.8203715
+## 5   38 0.8241327 0.8195046
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(fit\_rf.mtry.fine\_tuned)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{C:/git/edx/ds/capstone/edx.capstone.choose-your-own/reports/HW-Chars.Recognition.Site/index_files/figure-latex/rf_mcc@finer_tuning$results$plot-1.pdf}}
+
+\begin{verbatim}
+## The best accuracy obtained from the evaluation of the fine-tuned model:
+## [1] 0.8249774
+\end{verbatim}
+
+\begin{verbatim}
+## The best parameter value obtained as a result of the coarse tuning:
+##   mtry
+## 4   32
+\end{verbatim}
+
+Finally, we are ready to perform the model's \emph{final tuning} to identify the \emph{best value} of the \(m_{try}\) parameter.
+
+\subparagraph{\texorpdfstring{Stage 3: Fine-tuning (search for the best value of the \(m_{try}\) parameter)}{Stage 3: Fine-tuning (search for the best value of the m\_\{try\} parameter)}}\label{stage-3-fine-tuning-search-for-the-best-value-of-the-m_try-parameter}
+
+\hfill\break
 
 \subsubsection{\texorpdfstring{Retraining and Evaluating the \emph{Final Model}}{Retraining and Evaluating the Final Model}}\label{rf.retraining_best}
 

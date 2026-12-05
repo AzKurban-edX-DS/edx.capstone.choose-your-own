@@ -16,13 +16,11 @@
 open_logfile("fit_rf.pre-train.mtry_default.ntree500")
 
 stopifnot(file.exists(ds.flatten.0.1split.file))
-
 start <- put_start_date()
 
 ## Load Flattened 0.1/0.9 Train/Test Set ---------------------------------------
-
+stopifnot(file.exists(ds.flatten.0.1split.file))
 put_log("Loading the Light Flattened Train/Test Set from the backup file...")
-
 ds <- load_datasets(ds.flatten.0.1split.file)
 
 put_log("The Split Flattened Dataset has been loaded from the folowing file:
@@ -83,7 +81,7 @@ put_log("The Train set is balanced with respect to the set of classes:
 
 y_train <- ds$train$class_groups$classID
 
-
+# Verifies the *Train Set* consistency:
 stopifnot(sum(as.character(y_train) != rownames(x_train)) == 0)
 stopifnot(nrow(x_train) == length(y_train))
 
@@ -138,10 +136,11 @@ put_log("The Test set is balanced with respect to the set of classes:
 }
 
 y_test <- ds$test$class_groups$classID
+rm(ds)
 
+# Verifies the *Test Set* consistency:
 stopifnot(sum(as.character(y_test) != rownames(x_test)) == 0)
 stopifnot(nrow(x_test) == length(y_test))
-rm(ds)
 
 ## Pre-Train RF MCC` model with the default mtry value & ntree = 500 ------------
 
@@ -238,7 +237,7 @@ log_close()
 # =========================================================================
 
 ## Tune `RF MCC` model with `mtry` ranged from sqrt(p)/2 to 2*sqrt(p) & ntree = 200 ----
-### Step 1. Coarse Tuning: `mtry` ranged from sqrt(p)/2 to 2*sqrt(p) by step 6 ----
+### Stage 1. Coarse Tuning (iterating through the `mtry` values in steps of 6) ----
 open_logfile(".fit_rf.coarse_tune.mtry.step1")
 
 fit_rf.mtry.coarse_tuned.backup.path <- file.path(data.models.rf.tuning.dir, 
@@ -258,9 +257,10 @@ if(file.exists(fit_rf.mtry.coarse_tuned.backup.path)) {
 %1", fit_rf.mtry.coarse_tuned.backup.path)
   put_end_date(start)
 } else {
-  put_log("Tuning the `RF MCC` model by `mtry` parameter values...")
-  
   mtry.coarse_tune.values <- seq(std_img.side/2, 2*std_img.side, 6)
+  
+  put_log("Tuning the `RF MCC` model by the following `mtry` parameter values:
+%1", capture.output(mtry.coarse_tune.values))
   #> [1] 14 20 26 32 38 44 50 56 
   
   start <- put_start_date()
@@ -293,9 +293,6 @@ if(file.exists(fit_rf.mtry.coarse_tuned.backup.path)) {
   put_log("The `RF MCC` model trained with the default `mtry` parameter value 
 has been saved to the following backup file:
 %1", fit_rf.mtry.coarse_tuned.backup.path)
-  put_end_date(start)
-  # Time difference of 32.83442 mins
-  
 }
 
 
@@ -361,7 +358,7 @@ log_close()
 # Log Elapsed Time: 0 00:26:30
 # =========================================================================
 
-### Step 2. Fine Tuning: `mtry` ranged from 38 to 50 by step 3 ----
+### Stage 2. Tuning with the narrowed range of the `mtry` ----------------------
 open_logfile(".fit_rf.fine-tune_mtry.step2")
 
 fit_rf.mtry.fine_tuned.backup.path <- file.path(data.models.rf.tuning.dir, 
@@ -387,7 +384,7 @@ has been loaded from the following backup file:
   acc.max.idx <- which.max(fit_rf.mtry.coarse_tuned$results$Accuracy)
   mtry.fine_tune.values <- seq(mtry.coarse_tune.values[acc.max.idx-1], 
                                mtry.coarse_tune.values[acc.max.idx+1], 
-                               3) # 38:50, step = 3
+                               3) # step = 3
   start <- put_start_date()
   
   # Reference:
@@ -447,7 +444,6 @@ has been saved to the following backup file:
 %1", fit_rf.mtry.fine_tuned.backup.path)
   put_end_date(start)
   # Time difference of 32.83442 mins
-  
 }
 
 
@@ -497,7 +493,7 @@ log_close()
 # Log Elapsed Time: 0 00:18:23
 # =========================================================================
 
-### Step 3. Final Tuning: `mtry` ranged from 42 to 49 ------------------------
+### Stage 3. Final Tuning ------------------------------------------------------
 open_logfile(".fit_rf.final-tune_mtry.step3")
 
 start <- put_start_date()
