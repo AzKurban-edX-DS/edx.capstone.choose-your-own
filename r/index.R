@@ -374,7 +374,7 @@ tblResults.knn_pca <- readRDS(tblResults.knn_pca.backup)
 put_log("The Results Table for `kNN+PCA MCC` Model has been loading from the following file:
 %1", tblResults.knn_pca.backup)
 
-tblResults.rf <- tblResults.knn_pcc |> tblResults.AddRow(method = "RF",
+tblResults.rf <- tblResults.knn_pca |> tblResults.AddRow(method = "RF",
                                                          acc_value = fit_rf.final$test$accuracy,
                                                          comment = "Fine-tuned using Random Forest (RF) MCC.")
 tblResults.kable(tblResults.rf)

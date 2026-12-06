@@ -173,7 +173,7 @@
 \makeatother
 \subtitle{edX HarvardX: PH125.9x - Data Science: Capstone}
 \author{Azamat Kurbanaev}
-\date{2026-12-06}
+\date{2026-12-07}
 
 \begin{document}
 \maketitle
@@ -3724,27 +3724,27 @@ The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-
 ## trained using the `Random Forest` method on a 10% sample of the`Training Set` dataset:
 ## Random Forest 
 ## 
-## 16575 samples
+## 16614 samples
 ##   784 predictor
 ##    39 classes: '#', '$', '&', '@', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z' 
 ## 
 ## No pre-processing
 ## Resampling: Cross-Validated (5 fold) 
-## Summary of sample sizes: 13260, 13260, 13260, 13260, 13260 
+## Summary of sample sizes: 13293, 13289, 13294, 13292, 13288 
 ## Resampling results across tuning parameters:
 ## 
 ##   mtry  Accuracy   Kappa    
-##   14    0.8191855  0.8144272
-##   20    0.8229864  0.8183282
-##   26    0.8219005  0.8172136
-##   32    0.8264253  0.8218576
-##   38    0.8259427  0.8213622
-##   44    0.8243741  0.8197523
-##   50    0.8249774  0.8203715
-##   56    0.8240121  0.8193808
+##   14    0.8188848  0.8141188
+##   20    0.8192472  0.8144908
+##   26    0.8222549  0.8175776
+##   32    0.8186440  0.8138717
+##   38    0.8218340  0.8171456
+##   44    0.8236403  0.8189994
+##   50    0.8208701  0.8161564
+##   56    0.8233377  0.8186889
 ## 
 ## Accuracy was used to select the optimal model using the largest value.
-## The final value used for the model was mtry = 32.
+## The final value used for the model was mtry = 44.
 \end{verbatim}
 
 \begin{Shaded}
@@ -3757,13 +3757,13 @@ The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-
 
 \begin{verbatim}
 ## The best accuracy obtained from the evaluation of the coarse tuned model:
-## [1] 0.8264253
+## [1] 0.8236403
 \end{verbatim}
 
 \begin{verbatim}
 ## The best parameter value obtained as a result of the coarse tuning:
 ##   mtry
-## 4   32
+## 6   44
 \end{verbatim}
 
 Now that we have identified the region where the optimal \(m_{try}\) lies, we can narrow the tuning range and decrease the step size for this parameter to achieve a more precise fit.
@@ -3787,7 +3787,7 @@ The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-
 \end{Shaded}
 
 \begin{verbatim}
-## [1] 26 29 32 35 38
+## [1] 38 41 44 47 50
 \end{verbatim}
 
 The \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R\#L390-L446}{code snippet} below performs the \emph{second stage} of the model's tuning and caches the results to disk.
@@ -3864,11 +3864,11 @@ The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-
 ## Results of the fine-tuning of the model by `mtry` parameter values, 
 ## trained using the `Random Forest` method on a 10% sample of the`Training Set` dataset:
 ##   mtry  Accuracy     Kappa
-## 1   26 0.8246154 0.8200000
-## 2   29 0.8239517 0.8193189
-## 3   32 0.8247964 0.8201858
-## 4   35 0.8249774 0.8203715
-## 5   38 0.8241327 0.8195046
+## 1   38 0.8221349 0.8174544
+## 2   41 0.8221955 0.8175167
+## 3   44 0.8220146 0.8173310
+## 4   47 0.8208718 0.8161580
+## 5   50 0.8220158 0.8173323
 \end{verbatim}
 
 \begin{Shaded}
@@ -3881,13 +3881,13 @@ The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-
 
 \begin{verbatim}
 ## The best accuracy obtained from the evaluation of the fine-tuned model:
-## [1] 0.8249774
+## [1] 0.8221955
 \end{verbatim}
 
 \begin{verbatim}
 ## The best parameter value obtained as a result of the coarse tuning:
 ##   mtry
-## 4   32
+## 6   44
 \end{verbatim}
 
 Finally, we are ready to perform the model's \emph{final tuning} to identify the \emph{best value} of the \(m_{try}\) parameter.
@@ -3931,7 +3931,7 @@ The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-
 \end{Shaded}
 
 \begin{verbatim}
-## [1] 33 34 36 37
+## [1] 39 40 42 43
 \end{verbatim}
 
 \begin{noteblock}
@@ -4014,6 +4014,8 @@ The following {[}code snippet{]}((\url{https://github.com/AzKurban-edX-DS/edx.ca
 \end{Highlighting}
 \end{Shaded}
 
+\newpage
+
 Otherwise, it just re-saves the previous tuning stage's results to the final tuning results cache file:
 Handles the \texttt{empty\ sequence} case:
 
@@ -4047,6 +4049,49 @@ Both the \emph{retraining and evaluation} of the \emph{RF MCC} model, with the \
 \hfill\break
 
 As with the \hyperref[knn_pca_mcc.train_set.retrain]{kNN+PCA MCC} \emph{model retraining feature}, the script section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R\#L79-L197}{Load Default Flattened Train/Test Set} loads the pre-prepared, cached \emph{Flattened Train/Test Set} prepared by the \emph{default splitting} \hyperref[ds_flattened.default_split]{described above} in the \hyperref[splitting-the-flattened-training-set]{Splitting the Flattened Training Set} section, but this time it uses both the \emph{Train} and \emph{Test} subsets for \emph{retraining and evaluating the best model}.
+
+\begin{noteblock}
+As already mentioned, the custom helper function \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R\#L227}{load\_datasets} is used to loads datasets for the \emph{RF MCC} model.
+
+\end{noteblock}
+
+The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R\#L79-L}{code snippet} prepared the \emph{Train/Test} set using for the \emph{RF MCC} model tuning:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\#\#  Load Flattened 0.1/0.9 Train/Test Set}
+\FunctionTok{stopifnot}\NormalTok{(}\FunctionTok{file.exists}\NormalTok{(ds.flatten.split.file))}
+\FunctionTok{put\_log}\NormalTok{(}\StringTok{"Loading the Split Flattened Dataset allocated 20\% }
+\StringTok{for the Text Set from the backup file..."}\NormalTok{)}
+\NormalTok{ds }\OtherTok{\textless{}{-}} \FunctionTok{load\_datasets}\NormalTok{(ds.flatten.split.file)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## The Default Flattened Train/Test Set has been loaded 
+## from the following file:
+## data/dataset/train/ds.flatten.20%test-split.rds
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x\_train }\OtherTok{\textless{}{-}}\NormalTok{ ds}\SpecialCharTok{$}\NormalTok{train}\SpecialCharTok{$}\NormalTok{x}
+\NormalTok{y\_train }\OtherTok{\textless{}{-}}\NormalTok{ ds}\SpecialCharTok{$}\NormalTok{train}\SpecialCharTok{$}\NormalTok{class\_groups}\SpecialCharTok{$}\NormalTok{classID}
+
+\CommentTok{\# Verifies the *Train Set* consistency:}
+\FunctionTok{stopifnot}\NormalTok{(}\FunctionTok{sum}\NormalTok{(}\FunctionTok{as.character}\NormalTok{(y\_train) }\SpecialCharTok{!=} \FunctionTok{rownames}\NormalTok{(x\_train)) }\SpecialCharTok{==} \DecValTok{0}\NormalTok{)}
+\FunctionTok{stopifnot}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(x\_train) }\SpecialCharTok{==} \FunctionTok{length}\NormalTok{(y\_train))}
+
+\CommentTok{\# Verifies the *Test Set* consistency:}
+\NormalTok{x\_test }\OtherTok{\textless{}{-}}\NormalTok{ ds}\SpecialCharTok{$}\NormalTok{test}\SpecialCharTok{$}\NormalTok{x}
+\NormalTok{y\_test }\OtherTok{\textless{}{-}}\NormalTok{ ds}\SpecialCharTok{$}\NormalTok{test}\SpecialCharTok{$}\NormalTok{class\_groups}\SpecialCharTok{$}\NormalTok{classID}
+
+\FunctionTok{stopifnot}\NormalTok{(}\FunctionTok{sum}\NormalTok{(}\FunctionTok{as.character}\NormalTok{(y\_test) }\SpecialCharTok{!=} \FunctionTok{rownames}\NormalTok{(x\_test)) }\SpecialCharTok{==} \DecValTok{0}\NormalTok{)}
+\FunctionTok{stopifnot}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(x\_test) }\SpecialCharTok{==} \FunctionTok{length}\NormalTok{(y\_test))}
+\end{Highlighting}
+\end{Shaded}
+
+Both the \emph{Train} and \emph{Test} sets are described in the sections related to the \hyperref[knn_pca_model]{kNN+PCA MCC} model above: \hyperref[knn_pca_mcc.train_set.retrain]{Load \emph{Default Flattened Training Set}} and \hyperref[knn_pca_mcc.eval.test_set]{Load \emph{Default Flattened Test Set}}, respectively.
 
 \paragraph{\texorpdfstring{Retrain the \emph{Final Model}}{Retrain the Final Model}}\label{rf.best.retrain}
 
@@ -5646,83 +5691,83 @@ In the \emph{code snippet} below, \emph{this function} is called internally from
 
 \begin{verbatim}
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `#` (of size 852) is 1.
+## Accuracy for the class `#` (of size 853) is 1.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `$` (of size 852) is 1.
+## Accuracy for the class `$` (of size 853) is 1.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `&` (of size 852) is 1.
+## Accuracy for the class `&` (of size 853) is 1.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `@` (of size 852) is 1.
+## Accuracy for the class `@` (of size 853) is 1.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `0` (of size 852) is 0.958920187793427.
+## Accuracy for the class `0` (of size 853) is 0.968347010550996.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `1` (of size 852) is 0.72887323943662.
+## Accuracy for the class `1` (of size 853) is 0.711606096131301.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `2` (of size 852) is 0.836854460093897.
+## Accuracy for the class `2` (of size 853) is 0.854630715123095.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `3` (of size 852) is 0.950704225352113.
+## Accuracy for the class `3` (of size 853) is 0.951934349355217.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `4` (of size 852) is 0.893192488262911.
+## Accuracy for the class `4` (of size 853) is 0.914419695193435.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `5` (of size 852) is 0.842723004694836.
+## Accuracy for the class `5` (of size 853) is 0.82883939038687.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `6` (of size 852) is 0.908450704225352.
+## Accuracy for the class `6` (of size 853) is 0.914419695193435.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `7` (of size 852) is 0.958920187793427.
+## Accuracy for the class `7` (of size 853) is 0.962485345838218.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `8` (of size 852) is 0.881455399061033.
+## Accuracy for the class `8` (of size 853) is 0.866354044548652.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `9` (of size 852) is 0.916666666666667.
+## Accuracy for the class `9` (of size 853) is 0.933177022274326.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `A` (of size 852) is 0.876760563380282.
+## Accuracy for the class `A` (of size 853) is 0.892145369284877.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `B` (of size 852) is 0.896713615023474.
+## Accuracy for the class `B` (of size 853) is 0.899179366940211.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `C` (of size 852) is 0.926056338028169.
+## Accuracy for the class `C` (of size 853) is 0.94021101992966.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `D` (of size 852) is 0.884976525821596.
+## Accuracy for the class `D` (of size 853) is 0.887456037514654.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `E` (of size 852) is 0.928403755868545.
+## Accuracy for the class `E` (of size 853) is 0.912075029308324.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `F` (of size 852) is 0.924882629107981.
+## Accuracy for the class `F` (of size 853) is 0.906213364595545.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `G` (of size 852) is 0.591549295774648.
+## Accuracy for the class `G` (of size 853) is 0.616647127784291.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `H` (of size 852) is 0.895539906103286.
+## Accuracy for the class `H` (of size 853) is 0.886283704572098.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `I` (of size 852) is 0.692488262910798.
+## Accuracy for the class `I` (of size 853) is 0.685814771395076.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `J` (of size 852) is 0.911971830985915.
+## Accuracy for the class `J` (of size 853) is 0.914419695193435.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `K` (of size 852) is 0.938967136150235.
+## Accuracy for the class `K` (of size 853) is 0.929660023446659.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `L` (of size 852) is 0.534037558685446.
+## Accuracy for the class `L` (of size 853) is 0.509964830011723.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `M` (of size 852) is 0.956572769953052.
+## Accuracy for the class `M` (of size 853) is 0.946072684642438.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `N` (of size 852) is 0.931924882629108.
+## Accuracy for the class `N` (of size 853) is 0.920281359906213.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `P` (of size 852) is 0.956572769953052.
+## Accuracy for the class `P` (of size 853) is 0.94841735052755.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `Q` (of size 852) is 0.688967136150235.
+## Accuracy for the class `Q` (of size 853) is 0.681125439624854.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `R` (of size 852) is 0.890845070422535.
+## Accuracy for the class `R` (of size 853) is 0.906213364595545.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `S` (of size 852) is 0.867370892018779.
+## Accuracy for the class `S` (of size 853) is 0.875732708089097.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `T` (of size 852) is 0.923708920187793.
+## Accuracy for the class `T` (of size 853) is 0.908558030480657.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `U` (of size 852) is 0.928403755868545.
+## Accuracy for the class `U` (of size 853) is 0.921453692848769.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `V` (of size 852) is 0.911971830985915.
+## Accuracy for the class `V` (of size 853) is 0.905041031652989.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `W` (of size 852) is 0.961267605633803.
+## Accuracy for the class `W` (of size 853) is 0.967174677608441.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `X` (of size 852) is 0.935446009389671.
+## Accuracy for the class `X` (of size 853) is 0.929660023446659.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `Y` (of size 852) is 0.820422535211268.
+## Accuracy for the class `Y` (of size 853) is 0.842907385697538.
 ## Function `MCClassifier.accuracy.by_class`:
-## Accuracy for the class `Z` (of size 852) is 0.910798122065728.
+## Accuracy for the class `Z` (of size 853) is 0.899179366940211.
 \end{verbatim}
 
 \normalsize
@@ -5750,41 +5795,41 @@ In the \emph{code snippet} below, \emph{this function} is called internally from
 ##     $ 1.0000000
 ##     & 1.0000000
 ##     @ 1.0000000
-##     0 0.9589202
-##     1 0.7288732
-##     2 0.8368545
-##     3 0.9507042
-##     4 0.8931925
-##     5 0.8427230
-##     6 0.9084507
-##     7 0.9589202
-##     8 0.8814554
-##     9 0.9166667
-##     A 0.8767606
-##     B 0.8967136
-##     C 0.9260563
-##     D 0.8849765
-##     E 0.9284038
-##     F 0.9248826
-##     G 0.5915493
-##     H 0.8955399
-##     I 0.6924883
-##     J 0.9119718
-##     K 0.9389671
-##     L 0.5340376
-##     M 0.9565728
-##     N 0.9319249
-##     P 0.9565728
-##     Q 0.6889671
-##     R 0.8908451
-##     S 0.8673709
-##     T 0.9237089
-##     U 0.9284038
-##     V 0.9119718
-##     W 0.9612676
-##     X 0.9354460
-##     Y 0.8204225
-##     Z 0.9107981
+##     0 0.9683470
+##     1 0.7116061
+##     2 0.8546307
+##     3 0.9519343
+##     4 0.9144197
+##     5 0.8288394
+##     6 0.9144197
+##     7 0.9624853
+##     8 0.8663540
+##     9 0.9331770
+##     A 0.8921454
+##     B 0.8991794
+##     C 0.9402110
+##     D 0.8874560
+##     E 0.9120750
+##     F 0.9062134
+##     G 0.6166471
+##     H 0.8862837
+##     I 0.6858148
+##     J 0.9144197
+##     K 0.9296600
+##     L 0.5099648
+##     M 0.9460727
+##     N 0.9202814
+##     P 0.9484174
+##     Q 0.6811254
+##     R 0.9062134
+##     S 0.8757327
+##     T 0.9085580
+##     U 0.9214537
+##     V 0.9050410
+##     W 0.9671747
+##     X 0.9296600
+##     Y 0.8429074
+##     Z 0.8991794
 \end{verbatim}
 
 \normalsize

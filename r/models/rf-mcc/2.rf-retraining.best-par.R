@@ -75,11 +75,10 @@ put_log("The best parameter value obtained as a result of the RF Model tuning:
 # 44
 
 ## Load Default Flattened Train/Test Set ---------------------------------------
-
+stopifnot(file.exists(ds.flatten.split.file))
 put_log("Loading the Split Flattened Dataset allocated 20% for the Text Set from the backup file...")
-
 ds <- load_datasets(ds.flatten.split.file)
-str(ds)
+# str(ds)
 
 x_train <- ds$train$x
 
