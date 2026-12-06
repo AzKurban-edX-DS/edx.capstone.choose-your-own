@@ -173,7 +173,7 @@
 \makeatother
 \subtitle{edX HarvardX: PH125.9x - Data Science: Capstone}
 \author{Azamat Kurbanaev}
-\date{2026-12-05}
+\date{2026-12-06}
 
 \begin{document}
 \maketitle
@@ -3799,9 +3799,10 @@ The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-
 
 \begin{Shaded}
 \begin{Highlighting}[]
-  \CommentTok{\# Reference:}
-  \CommentTok{\# The code snippet below was copied from the following resource:}
-  \CommentTok{\# https://www.geeksforgeeks.org/machine{-}learning/how{-}to{-}track{-}progress{-}while{-}building{-}model{-}with{-}the{-}caret{-}package/}
+  \CommentTok{\#\textquotesingle{} Reference:}
+  \CommentTok{\#\textquotesingle{} The code snippet below was copied from the following article:}
+  \CommentTok{\#\textquotesingle{} \textasciigrave{}How to Track Progress While Building Model with the Caret Package\textasciigrave{}}
+  \CommentTok{\#\textquotesingle{} https://www.geeksforgeeks.org/machine{-}learning/how{-}to{-}track{-}progress{-}while{-}building{-}model{-}with{-}the{-}caret{-}package/}
   
   \CommentTok{\# Start of copied code snippet:}
 \NormalTok{  \{  }
@@ -3891,9 +3892,151 @@ The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-
 
 Finally, we are ready to perform the model's \emph{final tuning} to identify the \emph{best value} of the \(m_{try}\) parameter.
 
+\newpage
+
 \subparagraph{\texorpdfstring{Stage 3: Fine-tuning (search for the best value of the \(m_{try}\) parameter)}{Stage 3: Fine-tuning (search for the best value of the m\_\{try\} parameter)}}\label{stage-3-fine-tuning-search-for-the-best-value-of-the-m_try-parameter}
 
 \hfill\break
+
+Section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R\#L496-L596}{Stage 3. Final Tuning} implements the model's \emph{final fine-tuning} stage.
+
+The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R\#L503-L523}{code snippet} defines a \emph{final sequence} with a step of \(1\) to find the best \(m_{try}\) value:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{mtry.fine\_tune\_len }\OtherTok{\textless{}{-}} \FunctionTok{length}\NormalTok{(mtry.fine\_tune.values)}
+
+\NormalTok{seq\_start }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(acc.fine\_tuned.max.idx }\SpecialCharTok{\textgreater{}} \DecValTok{1}\NormalTok{,}
+\NormalTok{                    acc.fine\_tuned.max.idx}\DecValTok{{-}1}\NormalTok{,}
+                    \DecValTok{1}\NormalTok{)}
+
+\NormalTok{seq\_end }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(acc.fine\_tuned.max.idx }\SpecialCharTok{\textless{}}\NormalTok{ mtry.fine\_tune\_len,}
+\NormalTok{                  acc.fine\_tuned.max.idx }\SpecialCharTok{+} \DecValTok{1}\NormalTok{,}
+\NormalTok{                  acc.fine\_tuned.max.idx)}
+
+\FunctionTok{stopifnot}\NormalTok{(seq\_end }\SpecialCharTok{\textgreater{}=}\NormalTok{ seq\_start)}
+
+\ControlFlowTok{if}\NormalTok{(seq\_end }\SpecialCharTok{\textgreater{}}\NormalTok{ seq\_start) \{}
+\NormalTok{  mtry.seq }\OtherTok{\textless{}{-}} \FunctionTok{seq}\NormalTok{(mtry.fine\_tune.values[seq\_start], }
+\NormalTok{                  mtry.fine\_tune.values[seq\_end])}
+\NormalTok{\} }\ControlFlowTok{else}\NormalTok{ \{}
+\NormalTok{  mtry.seq }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(mtry.fine\_tune.values[acc.fine\_tuned.max.idx])}
+\NormalTok{\}}
+
+\NormalTok{mtry.final\_tune.values }\OtherTok{\textless{}{-}}\NormalTok{ mtry.seq[}\SpecialCharTok{!}\NormalTok{mtry.seq }\SpecialCharTok{\%in\%}\NormalTok{ mtry.fine\_tune.values]}
+\FunctionTok{rm}\NormalTok{(mtry.seq)}
+
+\FunctionTok{print}\NormalTok{(mtry.final\_tune.values)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 33 34 36 37
+\end{verbatim}
+
+\begin{noteblock}
+Note that the \(m_{try}\) values already processed at the previous stage have been excluded from the \emph{final sequence} for the current stage, defined in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R\#L503-L523}{code snippet} above. So the \emph{final sequence} may be empty.
+
+\end{noteblock}
+
+The following {[}code snippet{]}((\url{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R\#L525-L582}) performs the final tuning of the \emph{RF MCC} model and caches the results on disk if the \emph{final sequence} defined above for the grid of \(m_{try}\) values is not empty (the length of the sequence is greater than \(0\)).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{if}\NormalTok{(}\FunctionTok{length}\NormalTok{(mtry.final\_tune.values) }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{) \{}
+  \CommentTok{\#\textquotesingle{} Reference:}
+  \CommentTok{\#\textquotesingle{} The code snippet below was copied from the following article:}
+  \CommentTok{\#\textquotesingle{} \textasciigrave{}How to Track Progress While Building Model with the Caret Package\textasciigrave{}}
+  \CommentTok{\#\textquotesingle{} https://www.geeksforgeeks.org/machine{-}learning/how{-}to{-}track{-}progress{-}while{-}building{-}model{-}with{-}the{-}caret{-}package/}
+  
+  \CommentTok{\# Start of copied code snippet:}
+\NormalTok{  \{  }
+    \CommentTok{\#\textquotesingle{} Define the control function for cross{-}validation with custom functions}
+\NormalTok{    custom\_control }\OtherTok{\textless{}{-}} \FunctionTok{trainControl}\NormalTok{(}
+      \AttributeTok{method =} \StringTok{"cv"}\NormalTok{,}
+      \AttributeTok{number =} \DecValTok{5}\NormalTok{,}
+      \AttributeTok{verboseIter =} \ConstantTok{TRUE}\NormalTok{,}
+      \CommentTok{\# index = createFolds(y\_train, k = 5),}
+      \AttributeTok{savePredictions =} \StringTok{"final"}\NormalTok{,}
+      \AttributeTok{summaryFunction =}\NormalTok{ multiClassSummary,  }\CommentTok{\# Use multiClassSummary for multi{-}class problems}
+      \AttributeTok{classProbs =} \ConstantTok{FALSE}
+\NormalTok{    )}
+    
+    \CommentTok{\# Custom progress functions}
+\NormalTok{    startFun }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(x) \{}
+      \FunctionTok{cat}\NormalTok{(}\StringTok{"Starting training iteration"}\NormalTok{, x, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{    \}}
+\NormalTok{    endFun }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(x) \{}
+      \FunctionTok{cat}\NormalTok{(}\StringTok{"Ending training iteration"}\NormalTok{, x, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{    \}}
+    
+    \CommentTok{\# Assign custom functions to the control object}
+\NormalTok{    custom\_control}\SpecialCharTok{$}\NormalTok{start }\OtherTok{\textless{}{-}}\NormalTok{ startFun}
+\NormalTok{    custom\_control}\SpecialCharTok{$}\NormalTok{end }\OtherTok{\textless{}{-}}\NormalTok{ endFun}
+\NormalTok{  \}}
+  \CommentTok{\# End of copied code snippet}
+\end{Highlighting}
+\end{Shaded}
+
+\newpage
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{  cl }\OtherTok{\textless{}{-}} \FunctionTok{makeCluster}\NormalTok{(N\_pcCores)}
+  \FunctionTok{registerDoParallel}\NormalTok{(cl)}
+  
+  \FunctionTok{set.seed}\NormalTok{(N.classes)}
+\NormalTok{  fit\_rf.fine\_tuned }\OtherTok{\textless{}{-}} \FunctionTok{train}\NormalTok{(x\_train, }
+\NormalTok{                             y\_train,}
+                             \AttributeTok{method =} \StringTok{"rf"}\NormalTok{,}
+                             \AttributeTok{ntree =} \DecValTok{200}\NormalTok{,}
+                             \AttributeTok{trControl =}\NormalTok{ custom\_control,}
+                             \AttributeTok{tuneGrid =} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{mtry =}\NormalTok{ mtry.final\_tune.values))}
+  \FunctionTok{stopCluster}\NormalTok{(cl)}
+  \FunctionTok{stopImplicitCluster}\NormalTok{()}
+  
+  \FunctionTok{put\_log}\NormalTok{(}\StringTok{"The \textasciigrave{}RF MCC\textasciigrave{} model has been tuned by \textasciigrave{}mtry\textasciigrave{} parameter values."}\NormalTok{)}
+  \FunctionTok{put\_end\_date}\NormalTok{(start)}
+  \CommentTok{\# Time difference of 27.74778 mins}
+  
+  \FunctionTok{put\_log}\NormalTok{(}\StringTok{"Saving the \textasciigrave{}RF MCC\textasciigrave{} model trained with the default \textasciigrave{}mtry\textasciigrave{} parameter value to the backup file..."}\NormalTok{)}
+  \FunctionTok{saveRDS}\NormalTok{(}\FunctionTok{list}\NormalTok{(}\AttributeTok{fit =}\NormalTok{ fit\_rf.fine\_tuned,}
+               \AttributeTok{mtry =}\NormalTok{ mtry.final\_tune.values),}
+          \AttributeTok{file =}\NormalTok{ fit\_rf.fine\_tuned.backup.path)}
+  \FunctionTok{put\_log}\NormalTok{(}\StringTok{"The \textasciigrave{}RF MCC\textasciigrave{} model trained with the default \textasciigrave{}mtry\textasciigrave{} parameter value }
+\StringTok{has been saved to the following backup file:}
+\StringTok{\%1"}\NormalTok{, fit\_rf.fine\_tuned.backup.path)}
+  
+\ErrorTok{\}} \ControlFlowTok{else}\NormalTok{ \{}
+  \CommentTok{\#\textquotesingle{} Handles the \textasciigrave{}empty sequence\textasciigrave{} case*:}
+  \CommentTok{\#\textquotesingle{} ...}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Otherwise, it just re-saves the previous tuning stage's results to the final tuning results cache file:
+Handles the \texttt{empty\ sequence} case:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{if}\NormalTok{(}\FunctionTok{length}\NormalTok{(mtry.final\_tune.values) }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{) \{}
+  \CommentTok{\#\textquotesingle{} The model\textquotesingle{}s \textasciigrave{}final tuning\textasciigrave{} code goes here:}
+  \CommentTok{\#\textquotesingle{} ....}
+
+\NormalTok{  \} }\ControlFlowTok{else}\NormalTok{ \{}
+  \CommentTok{\# Handles the *empty sequence case*:}
+  \FunctionTok{put\_log}\NormalTok{(}\StringTok{"Saving the previous tuning stage\textquotesingle{}s results }
+\StringTok{to the final tuning results cache file:..."}\NormalTok{)}
+  \FunctionTok{saveRDS}\NormalTok{(}\FunctionTok{list}\NormalTok{(}\AttributeTok{fit =}\NormalTok{ fit\_rf.mtry.fine\_tuned,}
+               \AttributeTok{mtry =}\NormalTok{ mtry.fine\_tune.values),}
+          \AttributeTok{file =}\NormalTok{ fit\_rf.mtry.fine\_tuned.backup.path)}
+  \FunctionTok{put\_log}\NormalTok{(}\StringTok{"The \textasciigrave{}RF MCC\textasciigrave{} model trained with the fine{-}tuned \textasciigrave{}mtry\textasciigrave{} }
+\StringTok{parameter values has been saved to the following backup file:}
+\StringTok{\%1"}\NormalTok{, fit\_rf.fine\_tuned.backup.path)}
+  \FunctionTok{put\_end\_date}\NormalTok{(start)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
 
 \subsubsection{\texorpdfstring{Retraining and Evaluating the \emph{Final Model}}{Retraining and Evaluating the Final Model}}\label{rf.retraining_best}
 

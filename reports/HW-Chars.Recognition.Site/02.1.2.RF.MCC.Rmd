@@ -305,9 +305,10 @@ The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.cho
 :::
 
 ```{r rf_mcc@finer_tuning$do, eval=FALSE}
-  # Reference:
-  # The code snippet below was copied from the following resource:
-  # https://www.geeksforgeeks.org/machine-learning/how-to-track-progress-while-building-model-with-the-caret-package/
+  #' Reference:
+  #' The code snippet below was copied from the following article:
+  #' `How to Track Progress While Building Model with the Caret Package`
+  #' https://www.geeksforgeeks.org/machine-learning/how-to-track-progress-while-building-model-with-the-caret-package/
   
   # Start of copied code snippet:
   {  
@@ -392,8 +393,154 @@ put_log("The best parameter value obtained as a result of the coarse tuning:
 ```
 Finally, we are ready to perform the model's *final tuning* to identify the *best value* of the $m_{try}$ parameter. 
 
+\newpage
+
 ###### Stage 3: Fine-tuning (search for the best value of the $m_{try}$ parameter)
 \
+
+```{r rf_mcc@final_tuning$setup, include=FALSE}
+put_log("Loading the Final fine-Tuned RF MCC Model, tuned with `mtry` parameter values from the backup file...")
+
+fit.bak <- readRDS(fit_rf.fine_tuned.backup.path)
+fit_rf.fine_tuned <- fit.bak$fit
+mtry.final_tune.values <- fit.bak$mtry
+rm(fit.bak)
+
+put_log("The `RF MCC` model, final tuned with `mtry` parameter values, 
+has been loaded from the following backup file:
+%1", fit_rf.fine_tuned.backup.path)
+put_end_date(start)
+
+```
+
+Section [Stage 3. Final Tuning](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R#L496-L596) implements the model's *final fine-tuning* stage.
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R#L503-L523) defines a *final sequence* with a step of $1$ to find the best $m_{try}$ value:
+```{r rf_mcc@final_tuning$mtry_seq}
+mtry.fine_tune_len <- length(mtry.fine_tune.values)
+
+seq_start <- ifelse(acc.fine_tuned.max.idx > 1,
+                    acc.fine_tuned.max.idx-1,
+                    1)
+
+seq_end <- ifelse(acc.fine_tuned.max.idx < mtry.fine_tune_len,
+                  acc.fine_tuned.max.idx + 1,
+                  acc.fine_tuned.max.idx)
+
+stopifnot(seq_end >= seq_start)
+
+if(seq_end > seq_start) {
+  mtry.seq <- seq(mtry.fine_tune.values[seq_start], 
+                  mtry.fine_tune.values[seq_end])
+} else {
+  mtry.seq <- c(mtry.fine_tune.values[acc.fine_tuned.max.idx])
+}
+
+mtry.final_tune.values <- mtry.seq[!mtry.seq %in% mtry.fine_tune.values]
+rm(mtry.seq)
+
+print(mtry.final_tune.values)
+```
+::: {.noteblock data-latex=""}
+Note that the $m_{try}$ values already processed at the previous stage have been excluded from the *final sequence* for the current stage, defined in the [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R#L503-L523) above. So the *final sequence* may be empty.
+:::
+
+The following [code snippet]((https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R#L525-L582) performs the final tuning of the *RF MCC* model and caches the results on disk if the *final sequence* defined above for the grid of $m_{try}$ values is not empty (the length of the sequence is greater than $0$).
+```{r rf_mcc@final_tuning$do$page1, eval=FALSE}
+if(length(mtry.final_tune.values) > 0) {
+  #' Reference:
+  #' The code snippet below was copied from the following article:
+  #' `How to Track Progress While Building Model with the Caret Package`
+  #' https://www.geeksforgeeks.org/machine-learning/how-to-track-progress-while-building-model-with-the-caret-package/
+  
+  # Start of copied code snippet:
+  {  
+    #' Define the control function for cross-validation with custom functions
+    custom_control <- trainControl(
+      method = "cv",
+      number = 5,
+      verboseIter = TRUE,
+      # index = createFolds(y_train, k = 5),
+      savePredictions = "final",
+      summaryFunction = multiClassSummary,  # Use multiClassSummary for multi-class problems
+      classProbs = FALSE
+    )
+    
+    # Custom progress functions
+    startFun <- function(x) {
+      cat("Starting training iteration", x, "\n")
+    }
+    endFun <- function(x) {
+      cat("Ending training iteration", x, "\n")
+    }
+    
+    # Assign custom functions to the control object
+    custom_control$start <- startFun
+    custom_control$end <- endFun
+  }
+  # End of copied code snippet
+```
+
+\newpage
+
+```{r rf_mcc@final_tuning$do$page2, eval=FALSE}
+
+  cl <- makeCluster(N_pcCores)
+  registerDoParallel(cl)
+  
+  set.seed(N.classes)
+  fit_rf.fine_tuned <- train(x_train, 
+                             y_train,
+                             method = "rf",
+                             ntree = 200,
+                             trControl = custom_control,
+                             tuneGrid = data.frame(mtry = mtry.final_tune.values))
+  stopCluster(cl)
+  stopImplicitCluster()
+  
+  put_log("The `RF MCC` model has been tuned by `mtry` parameter values.")
+  put_end_date(start)
+  # Time difference of 27.74778 mins
+  
+  put_log("Saving the `RF MCC` model trained with the default `mtry` parameter value to the backup file...")
+  saveRDS(list(fit = fit_rf.fine_tuned,
+               mtry = mtry.final_tune.values),
+          file = fit_rf.fine_tuned.backup.path)
+  put_log("The `RF MCC` model trained with the default `mtry` parameter value 
+has been saved to the following backup file:
+%1", fit_rf.fine_tuned.backup.path)
+  
+} else {
+  #' Handles the `empty sequence` case*:
+  #' ...
+}
+
+```
+
+\newpage
+
+Otherwise, it just re-saves the previous tuning stage's results to the final tuning results cache file:
+Handles the `empty sequence` case:
+```{r rf_mcc@final_tuning$mtry.empty_grid, eval=FALSE}
+if(length(mtry.final_tune.values) > 0) {
+  #' The model's `final tuning` code goes here:
+  #' ....
+
+  } else {
+  # Handles the *empty sequence case*:
+  put_log("Saving the previous tuning stage's results 
+to the final tuning results cache file:...")
+  saveRDS(list(fit = fit_rf.mtry.fine_tuned,
+               mtry = mtry.fine_tune.values),
+          file = fit_rf.mtry.fine_tuned.backup.path)
+  put_log("The `RF MCC` model trained with the fine-tuned `mtry` 
+parameter values has been saved to the following backup file:
+%1", fit_rf.fine_tuned.backup.path)
+  put_end_date(start)
+}
+
+```
+
 
 
 #### Retraining and Evaluating the *Final Model* {#rf.retraining_best}

@@ -39,13 +39,11 @@ trained using `Random Forest` method on a 10% sample of the`Training Set` datase
 %1", capture.output(fit_rf.fine_tuned$results[,1:3]))
 
 {
-  #   mtry  Accuracy     Kappa
-  # 1   42 0.8299246 0.8254489
-  # 2   43 0.8302262 0.8257585
-  # 3   45 0.8301056 0.8256347
-  # 4   46 0.8293816 0.8248916
-  # 5   48 0.8299849 0.8255108
-  # 6   49 0.8298643 0.8253870
+#   mtry  Accuracy     Kappa
+# 1   33 0.8248433 0.8202340
+# 2   34 0.8208111 0.8160958
+# 3   36 0.8212319 0.8165277
+# 4   37 0.8212312 0.8165270
   invisible(NULL)
 }
 put_end_date(start)

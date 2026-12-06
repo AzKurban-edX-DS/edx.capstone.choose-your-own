@@ -301,31 +301,30 @@ trained using the `Random Forest` method on a 10% sample of the`Training Set` da
 %1", capture.output(fit_rf.mtry.coarse_tuned))
 
 {
-  # 16575 samples
-  #   784 predictor
-  #>    39 classes: 
-  #>    '#', '$', '&', '@', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 
-  #>    'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 
-  #>    'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z' 
-  # 
-  # No pre-processing
-  # Resampling: Cross-Validated (5 fold) 
-  # Summary of sample sizes: 13260, 13260, 13260, 13260, 13260 
-  # Resampling results across tuning parameters:
-  # 
-  #   mtry  Accuracy   Kappa    
-  #   14    0.8244947  0.8198762
-  #   20    0.8266667  0.8221053
-  #   26    0.8296833  0.8252012
-  #   32    0.8304072  0.8259443
-  #   38    0.8303469  0.8258824
-  #   44    0.8306486  0.8261920
-  #   50    0.8296229  0.8251393
-  #   56    0.8291403  0.8246440
-  # 
-  # Accuracy was used to select the optimal model using the largest value.
-  # The final value used for the model was mtry = 44.
-  invisible(NULL)
+# Random Forest 
+# 
+# 16575 samples
+#   784 predictor
+#    39 classes: '#', '$', '&', '@', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z' 
+# 
+# No pre-processing
+# Resampling: Cross-Validated (5 fold) 
+# Summary of sample sizes: 13260, 13260, 13260, 13260, 13260 
+# Resampling results across tuning parameters:
+# 
+#   mtry  Accuracy   Kappa    
+#   14    0.8191855  0.8144272
+#   20    0.8229864  0.8183282
+#   26    0.8219005  0.8172136
+#   32    0.8264253  0.8218576
+#   38    0.8259427  0.8213622
+#   44    0.8243741  0.8197523
+#   50    0.8249774  0.8203715
+#   56    0.8240121  0.8193808
+# 
+# Accuracy was used to select the optimal model using the largest value.
+# The final value used for the model was mtry = 32.  
+invisible(NULL)
 }
 put_end_date(start)
 
@@ -338,19 +337,19 @@ acc.coarse_tuned.max <- max(fit_rf.mtry.coarse_tuned$results$Accuracy)
 
 put_log("The best accuracy obtained from the evaluation of the coarse tuned model:
 %1", capture.output(acc.coarse_tuned.max))
-# 0.8306486
+# 0.8264253
 
 acc.coarse_tuned.max.idx <- which.max(fit_rf.mtry.coarse_tuned$results$Accuracy)
-# 6
+# 4
 mtry.coarse_tuned.best <- mtry.coarse_tune.values[acc.coarse_tuned.max.idx]
-# 44
+# 32
 
 stopifnot(mtry.coarse_tuned.best == fit_rf.mtry.coarse_tuned$bestTune)
 
 put_log("The best parameter value obtained as a result of the coarse tuning:
 %1", capture.output(fit_rf.mtry.coarse_tuned$bestTune))
- # mtry
- #   44
+#   mtry
+# 4   32
 
 log_close()
 # =========================================================================
@@ -452,12 +451,12 @@ trained using the `Random Forest` method on a 10% sample of the`Training Set` da
 %1", capture.output(fit_rf.mtry.fine_tuned$results[,1:3]))
 
 {
-  #   mtry  Accuracy     Kappa
-  # 1   38 0.8296229 0.8251393
-  # 2   41 0.8300452 0.8255728
-  # 3   44 0.8312519 0.8268111
-  # 4   47 0.8288386 0.8243344
-  # 5   50 0.8302262 0.8257585
+#   mtry  Accuracy     Kappa
+# 1   26 0.8246154 0.8200000
+# 2   29 0.8239517 0.8193189
+# 3   32 0.8247964 0.8201858
+# 4   35 0.8249774 0.8203715
+# 5   38 0.8241327 0.8195046
   invisible(NULL)
 }
 put_end_date(start)
@@ -500,69 +499,98 @@ start <- put_start_date()
 
 put_log("Final Tuning the `RF MCC` model by `mtry` parameter values...")
 
-mtry.seq <- seq(mtry.fine_tune.values[acc.fine_tuned.max.idx-1] + 1, 
-                mtry.fine_tune.values[length(mtry.fine_tune.values)] - 1) 
+mtry.fine_tune_len <- length(mtry.fine_tune.values)
 
-mtry.final_tune.values <- mtry.seq[mtry.seq != mtry.fine_tune.values[c(acc.fine_tuned.max.idx,
-                                                                       acc.fine_tuned.max.idx + 1)]]
-rm(mtry.seq)
-start <- put_start_date()
+seq_start <- ifelse(acc.fine_tuned.max.idx > 1,
+                    acc.fine_tuned.max.idx-1,
+                    1)
 
-# Reference:
-# The code snippet below was copied from the following resource:
-# https://www.geeksforgeeks.org/machine-learning/how-to-track-progress-while-building-model-with-the-caret-package/
+seq_end <- ifelse(acc.fine_tuned.max.idx < mtry.fine_tune_len,
+                  acc.fine_tuned.max.idx + 1,
+                  acc.fine_tuned.max.idx)
 
-# Start of copied code snippet:
-{  
-  # Define the control function for cross-validation with custom functions
-  custom_control <- trainControl(
-    method = "cv",
-    number = 5,
-    verboseIter = TRUE,
-    # index = createFolds(y_train, k = 5),
-    savePredictions = "final",
-    summaryFunction = multiClassSummary,  # Use multiClassSummary for multi-class problems
-    classProbs = FALSE
-  )
-  
-  # Custom progress functions
-  startFun <- function(x) {
-    cat("Starting training iteration", x, "\n")
-  }
-  endFun <- function(x) {
-    cat("Ending training iteration", x, "\n")
-  }
-  
-  # Assign custom functions to the control object
-  custom_control$start <- startFun
-  custom_control$end <- endFun
+stopifnot(seq_end >= seq_start)
+
+if(seq_end > seq_start) {
+  mtry.seq <- seq(mtry.fine_tune.values[seq_start], 
+                  mtry.fine_tune.values[seq_end])
+} else {
+  mtry.seq <- c(mtry.fine_tune.values[acc.fine_tuned.max.idx])
 }
-# End of copied code snippet
 
-cl <- makeCluster(N_pcCores)
-registerDoParallel(cl)
+mtry.final_tune.values <- mtry.seq[!mtry.seq %in% mtry.fine_tune.values]
+rm(mtry.seq)
 
-set.seed(N.classes)
-fit_rf.fine_tuned <- train(x_train, 
-                           y_train,
-                           method = "rf",
-                           ntree = 200,
-                           trControl = custom_control,
-                           tuneGrid = data.frame(mtry = mtry.final_tune.values))
-stopCluster(cl)
-stopImplicitCluster()
-
-put_log("The `RF MCC` model has been tuned by `mtry` parameter values.")
-put_end_date(start)
-# Time difference of 27.74778 mins
-
-put_log("Saving the `RF MCC` model trained with the default `mtry` parameter value to the backup file...")
-saveRDS(list(fit = fit_rf.fine_tuned,
-             mtry = mtry.final_tune.values),
-        file = fit_rf.fine_tuned.backup.path)
-put_log("The `RF MCC` model trained with the default `mtry` parameter value 
+if(length(mtry.final_tune.values) > 0) {
+  # Reference:
+  # The code snippet below was copied from the following resource:
+  # https://www.geeksforgeeks.org/machine-learning/how-to-track-progress-while-building-model-with-the-caret-package/
+  
+  # Start of copied code snippet:
+  {  
+    # Define the control function for cross-validation with custom functions
+    custom_control <- trainControl(
+      method = "cv",
+      number = 5,
+      verboseIter = TRUE,
+      # index = createFolds(y_train, k = 5),
+      savePredictions = "final",
+      summaryFunction = multiClassSummary,  # Use multiClassSummary for multi-class problems
+      classProbs = FALSE
+    )
+    
+    # Custom progress functions
+    startFun <- function(x) {
+      cat("Starting training iteration", x, "\n")
+    }
+    endFun <- function(x) {
+      cat("Ending training iteration", x, "\n")
+    }
+    
+    # Assign custom functions to the control object
+    custom_control$start <- startFun
+    custom_control$end <- endFun
+  }
+  # End of copied code snippet
+  
+  cl <- makeCluster(N_pcCores)
+  registerDoParallel(cl)
+  
+  set.seed(N.classes)
+  fit_rf.fine_tuned <- train(x_train, 
+                             y_train,
+                             method = "rf",
+                             ntree = 200,
+                             trControl = custom_control,
+                             tuneGrid = data.frame(mtry = mtry.final_tune.values))
+  stopCluster(cl)
+  stopImplicitCluster()
+  
+  put_log("The `RF MCC` model has been tuned by `mtry` parameter values.")
+  put_end_date(start)
+  # Time difference of 27.74778 mins
+  
+  put_log("Saving the `RF MCC` model trained with the default `mtry` parameter value to the backup file...")
+  saveRDS(list(fit = fit_rf.fine_tuned,
+               mtry = mtry.final_tune.values),
+          file = fit_rf.fine_tuned.backup.path)
+  put_log("The `RF MCC` model trained with the default `mtry` parameter value 
 has been saved to the following backup file:
 %1", fit_rf.fine_tuned.backup.path)
+  
+} else {
+  # Handles the *empty sequence case*:
+  put_log("Saving the previous tuning stage's results 
+to the final tuning results cache file:...")
+  saveRDS(list(fit = fit_rf.mtry.fine_tuned,
+               mtry = mtry.fine_tune.values),
+          file = fit_rf.mtry.fine_tuned.backup.path)
+  put_log("The `RF MCC` model trained with the fine-tuned `mtry` 
+parameter values has been saved to the following backup file:
+%1", fit_rf.fine_tuned.backup.path)
+  put_end_date(start)
+}
+
 put_end_date(start)
 
 ## Finalizing ------------------------------------------------------------------
