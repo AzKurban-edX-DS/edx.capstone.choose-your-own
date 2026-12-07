@@ -220,7 +220,7 @@ and testing on the remaining 90% of the `Training Set` are as follows:
 put_end_date(start)
 
 plot(fit_rf.mtry_default, 
-     main = "`RF MCC` Model Pre-trained with the Default `mtry` Parameter Value")
+     main = "Pretraining the `RF MCC` Model with the Default `mtry` Value")
 
 put_log("Prediction accuracy of the `RF MCC` Model,
 pre-trained with the default `mtry` parameter value, is as follows:
@@ -331,7 +331,8 @@ put_end_date(start)
 put_log("Confusion matrix obtained from the pre-trained model evaluation following coarse tuning:
 %1", capture.output(confusionMatrix(fit_rf.mtry.coarse_tuned)))
 
-ggplot(fit_rf.mtry.coarse_tuned)
+plot(fit_rf.mtry.coarse_tuned,
+     main = "`Coarse tuning of the `RF MCC` model on the `mtry` parameter")
 
 acc.coarse_tuned.max <- max(fit_rf.mtry.coarse_tuned$results$Accuracy)
 
@@ -464,7 +465,8 @@ put_end_date(start)
 put_log("Confusion matrix obtained from the evaluation of the fine-tuned model:
 %1", capture.output(confusionMatrix(fit_rf.mtry.fine_tuned)))
 
-ggplot(fit_rf.mtry.fine_tuned)
+plot(fit_rf.mtry.fine_tuned,
+     main = "Finer tuning of the `RF MCC` model on the `mtry` parameter")
 
 acc.fine_tuned.max <- max(fit_rf.mtry.fine_tuned$results$Accuracy)
 

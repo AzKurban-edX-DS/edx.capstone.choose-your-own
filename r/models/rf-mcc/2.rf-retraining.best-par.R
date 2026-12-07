@@ -51,7 +51,8 @@ put_end_date(start)
 put_log("Confusion matrix obtained from the evaluation of the finally tuned model:
 %1", capture.output(confusionMatrix(fit_rf.fine_tuned)))
 
-ggplot(fit_rf.fine_tuned)
+plot(fit_rf.fine_tuned,
+     main = "Final tuning of the `RF MCC` model on the `mtry` parameter")
 
 acc.final_tuned.max <- max(fit_rf.fine_tuned$results$Accuracy)
 
