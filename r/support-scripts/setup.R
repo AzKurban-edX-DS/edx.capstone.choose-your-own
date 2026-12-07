@@ -495,7 +495,7 @@ knn_pca.retrain.best_k.script.path <- file.path(models.knn_pca_scripts.dir,
 knn_pca.best.eval.script.path <- file.path(models.knn_pca_scripts.dir, 
                                                 "3.knn+pca.best-eval.R")
 
-stopifnot(file.exists((knn_pca.tune.script.path),
+stopifnot(file.exists(knn_pca.tune.script.path,
                       knn_pca.retrain.best_k.script.path,
                       knn_pca.best.eval.script.path))
 

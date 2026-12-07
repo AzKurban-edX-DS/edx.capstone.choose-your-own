@@ -553,7 +553,7 @@ Both the *retraining and evaluation* of the *RF MCC* model, with the *best `mtry
 ##### Load *Default Flattened Train/Test Set* {#rf.retrain.train_set}
 \
 
-As with the [kNN+PCA MCC](#knn_pca_mcc.train_set.retrain) *model retraining feature*, the script section [Load Default Flattened Train/Test Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R#L79-L197) loads the pre-prepared, cached *Flattened Train/Test Set* prepared by the *default splitting* [described above](#ds_flattened.default_split) in the [Splitting the Flattened Training Set] section, but this time it uses both the *Train* and *Test* subsets for *retraining and evaluating the best model*. 
+As with the [*kNN+PCA MCC* Final Model Retraining](#knn_pca_mcc.retraining_best) feature, the script section [Load Default Flattened Train/Test Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R#L79-L197) loads the pre-prepared, cached *Flattened Train/Test Set* prepared by the *default splitting* [described above](#ds_flattened.default_split) in the [Splitting the Flattened Training Set] section, but this time it uses both the *Train* and *Test* subsets for *retraining and evaluating the best model*. 
 
 ::: {.noteblock data-latex=""}
 As already mentioned, the custom helper function [load_datasets](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L227) is used to loads datasets for the *RF MCC* model.
