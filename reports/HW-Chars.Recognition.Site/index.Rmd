@@ -9,7 +9,8 @@ csl: bit-numerical-mathematics.csl
 envir:
   .GlobalEnv
 output: 
-  bookdown::pdf_document2: 
+  bookdown::pdf_document2:
+    latex_engine: xelatex
     df_print: paged
     toc: true
     toc_depth: 4
@@ -18,6 +19,7 @@ output:
     css: custom.css
     citation_package: biblatex
     delete_merged_file: true
+    pandoc_args: ["--syntax-highlighting=idiomatic"]
 documentclass: report
 biblatexoptions:
   - backend=biber
@@ -38,8 +40,30 @@ header-includes:
         implicit=false}
   - \usepackage{tcolorbox}
   - \usepackage{xcolor}
+  - \usepackage{listings}
   - \newcommand{\myquote}[1]{\textcolor{darkgray}{\textit{``#1''}}}
   - \tcbuselibrary{skins}
+  - |
+    \lstset{
+      basicstyle=\ttfamily\footnotesize,
+      backgroundcolor=\color{gray!10},
+      frame=single,
+      framerule=0pt,
+      xleftmargin=6pt,
+      xrightmargin=6pt,
+      aboveskip=8pt,
+      belowskip=8pt,
+      breaklines=true,
+      breakatwhitespace=true,
+      breakindent=15pt,
+      columns=fullflexible,
+      keepspaces=true,
+      showstringspaces=false,
+      commentstyle=\color{gray},
+      keywordstyle=\color{blue},
+      stringstyle=\color{teal},
+      escapeinside={(*@}{@*)}          
+    }    
   - |
     % 1. Environment with a thick colored left accent bar
     \newtcolorbox{accentquote}{

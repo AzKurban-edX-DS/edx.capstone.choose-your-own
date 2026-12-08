@@ -40,6 +40,24 @@ header-includes:
       title=💡 Note
     }
 ---
+
+
+```{r}
+(*@\href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L625}{init.plots_args}@*)
+  
+  
+  
+```
+
+
+tcnn.arch.tuning.train_set
+
+So, we can see that this is true for the *training set*:
+``` {r ds.flattened.split@train$groupped_by_class, output.size="footnotesize"}
+print(ds.group_by_class(ds.flattened.split$train_set$x.train), 
+      n = N.classes)
+```
+
 ```{r intro.ds-overview@tmp-setup }
 
 library(knitr)
@@ -70,6 +88,9 @@ img
 
 ```
 
+final_tuni
+
+::: {.accentquote data-latex=""}
 
 ::: { #ds_flattened.0.1_0.9_split .sidebar }
 ::: { #ds_flattened.default_split .sidebar }

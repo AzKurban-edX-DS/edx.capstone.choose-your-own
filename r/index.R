@@ -251,10 +251,10 @@ integrated with k-Nearest Neighbors (kNN) Multiclass Classification (MCC).")
 
 tblResults.kable(tblResults.knn_pca)
 
-put_log("Saving Results Table for `` Model...")
+put_log("Saving Results Table for `kNN+PCA MCC` Model...")
 saveRDS(tblResults.knn_pca,
         file = tblResults.knn_pca.backup)
-put_log("The Results Table for `` Model has been saved to the following file:
+put_log("The Results Table for `kNN+PCA MCC` Model has been saved to the following file:
 %1", tblResults.knn_pca.backup)
 
 #' Initialize the `plots.args` object containing argument values 
@@ -342,7 +342,7 @@ if(!file.exists(fit_rf.final.backup.path)) {
          keep.source = TRUE)
 }
 
-### Visualization of Evaluation Results ---------------------------
+### Visualization of Evaluation Results ----------------------------------------
 
 open_logfile(".visual.eval-results.rf-final")
 
@@ -374,7 +374,7 @@ tblResults.knn_pca <- readRDS(tblResults.knn_pca.backup)
 put_log("The Results Table for `kNN+PCA MCC` Model has been loading from the following file:
 %1", tblResults.knn_pca.backup)
 
-tblResults.rf <- tblResults.knn_pcc |> tblResults.AddRow(method = "RF",
+tblResults.rf <- tblResults.knn_pca |> tblResults.AddRow(method = "RF",
                                                          acc_value = fit_rf.final$test$accuracy,
                                                          comment = "Fine-tuned using Random Forest (RF) MCC.")
 tblResults.kable(tblResults.rf)
@@ -393,6 +393,7 @@ plots.args <- init.plots_args(targets = fit_rf.final$test$targets,
                               predicted.values = fit_rf.final$test$predicted,
                               model_type = "MCC",
                               alg_name = "Random Forest",
+                              pca.plot_title = "Per-Class Accuracy for the RF MCC Model",
                               pca.export_img.file_name = "rf-mcc.final.eval.pca.png",
                               pca.export_img.dir = data.models.rf.plots.dat.dir,
                               plots_dat.file = rf_tuned.eval.plots_dat.file,
@@ -532,10 +533,10 @@ tblResults.dnnb <- tblResults.rf |> tblResults.AddRow(method = "DNN Basic",
                                                       comment = "Dense Neural Network (DNN) Based Basic MCC model")
 tblResults.kable(tblResults.dnnb)
 
-put_log("Saving Results Table for `` Model...")
+put_log("Saving Results Table for `DNNB MCC` Model...")
 saveRDS(tblResults.dnnb,
         file = tblResults.dnnb.backup)
-put_log("The Results Table for `` Model has been saved to the following file:
+put_log("The Results Table for `DNNB MCC` Model has been saved to the following file:
 %1", tblResults.dnnb.backup)
 
 #' Initialize the `plots.args` object containing argument values 

@@ -45,7 +45,10 @@ if(!dir.exists(knn_pca.data.plots.dat.dir))
 
 
 ```
-To implement the *k-Nearest Neighbors (kNN)* algorithm, we use the [caret](https://topepo.github.io/caret/index.html) package. Also, inspired by what we learned from [Section 23.5: Principal Component Analysis (PCA)](https://rafalab.dfci.harvard.edu/dsbook-part-2/highdim/dimension-reduction.html#sec-pca) of the *Course Textbook (New Edition)*[@IDS2_23.5], we use *PCA* in the [caret::train](https://topepo.github.io/caret/model-training-and-tuning.html) function, which, as explained in  [Section 31.3.2: Dimension reduction with PCA](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#dimension-reduction-with-pca) of the *Textbook*, \myquote{includes PCA as one of its available preprocessing steps}[@IDS2_31.3.2].
+
+In *this Section*, we will implement the k-Nearest Neighbors (kNN) algorithm using the [caret](https://topepo.github.io/caret/index.html) package introduced in [Section 31.1: The caret package](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#sec-caret) of the *Textbook*. Specifically, we will use [caret::train](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#the-train-function) to train the model and [caret::predict](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#the-predict-function) to generate predictions[@IDS2_31.1].
+
+Also, inspired by what we learned from [Section 23.5: Principal Component Analysis (PCA)](https://rafalab.dfci.harvard.edu/dsbook-part-2/highdim/dimension-reduction.html#sec-pca) of the *Course Textbook (New Edition)*[@IDS2_23.5], we will use *PCA* in the [caret::train](https://topepo.github.io/caret/model-training-and-tuning.html) function, which, as explained in  [Section 31.3.2: Dimension reduction with PCA](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#dimension-reduction-with-pca) of the *Textbook*, \myquote{includes PCA as one of its available preprocessing steps}[@IDS2_31.3.2].
 
 #### Model Building and Tuning {#knn_pca_mcc.build}
 
@@ -424,6 +427,10 @@ tuned by `k` parameter:
 %1", knn_pca.eval.results$accuracy)
 ```
 
+\newpage
+
+#### The Final Evaluation Results
+
 Let's show the results we achieved in a summary table.
 For that, the *orchestrator script* first [loads the *final model evaluation results*](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L239) from the cache file:
 ```{r knn_pca@eval@load_results}
@@ -437,7 +444,7 @@ has been loaded from the following file:
 ```
  
 
-Then the script [update the *Result Table*](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L246)
+Then the script [updates the *Result Table*](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L246)
 ```{r knn_pca@eval@result_table$add_row}
 tblResults.knn_pca <- 
   tblResults.AddRow(method = 'kNN+PCA',
@@ -462,12 +469,12 @@ In the *code snippets* above, the following custom helper functions defined in t
 
 Finally, the following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L255) caches the *result table* on the local disk:
 ```{r knn_pca@eval@result_table$cache, eval=FALSE}
-put_log("Saving Results Table for `` Model...")
+put_log("Saving Results Table for `kNN+PCA MCC` Model...")
 saveRDS(tblResults.knn_pca,
         file = tblResults.knn_pca.backup)
 ```
-```{r knn_pca@eval@result_table$cached, include=FALSE}
-put_log("The Results Table for `` Model has been saved to the following file:
+```{r knn_pca@eval@result_table$cached, echo=FALSE}
+put_log("The Results Table for `kNN+PCA MCC` Model has been saved to the following file:
 %1", tblResults.knn_pca.backup)
 ```
 
@@ -480,65 +487,47 @@ As stated in the [Visualization of Model Evaluation Results] section above, the 
 
 
 To call the helper script [model-visualization.shared.R](#appndx_b.model_visual.shared), which implements the actual visualization, we must prepare the input parameters for the *visualization script* based on the *final model* evaluation results.
-```{r knn_pca@visulalization$input_params$setup, include=FALSE}
-knn_pca.eval.plots_dat.file.bak <- knn_pca.eval.plots_dat.file
-knn_pca.eval.plots_dat.file <- NULL
-plots.dat <- list()
-```
 
 This is done with the following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L263):
-```{r knn_pca@visulalization$input_params}
+```{r knn_pca@visulalization$input_params, eval=FALSE}
 #' Initialize the `plots.args` object containing argument values 
 #' for the visualization helper functions being called in the following script 
 #' about to launch:
-plots.args <- init.plots_args(targets = knn_pca.eval.results$targets,
-                              predicted.probabilities = knn_pca.eval.results$predicted.probs,
-                              predicted.values = knn_pca.eval.results$predicted,
-                              # model_type = "MCC",
-                              # alg_name = "kNN+PCA",
-                              pca.plot_title = "Per-Class Accuracy for the kNN+PCA MCC Model",
-                              pca.export_img.file_name = "knn+pca-mcc.best.eval.pca.png",
-                              pca.export_img.dir = knn_pca.data.plots.dat.dir,
-                              plots_dat.file = knn_pca.eval.plots_dat.file,
-                              cm.export.img_file = knn_pca.eval.conf.mx.img_file,
-                              cm.print.image = T)
+plots.args <- 
+  (*@\href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L625}{\texttt{init.plots\_args}}@*)(
+    targets = knn_pca.eval.results$targets,
+    predicted.probabilities = knn_pca.eval.results$predicted.probs,
+    predicted.values = knn_pca.eval.results$predicted,
+    model_type = "MCC",
+    alg_name = "kNN+PCA",
+    pca.plot_title = "Per-Class Accuracy for the kNN+PCA MCC Model",
+    pca.export_img.file_name = "knn+pca-mcc.best.eval.pca.png",
+    pca.export_img.dir = knn_pca.data.plots.dat.dir,
+    plots_dat.file = knn_pca.eval.plots_dat.file,
+    cm.export.img_file = knn_pca.eval.conf.mx.img_file,
+    cm.print.image = T
+    )
 ```
 ```{r knn_pca@visulalization$input_params.created, echo=FALSE}
-put_log("The `plots.args` object of class `%1` has been created for use to generate 
-a visual representation of the DNNB MCC model evaluation results.",
-        class(plots.args))
-```
-```{r knn_pca@visulalization$input_params$restore, include=FALSE}
-knn_pca.eval.plots_dat.file <- knn_pca.eval.plots_dat.file.bak
-pca.export_img.file_name <- "knn+pca-mcc.best.eval.pca.png"
-pca.export_img.full_path <- file.path(knn_pca.data.plots.dat.dir, pca.export_img.file_name)
-
+writeLines("The `plots.args` object of class `modelEvalResultPlotArgs` 
+has been created for use to generate a visual representation 
+of the DNNB MCC model evaluation results.")
 ```
 ```{r knn_pca@visulalization$input_params$hidden, include=FALSE}
-#' Initialize the `plots.args` object containing argument values 
-#' for the visualization helper functions being called in the following script 
-#' about to launch:
-plots.args <- init.plots_args(targets = knn_pca.eval.results$targets,
-                              predicted.probabilities = knn_pca.eval.results$predicted.probs,
-                              predicted.values = knn_pca.eval.results$predicted,
-                              model_type = "MCC",
-                              alg_name = "kNN+PCA",
-                              pca.export_img.file_name = pca.export_img.file_name,
-                              pca.export_img.dir = knn_pca.data.plots.dat.dir,
-                              plots_dat.file = knn_pca.eval.plots_dat.file,
-                              cm.export.img_file = knn_pca.eval.conf.mx.img_file,
-                              cm.print.image = T)
+pca.export_img.file_name <- "knn+pca-mcc.best.eval.pca.png"
+
+pca.export_img.full_path <- file.path(knn_pca.data.plots.dat.dir, 
+                                      pca.export_img.file_name)
+
+stopifnot(file.exists(knn_pca.eval.plots_dat.file))
+plots_dat <- readRDS(knn_pca.eval.plots_dat.file)
+plots.args$ROC$plot.logging_off <- TRUE
+plots.args <- plots_dat
 ```
 
 Below are the visual presentations of the *kNN MCC final model evaluation results* produced by the helper script [model-visualization.shared.R](appndx_b.model_visual.shared).
 
 ```{r knn_pca@visulalization$roc, echo=FALSE}
-if(!is.null(plots.args$ROC)){
-  plots.args$ROC$plot.logging_off <- TRUE
-} else {
-  plots.args$roc.plot.logging_off <- TRUE
-}
-
 plots.dat$ROC <- plot.ROC_curves(plots.args)
 ```
 ```{r knn_pca@visulalization$pca.no-eval, eval=FALSE, include=FALSE}

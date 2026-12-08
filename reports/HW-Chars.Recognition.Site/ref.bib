@@ -292,6 +292,21 @@
                   by averaging multiple decision trees: a forest of trees constructed with randomness. },
 }
 
+@book{IDS2_31.1,
+  author       = {Rafael A. Irizarry},
+  title        = {Introduction to Data Science, Part II, Section 31.1: The caret package},
+  date         = {2024-12-27},
+  url          = {https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#sec-caret},
+  urldate      = {2025-02-18},
+  langid       = {english},
+  langidopts   = {variant=american},
+  annotation   = {Many algorithms implemented in `R` are distributed across different packages, 
+                  developed by different authors, and often use different syntax. 
+                  The caret package tries to consolidate these differences and provide consistency. 
+                  It currently includes over 200 methods, summarized in the caret package manual.},
+}
+
+
 @book{IDS2_31.3,
   author       = {Rafael A. Irizarry},
   title        = {Introduction to Data Science, Part II, Section 31.3: Preprocessing},
@@ -370,6 +385,48 @@
   annotation   = {We start by demonstrating how we select the tuning parameter 𝑘 in the `kNN` algorithm. 
                   In `caret`, this is done using the tuneGrid argument in the train function.},
 }
+
+@book{IDS2_31.6,
+  author       = {Rafael A. Irizarry},
+  title        = {Introduction to Data Science, Part II, Section 31.6: Improving computational efficiency},
+  date         = {2024-12-27},
+  url          = {https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#improving-computational-efficiency},
+  urldate      = {2025-02-18},
+  langid       = {english},
+  langidopts   = {variant=american},
+  annotation   = {With the random forest algorithm, several parameters can be optimized, 
+                  but the main one is mtry, the number of predictors that are randomly selected for each tree. 
+                  This is also the only tuning parameter that the caret function train permits 
+                  when using the default implementation from the randomForest package.},
+}
+
+@book{HOMLR.BB_BG,
+  author       = {Bradley Boehmke, Brandon Greenwell},
+  title        = {Hands-On Machine Learning with R},
+  date         = {2020-02-01},
+  url          = {https://bradleyboehmke.github.io/HOML/},
+  langid       = {english},
+  langidopts   = {variant=american},
+  annotation   = {This book provides hands-on modules for many of the most common machine learning methods.
+                  You will learn how to build and tune these various models with R packages that have been 
+                  tested and approved due to their ability to scale well. 
+                  However, our motivation in almost every case is to describe the techniques in a way that helps develop 
+                  intuition for its strengths and weaknesses.},
+}
+
+@book{HOMLR.BB_BG.Ch11,
+  author       = {Bradley Boehmke, Brandon Greenwell},
+  title        = {Hands-On Machine Learning with R, Chapter 11: Random Forests},
+  date         = {2020-02-01},
+  url          = {https://bradleyboehmke.github.io/HOML/random-forest.html},
+  langid       = {english},
+  langidopts   = {variant=american},
+  annotation   = {Many modern implementations of random forests exist; however, 
+                  Leo Breiman’s algorithm (Breiman 2001) has largely become the authoritative procedure. 
+                  This chapter will cover the fundamentals of random forests.},
+}
+
+
 
 @ARTICLE{LFID_HHGE5128907,
   author      = {He, Haibo and Garcia, Edwardo A.},

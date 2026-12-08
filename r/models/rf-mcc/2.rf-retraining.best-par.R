@@ -39,13 +39,11 @@ trained using `Random Forest` method on a 10% sample of the`Training Set` datase
 %1", capture.output(fit_rf.fine_tuned$results[,1:3]))
 
 {
-  #   mtry  Accuracy     Kappa
-  # 1   42 0.8299246 0.8254489
-  # 2   43 0.8302262 0.8257585
-  # 3   45 0.8301056 0.8256347
-  # 4   46 0.8293816 0.8248916
-  # 5   48 0.8299849 0.8255108
-  # 6   49 0.8298643 0.8253870
+#   mtry  Accuracy     Kappa
+# 1   39 0.8210519 0.8163429
+# 2   40 0.8218346 0.8171463
+# 3   42 0.8221350 0.8174546
+# 4   43 0.8192465 0.8144900
   invisible(NULL)
 }
 put_end_date(start)
@@ -53,7 +51,9 @@ put_end_date(start)
 put_log("Confusion matrix obtained from the evaluation of the finally tuned model:
 %1", capture.output(confusionMatrix(fit_rf.fine_tuned)))
 
-ggplot(fit_rf.fine_tuned)
+plot(fit_rf.fine_tuned,
+     main = "Final tuning of the `RF MCC` model on the `mtry` parameter",
+     highlight = T)
 
 acc.final_tuned.max <- max(fit_rf.fine_tuned$results$Accuracy)
 
@@ -77,11 +77,10 @@ put_log("The best parameter value obtained as a result of the RF Model tuning:
 # 44
 
 ## Load Default Flattened Train/Test Set ---------------------------------------
-
+stopifnot(file.exists(ds.flatten.split.file))
 put_log("Loading the Split Flattened Dataset allocated 20% for the Text Set from the backup file...")
-
 ds <- load_datasets(ds.flatten.split.file)
-str(ds)
+# str(ds)
 
 x_train <- ds$train$x
 
@@ -195,7 +194,7 @@ stopifnot(nrow(x_test) == length(y_test))
 
 rm(ds)
 
-## Re-Train `RF MCC` model on full-scaled database with the best `mtry` value & ntree = 400 ----
+## Retrain & Evaluate with the best `mtry` & ntree = 400 -----------------------
 
 put_log("Training the `RF MCC` model with the best `mtry` parameter value...")
 set.seed(N.classes)
@@ -219,23 +218,19 @@ stopCluster(cl)
 stopImplicitCluster()
 
 fit_rf.final$test$accuracy <-  mean(fit_rf.final$test$predicted == y_test)
-
 fit_rf.final$test$targets <- y_test
-
-put_log("Saving the fine-tuned `RF MCC` Model data...")
-
-saveRDS(fit_rf.final,
-        file = fit_rf.final.backup.path)
-
-put_log("The data of the fine-tuned `RF MCC` Model has been saved to the following file:
-%1", fit_rf.final.backup.path)
-put_end_date(start)
-# Time difference of  mins
 
 rm(x_train, 
    y_train,
    x_test,
    y_test)
+
+put_log("Saving the fine-tuned `RF MCC` Model data...")
+saveRDS(fit_rf.final,
+        file = fit_rf.final.backup.path)
+
+put_log("The data of the fine-tuned `RF MCC` Model has been saved to the following file:
+%1", fit_rf.final.backup.path)
 
 log_close()
 # =========================================================================

@@ -30,10 +30,17 @@ if(!dir.exists(data.models.rf.plots.dat.dir))
   dir.create(data.models.rf.plots.dat.dir)
 ```
 
+In this section, we build a *Multiclass Classifier (MCC)* model using *Random Forest (RF)*, another very popular algorithm described in [Section 30.5 Random Forests](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/algorithms.html#sec-random-forests) of the *Textbook*[@IDS2_30.5], which we believe helps us improve performance and achieve better results. 
 
-[Random Forests (RF)](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/algorithms.html#sec-random-forests) approach explained in [Section 30.5: Random forests] of the *Course Textbook (New Edition)*[@IDS2_30.5]
+As with the previous model, we continue using the [caret::train](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#the-train-function) function, along with the algorithm-specific [randomForest::randomForest](https://rdrr.io/cran/randomForest/man/randomForest.html) function, to train, tune, and evaluate the *RF MCC* model. At the end of this section, as with all other models in *this Study*, we update the *result table* and provide the visual representations created using the dedicated shared helper script [model-visualization.shared.R](#appndx_b.model_visual.shared).
+
+As always, to reduce the time cost of time-consuming operations we use the [parallelization](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#parallelization) feature from the [doParallel](https://cran.r-project.org/web/packages/doParallel/index.html) package[@IDS2_31.4;@IDS2_31.5.1].
 
 #### Model Building and Tuning  {#rf.build}
+```{r rf@tuning$tune$setup, include=FALSE}
+fit_rf.mtry_default.backup.path <- file.path(data.models.rf.dir, 
+                                             "fit_rf.mtry_default.ntree500.back.rds")
+```
 
 The *RF MCC model-building and tuning* feature is implemented in the [1.rf-tuning.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R) script, which the *orchestrator* script [conditionally invokes](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L328) from its [Random Forest (RF) MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L292-L418) section during execution, provided that the operation's cached result does not yet exist.
 
@@ -46,43 +53,814 @@ As with the [kNN+PCA MCC](#knn_pca_mcc.train_set.tuning) model, the script secti
 Also, as with the [kNN+PCA MCC](#knn_pca_mcc.train_set.tuning) model, the custom helper function [load_datasets](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L227) loads datasets for building, training, and evaluating the *RF MCC* model as well.
 :::
 
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R#L21-L145) prepared the *Train/Test* set using for the *RF MCC* model tuning:
+```{r rf_mcc@ds0.1_0.9_load, eval=FALSE}
+###  Load Flattened 0.1/0.9 Train/Test Set
+stopifnot(file.exists(ds.flatten.0.1split.file))
+put_log("Loading the Light Flattened Train/Test Set from the backup file...")
+ds <- load_datasets(ds.flatten.0.1split.file)
+```
+```{r rf_mcc@ds0.1_0.9_load$do, include=FALSE}
+stopifnot(file.exists(ds.flatten.0.1split.file))
+ds <- load_datasets(ds.flatten.0.1split.file)
+```
+```{r rf_mcc@ds0.1_0.9_load$done, echo=FALSE}
+put_log("The Light Flattened Train/Test Set has been loaded from the following file
+%1", ds.flatten.0.1split.file)
+```
+```{r rf_mcc@ds0.1_0.9_load$x_train}
+x_train <- ds$train$x
+y_train <- ds$train$class_groups$classID
+
+# Verifies the *Train Set* consistency:
+stopifnot(sum(as.character(y_train) != rownames(x_train)) == 0)
+stopifnot(nrow(x_train) == length(y_train))
+```
+
+Since the loaded dataset and the *Training Set* it contains are already described in the section [Load *"Light" Flattened Training Set*](#knn_pca_mcc.train_set.tuning) above (subsection of the [kNN+PCA MCC Model](#knn_pca_model) section), here we focus on the *Test Set* details.
+
+```{r rf_mcc@ds0.1_0.9_load$x_test}
+x_test <- ds$test$x
+```
+```{r rf_mcc@ds0.1_0.9_load$x_test.balanced, echo=FALSE, output.size="footnotesize"}
+put_log("The Test set is balanced with respect to the set of classes:
+%1", capture.output(print(ds$test$class_groups$groupByClass, n = N.classes)))
+```
+```{r rf_mcc@ds0.1_0.9_load$y_test}
+y_test <- ds$test$class_groups$classID
+rm(ds)
+```
+```{r rf_mcc@ds0.1_0.9_load$y_test.struct, echo=FALSE, output.size="footnotesize"}
+put_log("The `y_test` object data structure (contains the set of Target Labels):
+%1", capture.output(str(y_test)))
+```
+```{r rf_mcc@ds0.1_0.9_load$train_set$verify}
+# Verifies the *Test Set* consistency:
+stopifnot(sum(as.character(y_test) != rownames(x_test)) == 0)
+stopifnot(nrow(x_test) == length(y_test))
+```
 
 ##### Model Tuning {#rf.tuning}
 \
 
+The explanation in [Section 31.6: Improving computational efficiency](https://rafalab.dfci.harvard.edu/dsbook-part-2/ml/ml-in-practice.html#improving-computational-efficiency) of the *Textbook* helps us build a model-tuning strategy.
 
+Following this explanation, we start by fitting the default model in the [Pre-Train RF MCC` model with the default mtry value & ntree = 500](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R#L146-L234) section of the script.
+
+###### Fitting the Default Model
+\
+
+```{r rf@tuning$default_mtry$setup, include=FALSE}
+stopifnot(file.exists(fit_rf.mtry_default.backup.path))
+fit.set <- readRDS(fit_rf.mtry_default.backup.path)
+fit_rf.mtry_default <- fit.set$fit
+rm(fit.set)
+
+```
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R#L179) performs fitting and checking the default model:
+```{r rf@tuning$default_mtry$l179, eval=FALSE}
+  cl <- makeCluster(N_pcCores)
+  registerDoParallel(cl)
+  
+  #' Using `randomForest::randomForest` function to train with default
+  #' `mtry` value
+  fit_rf.mtry_default <- randomForest(x_train, 
+                                      y_train,
+                                      x_test,
+                                      y_test,
+                                      keep.forest = TRUE,
+                                      ntree = 500)
+  
+  put_log("The `RF MCC` Model has been trained with the default `mtry` parameter value.")
+
+  put_log("`RF MCC` Model pre-trained with the default `mtry` parameter value: Creating a Confusion Matrix...")
+  rf_conf.mx.mtry_default <- confusion_matrix(as.character(y_test),
+                                              as.character(fit_rf.mtry_default$test$predicted))
+  put_log("`RF MCC` Model pre-trained with the default `mtry` parameter value: 
+The Confusion Matrix has been created:
+%1", capture.output(rf_conf.mx.mtry_default))
+  put_end_date(start)
+  
+  stopCluster(cl)
+  stopImplicitCluster()
+  # Time difference of the last iteration 19.8342 mins
+  
+  fit_rf.mtry_default$test$accuracy <- 
+    mean(fit_rf.mtry_default$test$predicted == y_test)
+  
+  fit_rf.mtry_default$test$targets <- y_test
+  
+  put_log("Saving the pre-trained `RF MCC` Model data...")
+  saveRDS(list(fit = fit_rf.mtry_default,
+               confusion.mx = rf_conf.mx.mtry_default),
+          file = fit_rf.mtry_default.backup.path)
+  put_log("The data of the pre-trained `RF MCC` Model (with the default `mtry` parameter value) 
+has been saved to the following file:
+%1", fit_rf.mtry_default.backup.path)
+
+```
+```{r rf@tuning$default_mtry$cached_log$l166, echo=FALSE}
+  put_log("The data of the pre-trained `RF MCC` Model (with the default `mtry` parameter value) 
+has been saved to the following file:
+%1", fit_rf.mtry_default.backup.path)
+
+```
+```{r rf@tuning$default_mtry$plot$l223}
+plot(fit_rf.mtry_default, 
+     main = "Pretraining the `RF MCC` Model with the Default `mtry` Value",
+     highlight = TRUE)
+```
+
+In full accordance with the a*uthor's findings* (\myquote{We see that accuracy begins to level off at around 200 trees.}[@IDS2_31.6]), fitting the default model in our case yields the similar results. So we decided to do the same limitation as the author did in his example tuning[@IDS2_31.6]:
+
+::: {.accentquote data-latex=""}
+So for our coarse search, we limit the number of trees to $200$, use five-fold cross-validation instead of $25$ bootstrap samples, and consider a coarse grid of $mtry$ values.
+:::
+
+Also, following the recommendations provided in the book [Hands-On Machine Learning with R](https://bradleyboehmke.github.io/HOML/), [Chapter 11: Random Forests](https://bradleyboehmke.github.io/HOML/random-forest.html) by *Bradley Boehmke and Brandon Greenwell*, we choose a range of values for the $m_{try}$ parameter that includes the square root of $p$ ($\sqrt{p}$), where $p$ is the number of features[@HOMLR.BB_BG.Ch11].
+
+Since in our case $p = 784$, then the $\sqrt{p} = 28$. Let's choose the range for the $m_{try}$ from $\sqrt{p}/2$ to $2\sqrt{p}$. That is, we will search for the optimal value of the $m_{try}$ parameter in the interval $[14, 56]$.
+
+\newpage
+
+###### Stage 1: Coarse Tuning
+\
+
+```{r rf_mcc@coarse_tuning$setup, include=FALSE}
+fit_rf.mtry.coarse_tuned.backup.path <- file.path(data.models.rf.tuning.dir, 
+                                           "fit_rf.mtry-coarse_tuned.ntree200.back.rds")
+
+stopifnot(file.exists(fit_rf.mtry.coarse_tuned.backup.path))
+
+fit.bak <- readRDS(fit_rf.mtry.coarse_tuned.backup.path)
+fit_rf.mtry.coarse_tuned <- fit.bak$fit
+# mtry.coarse_tune.values <- fit.bak$mtry
+rm(fit.bak)
+```
+
+Section [Stage 1. Coarse Tuning (iterating through the `mtry` values in steps of 6)](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R#L241-L356) implements the *RF MCC* model's *coarse tuning stage*.
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R#L261-L296) performs the operation and caches the results on the local disk: 
+```{r rf_mcc@coarse_tuning$mtry_seq$setup}
+  mtry.coarse_tune.values <- seq(std_img.side/2, 2*std_img.side, 6)
+```  
+```{r rf_mcc@coarse_tuning$mtry_seq$log, echo=FALSE}
+  put_log("Tuning the `RF MCC` model by the following `mtry` parameter values:
+%1", capture.output(mtry.coarse_tune.values))
+```  
+```{r rf_mcc@coarse_tuning$do, eval=FALSE}
+  start <- put_start_date()
+  
+  cl <- makeCluster(N_pcCores)
+  registerDoParallel(cl)
+  
+  set.seed(N.classes)
+  fit_rf.mtry.coarse_tuned <- train(x_train, 
+                                    y_train,
+                                    method = "rf",
+                                    ntree = 200,
+                                    trControl = trainControl(
+                                      method = "cv",          # K-fold cross-validation
+                                      number = 5,             # 5 folds
+                                      verboseIter = TRUE      # <--- This activates the progress output
+                                    ),
+                                    tuneGrid = data.frame(mtry = mtry.coarse_tune.values))
+  stopCluster(cl)
+  stopImplicitCluster()
+  
+  put_log("The `RF MCC` model has been tuned by `mtry` parameter values.")
+  put_end_date(start)
+  # Time difference of 27.74778 mins
+  
+  put_log("Saving the `RF MCC` model trained with the default `mtry` parameter value to the backup file...")
+  saveRDS(list(fit = fit_rf.mtry.coarse_tuned,
+               mtry = mtry.coarse_tune.values),
+          file = fit_rf.mtry.coarse_tuned.backup.path)
+```
+```{r rf_mcc@coarse_tuning$do$saved_log, echo=FALSE}
+  put_log("The `RF MCC` model trained with the default `mtry` parameter value 
+has been saved to the following backup file:
+%1", fit_rf.mtry.coarse_tuned.backup.path)
+```
+```{r rf_mcc@fit_rf.mtry.coarse_tuned$struct_log, echo=FALSE}
+put_log("Results of the coarse tuning of the model by `mtry` parameter values, 
+trained using the `Random Forest` method on a 10% sample of the`Training Set` dataset:
+%1", capture.output(fit_rf.mtry.coarse_tuned))
+```
+```{r rf_mcc@fit_rf.mtry.coarse_tuned$plot}
+plot(fit_rf.mtry.coarse_tuned, 
+     main = "`Coarse tuning of the `RF MCC` model on the `mtry` parameter",
+     highlight = TRUE)
+```
+
+```{r rf_mcc@fit_rf.mtry.coarse_tuned$best, echo=FALSE}
+acc.coarse_tuned.max <- max(fit_rf.mtry.coarse_tuned$results$Accuracy)
+
+put_log("The best accuracy obtained from the evaluation of the coarse tuned model:
+%1", capture.output(acc.coarse_tuned.max))
+# 0.8306486
+
+acc.coarse_tuned.max.idx <- which.max(fit_rf.mtry.coarse_tuned$results$Accuracy)
+# 6
+mtry.coarse_tuned.best <- mtry.coarse_tune.values[acc.coarse_tuned.max.idx]
+# 44
+
+stopifnot(mtry.coarse_tuned.best == fit_rf.mtry.coarse_tuned$bestTune)
+
+put_log("The best parameter value obtained as a result of the coarse tuning:
+%1", capture.output(fit_rf.mtry.coarse_tuned$bestTune))
+
+```
+
+Now that we have identified the region where the optimal $m_{try}$ lies, we can narrow the tuning range and decrease the step size for this parameter to achieve a more precise fit.
+
+###### Stage 2: Tuning with narrowed range of the $m_{try}$ parameter
+\
+
+```{r rf_mcc@finer_tuning$setup, include=FALSE}
+fit_rf.mtry.fine_tuned.backup.path <- file.path(data.models.rf.tuning.dir, 
+                                                "fit_rf.mtry-fine_tuned.ntree200.back.rds")
+
+stopifnot(file.exists(fit_rf.mtry.fine_tuned.backup.path))
+
+fit.bak <- readRDS(fit_rf.mtry.fine_tuned.backup.path)
+fit_rf.mtry.fine_tuned <- fit.bak$fit
+mtry.fine_tune.values <- fit.bak$mtry
+rm(fit.bak)
+```
+
+Section [Stage 2. Tuning with the narrowed range of the `mtry`](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R#L361-L490) implements the model's *further fine-tuning* stage.
+
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R#L384-L387) defines a new range for the $m_{try}$ parameter with a step size of $3$:
+```{r rf_mcc@finer_tuning$mtry_range}
+  acc.max.idx <- which.max(fit_rf.mtry.coarse_tuned$results$Accuracy)
+  mtry.fine_tune.values <- seq(mtry.coarse_tune.values[acc.max.idx-1], 
+                               mtry.coarse_tune.values[acc.max.idx+1], 
+                               3) # step = 3
+  print(mtry.fine_tune.values)
+```
+The [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R#L390-L446) below performs the *second stage* of the model's tuning and caches the results to disk.
+
+::: {.noteblock data-latex=""}
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R#L384-L387) includes a [code fragment](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R#L394-L419) that was copied and pasted from the [How to Track Progress While Building Model with the Caret Package](https://www.geeksforgeeks.org/machine-learning/how-to-track-progress-while-building-model-with-the-caret-package/) article to reuse the *progress-tracking solution* suggested by the article, 
+:::
+
+```{r rf_mcc@finer_tuning$do, eval=FALSE}
+  #' Reference:
+  #' The code snippet below was copied from the following article:
+  #' `How to Track Progress While Building Model with the Caret Package`
+  #' https://www.geeksforgeeks.org/machine-learning/how-to-track-progress-while-building-model-with-the-caret-package/
+  
+  # Start of copied code snippet:
+  {  
+    # Define the control function for cross-validation with custom functions
+    custom_control <- trainControl(
+      method = "cv",
+      number = 5,
+      verboseIter = TRUE,
+      # index = createFolds(y_train, k = 5),
+      savePredictions = "final",
+      summaryFunction = multiClassSummary,  # Use multiClassSummary for multi-class problems
+      classProbs = FALSE
+    )
+    
+    # Custom progress functions
+    startFun <- function(x) {
+      cat("Starting training iteration", x, "\n")
+    }
+    endFun <- function(x) {
+      cat("Ending training iteration", x, "\n")
+    }
+    
+    # Assign custom functions to the control object
+    custom_control$start <- startFun
+    custom_control$end <- endFun
+  }
+  # End of copied code snippet
+  
+  cl <- makeCluster(N_pcCores)
+  registerDoParallel(cl)
+  
+  set.seed(N.classes)
+  fit_rf.mtry.fine_tuned <- train(x_train, 
+                                  y_train,
+                                  method = "rf",
+                                  ntree = 200,
+                                  trControl = custom_control,
+                                  tuneGrid = data.frame(mtry = mtry.fine_tune.values))
+  stopCluster(cl)
+  stopImplicitCluster()
+  
+  put_log("The `RF MCC` model has been fine-tuned by `mtry` parameter values.")
+  put_end_date(start)
+  # Time difference of 27.74778 mins
+  
+  put_log("Saving the `RF MCC` model trained with the fine-tuned `mtry` parameter values to the backup file...")
+  saveRDS(list(fit = fit_rf.mtry.fine_tuned,
+               mtry = mtry.fine_tune.values),
+          file = fit_rf.mtry.fine_tuned.backup.path)
+  put_log("The `RF MCC` model trained with the fine-tuned `mtry` parameter values 
+has been saved to the following backup file:
+%1", fit_rf.mtry.fine_tuned.backup.path)
+  put_end_date(start)
+  # Time difference of 32.83442 mins
+```
+```{r rf_mcc@finer_tuning$results$log, echo=FALSE}
+put_log("Results of the fine-tuning of the model by `mtry` parameter values, 
+trained using the `Random Forest` method on a 10% sample of the`Training Set` dataset:
+%1", capture.output(fit_rf.mtry.fine_tuned$results[,1:3]))
+
+# put_log("Confusion matrix obtained from the evaluation of the fine-tuned model:
+# %1", capture.output(confusionMatrix(fit_rf.mtry.fine_tuned)))
+
+```
+```{r rf_mcc@finer_tuning$results$plot}
+plot(fit_rf.mtry.fine_tuned,
+     main = "Finer tuning of the `RF MCC` model on the `mtry` parameter",
+     highlight = TRUE)
+```
+
+```{r rf_mcc@finer_tuning$best_results$log, echo=FALSE}
+acc.fine_tuned.max <- max(fit_rf.mtry.fine_tuned$results$Accuracy)
+acc.fine_tuned.max.idx <- which.max(fit_rf.mtry.fine_tuned$results$Accuracy)
+mtry.fine_tuned.best <- mtry.fine_tune.values[acc.fine_tuned.max.idx]
+
+stopifnot(mtry.fine_tuned.best == fit_rf.mtry.fine_tuned$bestTune)
+
+put_log("The best accuracy obtained from the evaluation of the fine-tuned model:
+%1", acc.fine_tuned.max)
+
+put_log("The best parameter value obtained as a result of the coarse tuning:
+%1", capture.output(fit_rf.mtry.coarse_tuned$bestTune))
+
+```
+Finally, we are ready to perform the model's *final tuning* to identify the *best value* of the $m_{try}$ parameter. 
+
+\newpage
+
+###### Stage 3: Final tuning (search for the best value of the $m_{try}$ parameter)
+\
+
+```{r rf_mcc@final_tuning$setup, include=FALSE}
+put_log("Loading the Final fine-Tuned RF MCC Model, tuned with `mtry` parameter values from the backup file...")
+
+fit.bak <- readRDS(fit_rf.fine_tuned.backup.path)
+fit_rf.fine_tuned <- fit.bak$fit
+mtry.final_tune.values <- fit.bak$mtry
+rm(fit.bak)
+
+put_log("The `RF MCC` model, final tuned with `mtry` parameter values, 
+has been loaded from the following backup file:
+%1", fit_rf.fine_tuned.backup.path)
+put_end_date(start)
+
+```
+
+Section [Stage 3. Final Tuning](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R#L496-L596) implements the model's *final fine-tuning* stage.
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R#L503-L523) defines a *final sequence* with a step of $1$ to find the best $m_{try}$ value:
+```{r rf_mcc@final_tuning$mtry_seq}
+mtry.fine_tune_len <- length(mtry.fine_tune.values)
+
+seq_start <- ifelse(acc.fine_tuned.max.idx > 1,
+                    acc.fine_tuned.max.idx-1,
+                    1)
+
+seq_end <- ifelse(acc.fine_tuned.max.idx < mtry.fine_tune_len,
+                  acc.fine_tuned.max.idx + 1,
+                  acc.fine_tuned.max.idx)
+
+stopifnot(seq_end >= seq_start)
+
+if(seq_end > seq_start) {
+  mtry.seq <- seq(mtry.fine_tune.values[seq_start], 
+                  mtry.fine_tune.values[seq_end])
+} else {
+  mtry.seq <- c(mtry.fine_tune.values[acc.fine_tuned.max.idx])
+}
+
+mtry.final_tune.values <- mtry.seq[!mtry.seq %in% mtry.fine_tune.values]
+rm(mtry.seq)
+
+print(mtry.final_tune.values)
+```
+::: {.noteblock data-latex=""}
+Note that the $m_{try}$ values already processed at the previous stage have been excluded from the *final sequence* for the current stage, defined in the [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R#L503-L523) above. So, theoretically, the *final sequence* may be empty.
+:::
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/1.rf-tuning.R#L525-L582) performs the final tuning of the *RF MCC* model and caches the results on disk if the *final sequence* defined above for the grid of $m_{try}$ values is not empty (the length of the sequence is greater than $0$).
+```{r rf_mcc@final_tuning$do$page1, eval=FALSE}
+if(length(mtry.final_tune.values) > 0) {
+  #' Reference:
+  #' The code snippet below was copied from the following article:
+  #' `How to Track Progress While Building Model with the Caret Package`
+  #' https://www.geeksforgeeks.org/machine-learning/how-to-track-progress-while-building-model-with-the-caret-package/
+  
+  # Start of copied code snippet:
+  {  
+    #' Define the control function for cross-validation with custom functions
+    custom_control <- trainControl(
+      method = "cv",
+      number = 5,
+      verboseIter = TRUE,
+      # index = createFolds(y_train, k = 5),
+      savePredictions = "final",
+      summaryFunction = multiClassSummary,  # Use multiClassSummary for multi-class problems
+      classProbs = FALSE
+    )
+    
+    # Custom progress functions
+    startFun <- function(x) {
+      cat("Starting training iteration", x, "\n")
+    }
+    endFun <- function(x) {
+      cat("Ending training iteration", x, "\n")
+    }
+    
+    # Assign custom functions to the control object
+    custom_control$start <- startFun
+    custom_control$end <- endFun
+  }
+  # End of copied code snippet
+```
+
+\newpage
+
+```{r rf_mcc@final_tuning$do$page2, eval=FALSE}
+
+  cl <- makeCluster(N_pcCores)
+  registerDoParallel(cl)
+  
+  set.seed(N.classes)
+  fit_rf.fine_tuned <- train(x_train, 
+                             y_train,
+                             method = "rf",
+                             ntree = 200,
+                             trControl = custom_control,
+                             tuneGrid = data.frame(mtry = mtry.final_tune.values))
+  stopCluster(cl)
+  stopImplicitCluster()
+  
+  put_log("The `RF MCC` model has been tuned by `mtry` parameter values.")
+  put_end_date(start)
+  # Time difference of 27.74778 mins
+  
+  put_log("Saving the `RF MCC` model trained with the default `mtry` parameter value to the backup file...")
+  saveRDS(list(fit = fit_rf.fine_tuned,
+               mtry = mtry.final_tune.values),
+          file = fit_rf.fine_tuned.backup.path)
+  put_log("The `RF MCC` model trained with the default `mtry` parameter value 
+has been saved to the following backup file:
+%1", fit_rf.fine_tuned.backup.path)
+  
+} else {
+  #' Handles the `empty sequence` case*:
+  #' ...
+}
+
+```
+
+\newpage
+
+Otherwise, it just re-saves the previous tuning stage's results to the final tuning results cache file:
+Handles the `empty sequence` case:
+```{r rf_mcc@final_tuning$mtry.empty_grid, eval=FALSE}
+if(length(mtry.final_tune.values) > 0) {
+  #' The model's `final tuning` code goes here:
+  #' ....
+
+  } else {
+  # Handles the *empty sequence case*:
+  put_log("Saving the previous tuning stage's results 
+to the final tuning results cache file:...")
+  saveRDS(list(fit = fit_rf.mtry.fine_tuned,
+               mtry = mtry.fine_tune.values),
+          file = fit_rf.mtry.fine_tuned.backup.path)
+  put_log("The `RF MCC` model trained with the fine-tuned `mtry` 
+parameter values has been saved to the following backup file:
+%1", fit_rf.fine_tuned.backup.path)
+  put_end_date(start)
+}
+
+```
+```{r rf_mcc@final_tuning$results$log, echo=FALSE}
+put_log("Results of tuning the model by `mtry` parameter values, 
+trained using `Random Forest` method on a 10% sample 
+of the`Training Set`:
+%1", capture.output(fit_rf.fine_tuned$results[,1:3]))
+
+# put_log("Confusion matrix obtained from the evaluation of the fine-tuned model:
+# %1", capture.output(confusionMatrix(fit_rf.mtry.fine_tuned)))
+
+acc.final_tuned.max <- max(fit_rf.fine_tuned$results$Accuracy)
+
+put_log("The best accuracy obtained as a result of the final tuning:
+%1", acc.final_tuned.max)
+
+
+```
+```{r rf_mcc@final_tuning$results$plot}
+plot(fit_rf.fine_tuned,
+     main = "Final tuning of the `RF MCC` model on the `mtry` parameter",
+     highlight = T)
+```
 
 #### Retraining and Evaluating the *Final Model* {#rf.retraining_best}
 
-Both the *retraining and evaluation* of the *RF MCC* model, with the *best `mtry` parameter* identified in the same script, are performed by the [2.rf-retraining.best-par.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R) script, which the *orchestrator* script [conditionally invokes](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L337) from its [Random Forest (RF) MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L292-L418) section during execution, provided that the operation's cached result does not yet exist.
+Both the *retraining and evaluation* of the *RF MCC* model, with the best $m_{try}$ parameter identified in the same script, are performed by the [2.rf-retraining.best-par.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R) script, which the *orchestrator* script [conditionally invokes](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L337) from its [Random Forest (RF) MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L292-L418) section during execution, provided that the operation's cached result does not yet exist.
 
+The script section [Load Fine-Tuned RF MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R#L23-L77) loads the *final tuned model* from the cache and determines the ultimate best $m_{try}$ value.
 
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R#L23-L30) loads the *final tuning fit* from the cache:
+```{r rf_mcc@retrain_best$load_fit, eval=FALSE }
+## Load Fine-Tuned RF MCC Model
+put_log("Loading the Fine-Tuned RF MCC Model, 
+tuned with `mtry` parameter values from the backup file...")
 
+fit.bak <- readRDS(fit_rf.fine_tuned.backup.path)
+fit_rf.fine_tuned <- fit.bak$fit
+mtry.final_tune.values <- fit.bak$mtry
+rm(fit.bak)
+```
+```{r rf_mcc@retrain_best$ifit_loaded, echo=FALSE }
+put_log("The `RF MCC` model, final tuned on `mtry` parameter, 
+has been loaded from the following backup file:
+%1", fit_rf.fine_tuned.backup.path)
+```
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R#L58-L76) identifies the best $m_{try}$ value:
+
+```{r rf_mcc@retrain_best$identifinal_tuning$acc }
+acc.final_tuned.max <- max(fit_rf.fine_tuned$results$Accuracy)
+print(acc.final_tuned.max)
+```
+```{r rf_mcc@retrain_best$identify_best_param }
+acc.final_tuned.max.idx <- which.max(fit_rf.fine_tuned$results$Accuracy)
+mtry.final_tuned.best <- mtry.final_tune.values[acc.final_tuned.max.idx]
+
+stopifnot(mtry.final_tuned.best == fit_rf.fine_tuned$bestTune)
+
+fit_rf.mtry.best <- ifelse(acc.final_tuned.max > acc.fine_tuned.max, 
+                           mtry.final_tuned.best,
+                           mtry.fine_tuned.best)
+```
+```{r rf_mcc@retrain_best$best_param$log, echo=FALSE }
+put_log("The best parameter value obtained as a result of the RF Model tuning:
+%1", capture.output(fit_rf.mtry.best))
+```
 
 ##### Load *Default Flattened Train/Test Set* {#rf.retrain.train_set}
 \
 
-As with the [kNN+PCA MCC](#knn_pca_mcc.train_set.retrain) *model retraining feature*, the script section [Load Default Flattened Train/Test Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R#L79-L197) loads the pre-prepared, cached *Flattened Train/Test Set* prepared by the *default splitting* [described above](#ds_flattened.default_split) in the [Splitting the Flattened Training Set] section, but this time it uses both the *Train* and *Test* subsets for *retraining and evaluating the best model*. 
+As with the [*kNN+PCA MCC* Final Model Retraining](#knn_pca_mcc.retraining_best) feature, the script section [Load Default Flattened Train/Test Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R#L79-L197) loads the pre-prepared, cached *Flattened Train/Test Set* prepared by the *default splitting* [described above](#ds_flattened.default_split) in the [Splitting the Flattened Training Set] section, but this time it uses both the *Train* and *Test* subsets for *retraining and evaluating the best model*. 
 
+::: {.noteblock data-latex=""}
+As already mentioned, the custom helper function [load_datasets](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L227) is used to loads datasets for the *RF MCC* model.
+:::
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R#L79-L) prepared the *Train/Test* set using for the *RF MCC* model tuning:
+```{r rf_mcc@ds_load, eval=FALSE}
+###  Load Flattened 0.1/0.9 Train/Test Set
+stopifnot(file.exists(ds.flatten.split.file))
+put_log("Loading the Split Flattened Dataset allocated 20% 
+for the Text Set from the backup file...")
+ds <- load_datasets(ds.flatten.split.file)
+```
+```{r rf_mcc@ds_load$do, include=FALSE}
+stopifnot(file.exists(ds.flatten.split.file))
+ds <- load_datasets(ds.flatten.split.file)
+```
+```{r rf_mcc@ds_load$done, echo=FALSE}
+put_log("The Default Flattened Train/Test Set has been loaded 
+from the following file:
+%1", ds.flatten.split.file)
+```
+```{r rf_mcc@ds_load$xy}
+x_train <- ds$train$x
+y_train <- ds$train$class_groups$classID
+
+# Verifies the *Train Set* consistency:
+stopifnot(sum(as.character(y_train) != rownames(x_train)) == 0)
+stopifnot(nrow(x_train) == length(y_train))
+
+# Verifies the *Test Set* consistency:
+x_test <- ds$test$x
+y_test <- ds$test$class_groups$classID
+
+stopifnot(sum(as.character(y_test) != rownames(x_test)) == 0)
+stopifnot(nrow(x_test) == length(y_test))
+
+rm(ds)
+```
+
+Both the *Train* and *Test* sets are described in the sections related to the [kNN+PCA MCC](#knn_pca_model) model above: [Load *Default Flattened Training Set*](#knn_pca_mcc.train_set.retrain) and [Load *Default Flattened Test Set*](#knn_pca_mcc.eval.test_set), respectively.
+
+Now, we retrain the model with the best $m_{try}$ value and evaluate it, using the code from the section [Retrain & Evaluate with the best `mtry` & ntree = 400](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R#L197-L239).
 
 ##### Retrain the *Final Model* {#rf.best.retrain}
 \
 
-#### The *Final Model* Evaluation {#rf.evaluation_best}
+```{r rf_mcc@retrain_best$setup, include=FALSE}
+stopifnot(file.exists(fit_rf.final.backup.path))
+fit_rf.final <- readRDS(fit_rf.final.backup.path)
+```
 
-The *RF MCC best model evaluation* feature is implemented in the [.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/.R) script, which the *orchestrator* script [conditionally invokes](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L) from its [Random Forest (RF) MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L292-L418) section during execution, provided that the operation's cached result does not yet exist.
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R#L197-L218) retrains the model with the best $m_{try}$ parameter value:
+```{r rf_mcc@retrain_best$do, eval=FALSE }
+put_log("Training the `RF MCC` model 
+with the best `mtry` parameter value...")
+set.seed(N.classes)
 
-##### Prepare *Test Set* {#rf.eval.test_set}
-\
+cl <- makeCluster(N_pcCores)
+registerDoParallel(cl)
 
+set.seed(nrow(x_test))
+
+fit_rf.final <- randomForest(x_train, 
+                             y_train,
+                             x_test,
+                             y_test,
+                             mtry = fit_rf.mtry.best,
+                             ntree = 400)
+
+put_log("The `RF MCC` Model has been trained
+with the best `mtry` parameter value.")
+put_end_date(start)
+
+stopCluster(cl)
+stopImplicitCluster()
+```
+```{r rf_mcc@retrain_best$print_acc, eval=FALSE }
+print(fit_rf.final$test$accuracy)
+```
 ##### Evaluate the *Final Model* {#rf.best.eval}
 \
 
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R#L220-L234) evaluates the model and caches the results in the backup file:
+```{r rf_mcc@retrain_best$evaluate }
+fit_rf.final$test$accuracy <-  mean(fit_rf.final$test$predicted == y_test)
+fit_rf.final$test$targets <- y_test
 
-
-
+print(fit_rf.final$test$accuracy)
+```
+```{r rf_mcc@retrain_best$cache_result, eval=FALSE }
+put_log("Saving the fine-tuned `RF MCC` Model data...")
+saveRDS(fit_rf.final,
+        file = fit_rf.final.backup.path)
+```
+```{r rf_mcc@retrain_best$results, echo=FALSE }
+put_log("The data of the fine-tuned `RF MCC` Model
+has been saved to the following file:
+%1", fit_rf.final.backup.path)
+```
 ```{r rf@finalize, include=FALSE}
+rm(x_train, 
+   y_train,
+   x_test,
+   y_test)
+```
+
+\newpage
+
+#### The Final Evaluation Results
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L350) from the [Visualization of Evaluation Results](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L345-L418) subsection of the [Random Forest (RF) MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L292-L418) section of the *orchestrator script* loads the *RF MCC final model evaluation results* from the cache file:
+```{r rf_mcc@eval@load_results}
+stopifnot(file.exists(fit_rf.final.backup.path))
+fit_rf.final <- readRDS(fit_rf.final.backup.path)
+```
+```{r rf_mcc@eval@results_loaded, echo=FALSE}
+put_log("The data of the fine-tuned `RF MCC` Model, 
+trained with the best `mtry` parameter value, 
+has been loaded from the following backup file:
+%1", fit_rf.final.backup.path)
+```
+The [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L246) below updates and renders the *Result Table* after loading it from cache.
+After that, it re-caches the updated table in the dedicated file:
+```{r rf_mcc@eval@result_table$show, eval=FALSE}
+stopifnot(file.exists(tblResults.knn_pca.backup))
+put_log("Loading Results Table for `kNN+PCA MCC` Model...")
+tblResults.knn_pca <- readRDS(tblResults.knn_pca.backup)
+put_log("The Results Table for `kNN+PCA MCC` Model has been loading from the following file:
+%1", tblResults.knn_pca.backup)
+
+tblResults.rf <- tblResults.knn_pca |>
+  (*@\href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L19}{tblResults.AddRow}@*)(
+    method = "RF",
+    acc_value = fit_rf.final$test$accuracy,
+    comment = "Fine-tuned using Random Forest (RF) MCC.")
+
+(*@\href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L82}{tblResults.kable}@*)(tblResults.rf)
+
+put_log("Saving Results Table for `RF MCC` Model...")
+saveRDS(tblResults.rf,
+        file = tblResults.rf.backup)
+put_log("The Results Table for `RF MCC` Model has been saved to the following file:
+%1", tblResults.rf.backup)
+```
+```{r rf_mcc@eval@result_table$setup, include=FALSE}
+stopifnot(file.exists(tblResults.rf.backup))
+tblResults.rf_mcc <- readRDS(tblResults.rf.backup)
+```
+```{r rf_mcc@eval@result_table$render, echo=FALSE}
+tblResults.kable(tblResults.rf_mcc)
+```
+
+::: {.noteblock data-latex=""}
+In the *code snippets* above, the following custom helper functions defined in the [Results Tibble](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L5-L130) section of the [common-helper.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R) script are used:
+
+- [tblResults.AddRow](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L19)
+- [tblResults.kable](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L82)
+
+:::
+
+Finally, the following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L255) caches the *result table* on the local disk:
+```{r rf_mcc@eval@result_table$cache, eval=FALSE}
+put_log("Saving Results Table for `RF MCC` Model...")
+saveRDS(tblResults.rf,
+        file = tblResults.rf.backup)
+```
+```{r rf_mcc@eval@result_table$cached, echo=FALSE}
+put_log("The Results Table for `RF MCC` Model has been saved to the following file:
+%1", tblResults.rf.backup)
+```
+
+\newpage
+
+##### Visualization of the Results
+\
+
+As stated in the [Visualization of Model Evaluation Results] section above, the [Visualization of Evaluation Results](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L345-L419) subsection in the *orchestrator script*'s [Random Forest (RF) MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L292-L419) section visualizes the *evaluation results* for the *kNN+PCA MCC final model*.
+
+
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L263) prepares the input parameters for the *visualization script* based on the *final model* evaluation results:
+```{r rf_mcc@visulalization$input_params, eval=FALSE}
+#' Initialize the `plots.args` object containing argument values 
+#' for the visualization helper functions being called in the following script 
+#' about to launch:
+plots.args <- 
+  (*@\href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L625}{\texttt{init.plots\_args}}@*)(
+    targets = fit_rf.final$test$targets,
+    predicted.probabilities = fit_rf.final$test$votes,
+    predicted.values = fit_rf.final$test$predicted,
+    model_type = "MCC",
+    alg_name = "Random Forest",
+    pca.plot_title = "Per-Class Accuracy for the RF MCC Model",
+    pca.export_img.file_name = "rf-mcc.final.eval.pca.png",
+    pca.export_img.dir = data.models.rf.plots.dat.dir,
+    plots_dat.file = rf_tuned.eval.plots_dat.file,
+    cm.export.img_file = rf_tuned.eval.conf.mx.img_file,
+    cm.print.image = T
+  )
+```
+```{r rf_mcc@visulalization$input_params.created, echo=FALSE}
+writeLines("The `plots.args` object of class `modelEvalResultPlotArgs` 
+has been created for use to generate a visual representation 
+of the RF MCC model evaluation results.")
+```
+```{r rf_mcc@visulalization$input_params$hidden, include=FALSE}
+pca.export_img.file_name <- "rf-mcc.final.eval.pca.png"
+
+pca.export_img.full_path <- file.path(data.models.rf.plots.dat.dir, 
+                                      pca.export_img.file_name)
+
+
+stopifnot(file.exists(rf_tuned.eval.plots_dat.file))
+plots_dat <- readRDS(rf_tuned.eval.plots_dat.file)
+plots.args$ROC$plot.logging_off <- TRUE
+plots.args <- plots_dat
+```
+
+Below are the visual presentations of the *RF MCC final model evaluation results* produced by the helper script [model-visualization.shared.R](appndx_b.model_visual.shared).
+
+```{r rf_mcc@visulalization$roc, echo=FALSE}
+plots.dat$ROC <- plot.ROC_curves(plots.args)
+```
+```{r rf_mcc@visulalization$pca.no-eval, eval=FALSE, includ=FALSE}
+plots.args$PCA$export_img.height <- 8
+plots.args$PCA$export_img.width <- 6
+
+plots.dat$PCA <- barPlot.accuracy_by_class(plots.args)
+```
+```{r rf_mcc@visulalization$pca, echo=FALSE, out.width="100%", fig.height=10, fig.align="left" }
+stopifnot(file.exists(pca.export_img.full_path))
+img <- magick::image_read(pca.export_img.full_path)
+print(img, info = FALSE)
+
+```
+```{r rf_mcc@visulalization$cm, echo=FALSE, out.width="100%", fig.align="left" }
+stopifnot(file.exists(rf_tuned.eval.conf.mx.img_file))
+img <- magick::image_read(rf_tuned.eval.conf.mx.img_file)
+print(img, info = F)
+
+```
+
+```{r rf_mcc@finalize, include=FALSE}
 log_close()
 ```
 
 \newpage
+

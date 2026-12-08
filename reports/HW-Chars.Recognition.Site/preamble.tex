@@ -1,0 +1,15 @@
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+
+% Configure listings to evaluate LaTeX inside (*@ ... @*)
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  commentstyle=\color{gray},
+  keywordstyle=\color{blue},
+  stringstyle=\color{teal},
+  escapeinside={(*@}{@*)}
+}

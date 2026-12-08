@@ -56,7 +56,7 @@ The *TCNN MCC model architecture tuning* feature is implemented in the [1.cnn-mc
 ####### Load *Training Set* {#tcnn.arch.tuning.train_set}
 \
 
-####### Perform Tuning {#tcnn.arch.tuning.train_set}
+####### Perform Tuning {#tcnn.arch.tuning.do}
 \
 
 
