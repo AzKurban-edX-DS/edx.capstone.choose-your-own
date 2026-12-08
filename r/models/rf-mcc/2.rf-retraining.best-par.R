@@ -40,10 +40,10 @@ trained using `Random Forest` method on a 10% sample of the`Training Set` datase
 
 {
 #   mtry  Accuracy     Kappa
-# 1   33 0.8248433 0.8202340
-# 2   34 0.8208111 0.8160958
-# 3   36 0.8212319 0.8165277
-# 4   37 0.8212312 0.8165270
+# 1   39 0.8210519 0.8163429
+# 2   40 0.8218346 0.8171463
+# 3   42 0.8221350 0.8174546
+# 4   43 0.8192465 0.8144900
   invisible(NULL)
 }
 put_end_date(start)
@@ -52,7 +52,8 @@ put_log("Confusion matrix obtained from the evaluation of the finally tuned mode
 %1", capture.output(confusionMatrix(fit_rf.fine_tuned)))
 
 plot(fit_rf.fine_tuned,
-     main = "Final tuning of the `RF MCC` model on the `mtry` parameter")
+     main = "Final tuning of the `RF MCC` model on the `mtry` parameter",
+     highlight = T)
 
 acc.final_tuned.max <- max(fit_rf.fine_tuned$results$Accuracy)
 
@@ -193,7 +194,7 @@ stopifnot(nrow(x_test) == length(y_test))
 
 rm(ds)
 
-## Re-Train `RF MCC` model on full-scaled database with the best `mtry` value & ntree = 400 ----
+## Retrain & Evaluate with the best `mtry` & ntree = 400 -----------------------
 
 put_log("Training the `RF MCC` model with the best `mtry` parameter value...")
 set.seed(N.classes)
@@ -217,23 +218,19 @@ stopCluster(cl)
 stopImplicitCluster()
 
 fit_rf.final$test$accuracy <-  mean(fit_rf.final$test$predicted == y_test)
-
 fit_rf.final$test$targets <- y_test
-
-put_log("Saving the fine-tuned `RF MCC` Model data...")
-
-saveRDS(fit_rf.final,
-        file = fit_rf.final.backup.path)
-
-put_log("The data of the fine-tuned `RF MCC` Model has been saved to the following file:
-%1", fit_rf.final.backup.path)
-put_end_date(start)
-# Time difference of  mins
 
 rm(x_train, 
    y_train,
    x_test,
    y_test)
+
+put_log("Saving the fine-tuned `RF MCC` Model data...")
+saveRDS(fit_rf.final,
+        file = fit_rf.final.backup.path)
+
+put_log("The data of the fine-tuned `RF MCC` Model has been saved to the following file:
+%1", fit_rf.final.backup.path)
 
 log_close()
 # =========================================================================

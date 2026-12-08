@@ -41,6 +41,17 @@ header-includes:
     }
 ---
 
+
+```{r}
+(*@\href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L625}{init.plots_args}@*)
+  
+  
+  
+```
+
+
+tcnn.arch.tuning.train_set
+
 So, we can see that this is true for the *training set*:
 ``` {r ds.flattened.split@train$groupped_by_class, output.size="footnotesize"}
 print(ds.group_by_class(ds.flattened.split$train_set$x.train), 

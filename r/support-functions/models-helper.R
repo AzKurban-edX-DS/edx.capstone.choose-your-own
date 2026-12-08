@@ -832,6 +832,8 @@ Using `S3 Method Dispatch` to call the `plot.ROC_curves.rocCurvesDat()` function
 #' - `Multiclass Classifier`;
 #' - `Binary Classifier`.
 #' @param alg_name Name of the algorithm used for the model training.
+#' @param roc_curves Pre-calculated ROC Curves data.
+#' @param plot.logging_off Disable logging while executing.
 #' @returns An object of the `rocCurvesDat` class representing the `ROC Curves` data.
 plot.ROC_curves.default <- function(targets,
                                     predicted_probabilities,
@@ -840,6 +842,7 @@ plot.ROC_curves.default <- function(targets,
                                     model_type = "Multiclass Classifier",
                                     alg_name = NULL,
                                     plot.logging_off = FALSE) {
+  
   plot_title <- build.plot_title(title,
                                  plot_name,
                                  model_type,
@@ -848,10 +851,11 @@ plot.ROC_curves.default <- function(targets,
   if(!plot.logging_off) {
     put_log("Function `plot.ROC_curves.default`:
 Calculating a ROC curve for each class of the Multiclass Classifier (MCC)...")
-    roc_curves <- calc.roc_curves(targets,
-                                  predicted_probabilities,
-                                  Y.Labels)
   }
+  
+  roc_curves <- calc.roc_curves(targets,
+                                predicted_probabilities,
+                                Y.Labels)
   
   roc_curves.dat <- structure(list(roc_curves = roc_curves,
                                    plot.logging_off = plot.logging_off,
