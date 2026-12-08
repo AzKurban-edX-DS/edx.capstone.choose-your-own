@@ -768,25 +768,6 @@ tblResults.rf_mcc <- readRDS(tblResults.rf.backup)
 tblResults.kable(tblResults.rf_mcc)
 ```
 
-::: {.noteblock data-latex=""}
-In the *code snippets* above, the following custom helper functions defined in the [Results Tibble](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L5-L130) section of the [common-helper.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R) script are used:
-
-- [tblResults.AddRow](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L19)
-- [tblResults.kable](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L82)
-
-:::
-
-Finally, the following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L255) caches the *result table* on the local disk:
-```{r rf_mcc@eval@result_table$cache, eval=FALSE}
-put_log("Saving Results Table for `RF MCC` Model...")
-saveRDS(tblResults.rf,
-        file = tblResults.rf.backup)
-```
-```{r rf_mcc@eval@result_table$cached, echo=FALSE}
-put_log("The Results Table for `RF MCC` Model has been saved to the following file:
-%1", tblResults.rf.backup)
-```
-
 \newpage
 
 ##### Visualization of the Results
