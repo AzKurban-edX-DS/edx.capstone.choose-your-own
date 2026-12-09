@@ -747,12 +747,12 @@ put_log("The Results Table for `kNN+PCA MCC` Model has been loading from the fol
 %1", tblResults.knn_pca.backup)
 
 tblResults.rf <- tblResults.knn_pca |>
-  (*@\href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L19}{tblResults.AddRow}@*)(
+  (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L19}{tblResults.AddRow}@*)(
     method = "RF",
     acc_value = fit_rf.final$test$accuracy,
     comment = "Fine-tuned using Random Forest (RF) MCC.")
 
-(*@\href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L82}{tblResults.kable}@*)(tblResults.rf)
+(*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L82}{tblResults.kable}@*)(tblResults.rf)
 
 put_log("Saving Results Table for `RF MCC` Model...")
 saveRDS(tblResults.rf,
@@ -783,7 +783,7 @@ The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.cho
 #' for the visualization helper functions being called in the following script 
 #' about to launch:
 plots.args <- 
-  (*@\href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L625}{\texttt{init.plots\_args}}@*)(
+  (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L625}{init.plots_args}@*)(
     targets = fit_rf.final$test$targets,
     predicted.probabilities = fit_rf.final$test$votes,
     predicted.values = fit_rf.final$test$predicted,
@@ -810,9 +810,9 @@ pca.export_img.full_path <- file.path(data.models.rf.plots.dat.dir,
 
 
 stopifnot(file.exists(rf_tuned.eval.plots_dat.file))
-plots_dat <- readRDS(rf_tuned.eval.plots_dat.file)
-plots.args$ROC$plot.logging_off <- TRUE
-plots.args <- plots_dat
+plots.dat <- readRDS(rf_tuned.eval.plots_dat.file)
+plots.dat$ROC$plot.logging_off <- TRUE
+plots.args <- plots.dat
 ```
 
 Below are the visual presentations of the *RF MCC final model evaluation results* produced by the helper script [model-visualization.shared.R](appndx_b.model_visual.shared).

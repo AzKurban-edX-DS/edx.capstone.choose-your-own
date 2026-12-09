@@ -1,15 +1,26 @@
-\usepackage{xcolor}
-\usepackage{hyperref}
 \usepackage{listings}
 
-% Configure listings to evaluate LaTeX inside (*@ ... @*)
 \lstset{
-  basicstyle=\ttfamily\small,
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{gray!10},
+  frame=single,
+  framerule=0pt,
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  aboveskip=8pt,
+  belowskip=8pt,
   breaklines=true,
+  breakatwhitespace=true,
+  breakindent=15pt,
   columns=fullflexible,
   keepspaces=true,
+  showstringspaces=false,
   commentstyle=\color{gray},
   keywordstyle=\color{blue},
   stringstyle=\color{teal},
   escapeinside={(*@}{@*)}
+}
+
+\NewDocumentCommand{\hlnk}{v v}{%
+  \href{#1}{\texttt{#2}}%
 }

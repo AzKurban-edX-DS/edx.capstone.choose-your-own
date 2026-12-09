@@ -4,11 +4,50 @@ output:
   pdf_document:
     latex_engine: xelatex
 header-includes:
-  - |
+  - \newcommand{\codelink}[2]{\href{\detokenize{#1}}{\texttt{\detokenize{#2}}}}
     \usepackage{tcolorbox}
     \usepackage{xcolor}
+  - \usepackage{listings}
+  - \newcommand{\codelink0}[2]{\href{#1}{\texttt{\detokenize{#2}}}}
+
     \tcbuselibrary{skins}
-    
+  - |
+    \newcommand{\codelink}{%
+      \begingroup
+      \catcode`\#=12
+      \catcode`\_=12
+      \codelinkaux
+    }
+    \newcommand{\codelinkaux}[2]{%
+      \href{#1}{\texttt{#2}}%
+      \endgroup
+    }  
+ 
+  - |
+    \lstset{
+      basicstyle=\ttfamily\footnotesize,
+      backgroundcolor=\color{gray!10},
+      frame=single,
+      framerule=0pt,
+      xleftmargin=6pt,
+      xrightmargin=6pt,
+      aboveskip=8pt,
+      belowskip=8pt,
+      breaklines=true,
+      breakatwhitespace=true,
+      breakindent=15pt,
+      columns=fullflexible,
+      keepspaces=true,
+      showstringspaces=false,
+      commentstyle=\color{gray},
+      keywordstyle=\color{blue},
+      stringstyle=\color{teal},
+      escapeinside={(*@}{@*)}          
+    }    
+
+ 
+   
+  - |
     % 1. Environment with a thick colored left accent bar
     \newtcolorbox{accentquote}{
       enhanced,
@@ -42,9 +81,30 @@ header-includes:
 ---
 
 
-```{r}
-(*@\href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L625}{init.plots_args}@*)
+```{r, eval=FALSE}
+
+  (*@\codelink{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L625}{init.plots_args}@*)
+
+
+(*@\href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L625}{init.plots_args}
+  @*)
   
+    
+    plots.args <- 
+  (*@\codelink{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L625}{init.plots_args}@*)(
+    targets = knn_pca.eval.results$targets,
+    predicted.probabilities = knn_pca.eval.results$predicted.probs,
+    predicted.values = knn_pca.eval.results$predicted,
+    model_type = "MCC",
+    alg_name = "kNN+PCA",
+    pca.plot_title = "Per-Class Accuracy for the kNN+PCA MCC Model",
+    pca.export_img.file_name = "knn+pca-mcc.best.eval.pca.png",
+    pca.export_img.dir = knn_pca.data.plots.dat.dir,
+    plots_dat.file = knn_pca.eval.plots_dat.file,
+    cm.export.img_file = knn_pca.eval.conf.mx.img_file,
+    cm.print.image = T
+    )
+
   
   
 ```
