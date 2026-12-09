@@ -72,15 +72,8 @@
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \usepackage[backend=biber,natbib=true,style=numeric,backref=true,sorting=none]{biblatex}
 \addbibresource{ref.bib}
-\usepackage{awesomebox}
-\usepackage{hyperref}
-\usepackage{amsmath}
-\hypersetup{backref, pdfpagemode=Normal, colorlinks=true, implicit=false}
-\usepackage{tcolorbox}
-\usepackage{xcolor}
 \usepackage{listings}
-\newcommand{\myquote}[1]{\textcolor{darkgray}{\textit{``#1''}}}
-\tcbuselibrary{skins}
+
 \lstset{
   basicstyle=\ttfamily\footnotesize,
   backgroundcolor=\color{gray!10},
@@ -99,9 +92,21 @@
   commentstyle=\color{gray},
   keywordstyle=\color{blue},
   stringstyle=\color{teal},
-  escapeinside={(*@}{@*)}          
-}    
+  escapeinside={(*@}{@*)}
+}
 
+\NewDocumentCommand{\hlnk}{v v}{%
+  \href{#1}{\texttt{#2}}%
+}
+\usepackage{awesomebox}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\hypersetup{backref, pdfpagemode=Normal, colorlinks=true, implicit=false}
+\usepackage{tcolorbox}
+\usepackage{xcolor}
+\newcommand{\myquote}[1]{\textcolor{darkgray}{\textit{``#1''}}}
+\newcommand{\codelabel}[1]{\texttt{\detokenize{#1}}}
+\tcbuselibrary{skins}
 % 1. Environment with a thick colored left accent bar
 \newtcolorbox{accentquote}{
   enhanced,
@@ -159,7 +164,7 @@
 \makeatother
 \subtitle{edX HarvardX: PH125.9x - Data Science: Capstone}
 \author{Azamat Kurbanaev}
-\date{2026-12-08}
+\date{2026-12-09}
 
 \begin{document}
 \maketitle
@@ -3275,7 +3280,7 @@ This is done with the following \href{https://github.com/AzKurban-edX-DS/edx.cap
 #' for the visualization helper functions being called in the following script 
 #' about to launch:
 plots.args <- 
-  (*@\href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L625}{\texttt{init.plots\_args}}@*)(
+  (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L625}{init.plots_args}@*)(
     targets = knn_pca.eval.results$targets,
     predicted.probabilities = knn_pca.eval.results$predicted.probs,
     predicted.values = knn_pca.eval.results$predicted,
@@ -3297,11 +3302,6 @@ plots.args <-
 \end{lstlisting}
 
 Below are the visual presentations of the \emph{kNN MCC final model evaluation results} produced by the helper script \href{appndx_b.model_visual.shared}{model-visualization.shared.R}.
-
-\begin{lstlisting}
-## Function `plot.ROC_curves.plotsDat`: Using `S3 Method Dispatch` to call the `plot.ROC_curves.rocCurvesDat()` function... 
-## Function `plot.ROC_curves.rocCurvesDat`: Plotting the ROC curves...
-\end{lstlisting}
 
 \pandocbounded{\includegraphics[keepaspectratio]{C:/git/edx/ds/capstone/edx.capstone.choose-your-own/reports/HW-Chars.Recognition.Site/index_files/figure-latex/knn_pca@visulalization$roc-1.pdf}}
 
@@ -4116,12 +4116,12 @@ put_log("The Results Table for `kNN+PCA MCC` Model has been loading from the fol
 %1", tblResults.knn_pca.backup)
 
 tblResults.rf <- tblResults.knn_pca |>
-  (*@\href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L19}{tblResults.AddRow}@*)(
+  (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L19}{tblResults.AddRow}@*)(
     method = "RF",
     acc_value = fit_rf.final$test$accuracy,
     comment = "Fine-tuned using Random Forest (RF) MCC.")
 
-(*@\href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L82}{tblResults.kable}@*)(tblResults.rf)
+(*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L82}{tblResults.kable}@*)(tblResults.rf)
 
 put_log("Saving Results Table for `RF MCC` Model...")
 saveRDS(tblResults.rf,
@@ -4140,33 +4140,6 @@ RF & 0.8855923 & 0.1144077 & Fine-tuned using Random Forest (RF) MCC.\\
 \bottomrule
 \end{tabular}
 
-\begin{noteblock}
-
-In the \emph{code snippets} above, the following custom helper functions defined in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R\#L5-L130}{Results Tibble} section of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R}{common-helper.R} script are used:
-
-\begin{itemize}
-\tightlist
-\item
-  \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R\#L19}{tblResults.AddRow}
-\item
-  \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R\#L82}{tblResults.kable}
-\end{itemize}
-
-\end{noteblock}
-
-Finally, the following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L255}{code snippet} caches the \emph{result table} on the local disk:
-
-\begin{lstlisting}[language=R]
-put_log("Saving Results Table for `RF MCC` Model...")
-saveRDS(tblResults.rf,
-        file = tblResults.rf.backup)
-\end{lstlisting}
-
-\begin{lstlisting}
-## The Results Table for `RF MCC` Model has been saved to the following file:
-## data/models/rf-mcc/tblResults.rf.backup.rds
-\end{lstlisting}
-
 \newpage
 
 \paragraph{Visualization of the Results}\label{visualization-of-the-results-1}
@@ -4182,7 +4155,7 @@ The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-
 #' for the visualization helper functions being called in the following script 
 #' about to launch:
 plots.args <- 
-  (*@\href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L625}{\texttt{init.plots\_args}}@*)(
+  (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L625}{init.plots_args}@*)(
     targets = fit_rf.final$test$targets,
     predicted.probabilities = fit_rf.final$test$votes,
     predicted.values = fit_rf.final$test$predicted,
@@ -4204,11 +4177,6 @@ plots.args <-
 \end{lstlisting}
 
 Below are the visual presentations of the \emph{RF MCC final model evaluation results} produced by the helper script \href{appndx_b.model_visual.shared}{model-visualization.shared.R}.
-
-\begin{lstlisting}
-## Function `plot.ROC_curves.plotsDat`: Using `S3 Method Dispatch` to call the `plot.ROC_curves.rocCurvesDat()` function... 
-## Function `plot.ROC_curves.rocCurvesDat`: Plotting the ROC curves...
-\end{lstlisting}
 
 \pandocbounded{\includegraphics[keepaspectratio]{C:/git/edx/ds/capstone/edx.capstone.choose-your-own/reports/HW-Chars.Recognition.Site/index_files/figure-latex/rf_mcc@visulalization$roc-1.pdf}}
 

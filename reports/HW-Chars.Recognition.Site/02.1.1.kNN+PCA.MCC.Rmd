@@ -494,7 +494,7 @@ This is done with the following [code snippet](https://github.com/AzKurban-edX-D
 #' for the visualization helper functions being called in the following script 
 #' about to launch:
 plots.args <- 
-  (*@\href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L625}{\texttt{init.plots\_args}}@*)(
+  (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L625}{init.plots_args}@*)(
     targets = knn_pca.eval.results$targets,
     predicted.probabilities = knn_pca.eval.results$predicted.probs,
     predicted.values = knn_pca.eval.results$predicted,
@@ -520,9 +520,9 @@ pca.export_img.full_path <- file.path(knn_pca.data.plots.dat.dir,
                                       pca.export_img.file_name)
 
 stopifnot(file.exists(knn_pca.eval.plots_dat.file))
-plots_dat <- readRDS(knn_pca.eval.plots_dat.file)
-plots.args$ROC$plot.logging_off <- TRUE
-plots.args <- plots_dat
+plots.dat <- readRDS(knn_pca.eval.plots_dat.file)
+plots.dat$ROC$plot.logging_off <- TRUE
+plots.args <- plots.dat
 ```
 
 Below are the visual presentations of the *kNN MCC final model evaluation results* produced by the helper script [model-visualization.shared.R](appndx_b.model_visual.shared).

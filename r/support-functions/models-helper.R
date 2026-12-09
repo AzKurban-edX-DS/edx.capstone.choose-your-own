@@ -684,13 +684,13 @@ init.plots_args.default <- function(targets,
   if(!is.null(plots_dat.file) && file.exists(plots_dat.file)) {
     put_log("Function `init.plots_args.default`:
 Loading the model-related plots input data object from the backup file...")
-    plots_dat <- readRDS(plots_dat.file)
+    plots.dat <- readRDS(plots_dat.file)
     
     put_log("Function `init.plots_args.default`:
 The model-related plots input data object has been loaded from the following file:
 %1", plots_dat.file)
     
-    return(plots_dat)
+    return(plots.dat)
   } else {
     create.plot_args(targets = targets,
                      predicted.probabilities = predicted.probabilities,
