@@ -126,18 +126,67 @@ knitr::opts_chunk$set(fig.path = fig_dir)
 # Save the default output hook
 default_output_hook <- knitr::knit_hooks$get("output")
 
-# Override the output hook to check for a custom 'output.size' chunk option
-knitr::knit_hooks$set(output = function(x, options) {
-  # First, let knitr format the output normally (adds ``` fences)
-  out <- default_output_hook(x, options)
+local({
+  hook_output_default <- knitr::knit_hooks$get("output")
   
-  # If output.size is specified on the chunk, wrap the output block in LaTeX size commands
-  if (!is.null(options$output.size)) {
-    paste0("\n\\", options$output.size, "\n", out, "\n\\normalsize\n")
-  } else {
-    out
-  }
+  knitr::knit_hooks$set(output = function(x, options) {
+    # 1. Pass through as-is outputs (kable tables, results="asis", raw LaTeX environments)
+    if (identical(options$results, "asis") ||
+        grepl("^\\s*\\\\begin\\{(table|tabular|longtable|threeparttable)", x)) {
+      return(hook_output_default(x, options))
+    }
+    
+    # 2. Render standard console output using the custom 'routput' listings style
+    x <- sub("\n$", "", x)
+    
+    size_cmd <- if (!is.null(options$output.size)) {
+      paste0("\\", options$output.size)
+    } else {
+      "\\scriptsize"
+    }
+    
+    paste0(
+      "\n\\begin{lstlisting}[style=routput, basicstyle=\\ttfamily",
+      size_cmd,
+      "\\color{darkgray}]\n",
+      x,
+      "\n\\end{lstlisting}\n"
+    )
+  })
 })
+
+# Override the output hook to check for a custom 'output.size' chunk option
+# knitr::knit_hooks$set(output = function(x, options) {
+#   # Expand any escaped \n sequences if needed, and strip trailing newline
+#   x <- sub("\n$", "", x)
+#   
+#   # Map chunk option output.size (e.g., "scriptsize", "tiny", "footnotesize", "small")
+#   size_cmd <- if (!is.null(options$output.size)) {
+#     paste0("\\", options$output.size)
+#   } else {
+#     "\\scriptsize"
+#   }
+#   
+#   paste0(
+#     "\n\\begin{lstlisting}[style=routput, basicstyle=\\ttfamily",
+#     size_cmd,
+#     "\\color{darkgray}]\n",
+#     x,
+#     "\n\\end{lstlisting}\n"
+#   )
+# })
+
+# knitr::knit_hooks$set(output = function(x, options) {
+#   # First, let knitr format the output normally (adds ``` fences)
+#   out <- default_output_hook(x, options)
+#   
+#   # If output.size is specified on the chunk, wrap the output block in LaTeX size commands
+#   if (!is.null(options$output.size)) {
+#     paste0("\n\\", options$output.size, "\n", out, "\n\\normalsize\n")
+#   } else {
+#     out
+#   }
+# })
 
 # def.chunk.hook  <- knitr::knit_hooks$get("chunk")
 # knitr::knit_hooks$set(chunk = function(x, options) {

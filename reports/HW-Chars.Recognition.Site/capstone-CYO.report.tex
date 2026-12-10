@@ -74,6 +74,18 @@
 \addbibresource{ref.bib}
 \usepackage{listings}
 
+\lstdefinelanguage{R}{
+  keywords={if,else,repeat,while,function,for,in,next,break,
+            TRUE,FALSE,NULL,Inf,NaN,NA,NA_integer_,NA_real_,NA_complex_,NA_character_,
+            return,library,require,source},
+  otherkeywords={},
+  alsoletter={._},
+  sensitive=true,
+  morecomment=[l]{\#},
+  morestring=[b]",
+  morestring=[b]'
+}
+
 \lstset{
   basicstyle=\ttfamily\footnotesize,
   backgroundcolor=\color{gray!10},
@@ -89,10 +101,29 @@
   columns=fullflexible,
   keepspaces=true,
   showstringspaces=false,
+  alsoletter={._},
   commentstyle=\color{gray},
   keywordstyle=\color{blue},
   stringstyle=\color{teal},
   escapeinside={(*@}{@*)}
+}
+
+\lstdefinestyle{routput}{
+  language={},
+  basicstyle=\ttfamily\scriptsize\color{darkgray},
+  backgroundcolor=\color{gray!3},
+  frame=leftline,
+  framerule=1pt,
+  rulecolor=\color{gray!35},
+  xleftmargin=8pt,
+  xrightmargin=6pt,
+  aboveskip=4pt,
+  belowskip=8pt,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false
 }
 
 \NewDocumentCommand{\hlnk}{v v}{%
@@ -164,7 +195,7 @@
 \makeatother
 \subtitle{edX HarvardX: PH125.9x - Data Science: Capstone}
 \author{Azamat Kurbanaev}
-\date{2026-12-09}
+\date{2026-12-10}
 
 \begin{document}
 \maketitle
@@ -570,17 +601,11 @@ The \hyperref[the-most-confusing-characters-for-recognition]{The Most Confusing 
 
 The project uses the \href{https://www.kaggle.com/datasets/vaibhao/handwritten-characters}{HandWritten\_Character Dataset} downloaded from \href{https://www.kaggle.com}{Kaggle}.As mentioned in the section \hyperref[downloading-preprocessing-input-datasets]{Downloading \& Preprocessing Input Datasets} above, the dedicated script \hyperref[appndx_b.ds.kaggle.download]{ds.kaggle.download.R} (described below in \hyperref[appndx_b]{Appendix B}) is used for that purpose. The result of its execution is a folder structure (identical to one shown on the dataset's webpage) containing the raw image data, as shown below:
 
-\small
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\small\color{darkgray}]
 ## *** Dataset Raw Data Local Directory Structure ***
 \end{lstlisting}
 
-\normalsize
-
-\small
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\small\color{darkgray}]
 ## data/raw/Vaibs.HW-Chars
 ## +-- Train
 ## |   +-- #
@@ -664,8 +689,6 @@ The project uses the \href{https://www.kaggle.com/datasets/vaibhao/handwritten-c
 ##     \-- Z
 \end{lstlisting}
 
-\normalsize
-
 \newpage
 
 \subsection{Preprocessing Raw Image Data}\label{preprocessing-raw-image-data}
@@ -706,7 +729,7 @@ First, the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own
 
 Execution of this section yields the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/raw-img.dat2std_bin.R\#L70}{following result}:
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The geometry for standardizing images to a uniform size, 
 ## based on the smallest existing image in the Training Set, is as follows: 
 ## 28x28!
@@ -722,13 +745,9 @@ We can use the following code snippet to prepare a few sample images, both 28x28
 print(paste("Kaggle Dataset Root Directory:", img.train_root.dir))
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## [1] "Kaggle Dataset Root Directory: data/raw/Vaibs.HW-Chars/Train"
 \end{lstlisting}
-
-\normalsize
 
 \begin{lstlisting}[language=R]
 chr_set <- c('#', '$', '&', '@', 
@@ -760,14 +779,10 @@ img.dat <- data.frame(file = img.files,
 print(img.dat$annotation)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ##  [1] "#: 28x28px" "$: 28x28px" "&: 28x28px" "@: 28x28px" "1: 32x32px" "L: 32x32px" "I: 32x32px" "J: 32x32px" "6: 32x32px"
 ## [10] "B: 32x32px" "D: 32x32px" "5: 32x32px" "9: 32x32px" "G: 32x32px" "Q: 32x32px" "S: 32x32px"
 \end{lstlisting}
-
-\normalsize
 
 Figure \ref{fig:intro-ds-overview-img-diff-size-sample} below shows what these images look like.
 
@@ -831,14 +846,10 @@ The \emph{label list} is as follows:
 print(train.img.std_bin.ls.nested$label.list)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ##  [1] # $ & @ 0 1 2 3 4 5 6 7 8 9 A B C D E F G H I J K L M N P Q R S T U V W X Y Z
 ## Levels: # $ & @ 0 1 2 3 4 5 6 7 8 9 A B C D E F G H I J K L M N P Q R S T U V W X Y Z
 \end{lstlisting}
-
-\normalsize
 
 \protect\phantomsection\label{ds_overview.train.img.std_bin.ls.nested.structure}
 And the \emph{nested list} of preprocessed character image data of the \emph{Training Set} has the following structure:
@@ -847,9 +858,7 @@ And the \emph{nested list} of preprocessed character image data of the \emph{Tra
 str(train.img.std_bin.ls.nested, list.len = 39, max.level = 3)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## List of 2
 ##  $ label.list: Factor w/ 39 levels "#","$","&","@",..: 1 2 3 4 5 6 7 8 9 10 ...
 ##  $ img.list  :List of 39
@@ -972,8 +981,6 @@ str(train.img.std_bin.ls.nested, list.len = 39, max.level = 3)
 ##   .. ..$ fpath.list: chr [1:4866] "data/raw/Vaibs.HW-Chars/Train/Z/1.jpg" "data/raw/Vaibs.HW-Chars/Train/Z/10.jpg" "data/raw/Vaibs.HW-Chars/Train/Z/100.jpg" "data/raw/Vaibs.HW-Chars/Train/Z/1000.jpg" ...
 \end{lstlisting}
 
-\normalsize
-
 \newpage
 
 The \emph{nested list} of the preprocessed \emph{Validation Set} data (created by the same script and used for the \emph{Final Test} of the \emph{best model} developed in \emph{this Project}) has the following structure:
@@ -982,9 +989,7 @@ The \emph{nested list} of the preprocessed \emph{Validation Set} data (created b
 str(ft.img.std_bin.ls.nested, list.len = 39, max.level = 3)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## List of 2
 ##  $ label.list: Factor w/ 39 levels "#","$","&","@",..: 1 2 3 4 5 6 7 8 9 10 ...
 ##  $ img.list  :List of 39
@@ -1107,8 +1112,6 @@ str(ft.img.std_bin.ls.nested, list.len = 39, max.level = 3)
 ##   .. ..$ fpath.list: chr [1:181] "data/raw/Vaibs.HW-Chars/Validation/Z/0.jpg" "data/raw/Vaibs.HW-Chars/Validation/Z/1.jpg" "data/raw/Vaibs.HW-Chars/Validation/Z/10.jpg" "data/raw/Vaibs.HW-Chars/Validation/Z/100.jpg" ...
 \end{lstlisting}
 
-\normalsize
-
 \newpage
 
 We can immediately observe that both the \emph{Training Set} and \emph{Validation Set} data are considerably imbalanced. Since we are going to use the \emph{accuracy metric} to evaluate our models during the \emph{training stage}, we will need to balance our \emph{training set}.
@@ -1128,7 +1131,7 @@ Now, after the first step of raw image data preprocessing, all image data should
 shape(train.img.std_bin.ls.nested$img.list$`@`$img.list[[1]])
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## shape(28, 28)
 \end{lstlisting}
 
@@ -1140,7 +1143,7 @@ Let's check it out. For that purpose, we use a dedicated custom helper function 
 img.min_max.size <- calc.min_max.img_sizes(train.img.std_bin.ls.nested$img.list)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## Function `calc.min_max.img_sizes`:
 ## Structure of the Image Size Array:
 ## 'data.frame':    834032 obs. of  2 variables:
@@ -1152,7 +1155,7 @@ img.min_max.size <- calc.min_max.img_sizes(train.img.std_bin.ls.nested$img.list)
 print(img.min_max.size)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## # A tibble: 1 x 3
 ##   width min.height max.height
 ##   <int>      <int>      <int>
@@ -1167,7 +1170,7 @@ The same is true for the \emph{Validation Set}:
 img.min_max.size <- calc.min_max.img_sizes(ft.img.std_bin.ls.nested$img.list)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## Function `calc.min_max.img_sizes`:
 ## Structure of the Image Size Array:
 ## 'data.frame':    22524 obs. of  2 variables:
@@ -1179,7 +1182,7 @@ img.min_max.size <- calc.min_max.img_sizes(ft.img.std_bin.ls.nested$img.list)
 print(img.min_max.size)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## # A tibble: 1 x 3
 ##   width min.height max.height
 ##   <int>      <int>      <int>
@@ -1215,14 +1218,10 @@ img.dat <- data.frame(file = img.files,
 print(img.dat$annotation)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ##  [1] "#: 28x28px" "$: 28x28px" "&: 28x28px" "@: 28x28px" "1: 28x28px" "L: 28x28px" "I: 28x28px" "J: 28x28px" "6: 28x28px"
 ## [10] "B: 28x28px" "D: 28x28px" "5: 28x28px" "9: 28x28px" "G: 28x28px" "Q: 28x28px" "S: 28x28px"
 \end{lstlisting}
-
-\normalsize
 
 Now, we can see that all the sample images are the same size.
 
@@ -1247,9 +1246,7 @@ The structure of the result data object for the \emph{Training Set} is as follow
 str(train.img.std_bin.array.ls)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## List of 39
 ## $ #:List of 2
 ## $ img.array: logi [1:15600, 1:28, 1:28] FALSE FALSE FALSE FALSE FALSE FALSE ...
@@ -1288,13 +1285,9 @@ str(train.img.std_bin.array.ls)
 ## $ file.path: chr [1:65504] "data/raw/Vaibs.HW-Chars/Train/0/_1_0.jpg" "data/raw/Vaibs.HW-Chars/Train/0/_1_1.jpg" "data/raw/Vaibs.HW-Chars/Train/0/_1_10.jpg" "data/raw/Vaibs.HW-Chars/Train/0/_1_100.jpg" ...
 \end{lstlisting}
 
-\normalsize
-
 \newpage
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## $ 1:List of 2
 ## $ img.array: logi [1:43773, 1:28, 1:28] FALSE FALSE FALSE FALSE FALSE FALSE ...
 ##  ..- attr(*, "dimnames")=List of 3
@@ -1314,11 +1307,7 @@ str(train.img.std_bin.array.ls)
 ## 
 \end{lstlisting}
 
-\normalsize
-
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## $ 9:List of 2
 ## $ img.array: logi [1:38319, 1:28, 1:28] FALSE FALSE FALSE FALSE FALSE FALSE ...
 ##  ..- attr(*, "dimnames")=List of 3
@@ -1345,11 +1334,7 @@ str(train.img.std_bin.array.ls)
 ## 
 \end{lstlisting}
 
-\normalsize
-
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## $ Y:List of 2
 ## $ img.array: logi [1:6762, 1:28, 1:28] FALSE FALSE FALSE FALSE FALSE FALSE ...
 ##  ..- attr(*, "dimnames")=List of 3
@@ -1366,8 +1351,6 @@ str(train.img.std_bin.array.ls)
 ## $ file.path: chr [1:4866] "data/raw/Vaibs.HW-Chars/Train/Z/1.jpg" "data/raw/Vaibs.HW-Chars/Train/Z/10.jpg" "data/raw/Vaibs.HW-Chars/Train/Z/100.jpg" "data/raw/Vaibs.HW-Chars/Train/Z/1000.jpg" ...
 \end{lstlisting}
 
-\normalsize
-
 \newpage
 
 And the same structure for the \emph{Validation Set}:
@@ -1376,9 +1359,7 @@ And the same structure for the \emph{Validation Set}:
 str(final_test.img.std_bin.array.ls)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## List of 39
 ## $ #:List of 2
 ## $ img.array: logi [1:1300, 1:28, 1:28] FALSE FALSE FALSE FALSE FALSE FALSE ...
@@ -1392,11 +1373,7 @@ str(final_test.img.std_bin.array.ls)
 ## 
 \end{lstlisting}
 
-\normalsize
-
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## $ 0:List of 2
 ## $ img.array: logi [1:368, 1:28, 1:28] FALSE FALSE FALSE FALSE FALSE FALSE ...
 ##  ..- attr(*, "dimnames")=List of 3
@@ -1409,11 +1386,7 @@ str(final_test.img.std_bin.array.ls)
 ## 
 \end{lstlisting}
 
-\normalsize
-
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## $ 9:List of 2
 ## $ img.array: logi [1:1195, 1:28, 1:28] FALSE FALSE FALSE FALSE FALSE FALSE ...
 ##  ..- attr(*, "dimnames")=List of 3
@@ -1433,11 +1406,7 @@ str(final_test.img.std_bin.array.ls)
 ## 
 \end{lstlisting}
 
-\normalsize
-
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## $ Z:List of 2
 ## $ img.array: logi [1:181, 1:28, 1:28] FALSE FALSE FALSE FALSE FALSE FALSE ...
 ##  ..- attr(*, "dimnames")=List of 3
@@ -1446,8 +1415,6 @@ str(final_test.img.std_bin.array.ls)
 ##  .. ..$ : NULL
 ## $ file.path: chr [1:181] "data/raw/Vaibs.HW-Chars/Validation/Z/0.jpg" "data/raw/Vaibs.HW-Chars/Validation/Z/1.jpg" "data/raw/Vaibs.HW-Chars/Validation/Z/10.jpg" "data/raw/Vaibs.HW-Chars/Validation/Z/100.jpg" ...
 \end{lstlisting}
-
-\normalsize
 
 \newpage
 
@@ -1465,7 +1432,7 @@ Ultimately, as a result of the current stage of \emph{image data preprocessing},
 str(train.img.std_bin.array)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## List of 2
 ##  $ img_dat.array  : logi [1:834032, 1:28, 1:28] FALSE FALSE FALSE FALSE FALSE FALSE ...
 ##   ..- attr(*, "dimnames")=List of 3
@@ -1488,7 +1455,7 @@ str(train.img.std_bin.array)
 str(final_test.img.std_bin.array)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## List of 2
 ##  $ img_dat.array  : logi [1:22524, 1:28, 1:28] FALSE FALSE FALSE FALSE FALSE FALSE ...
 ##   ..- attr(*, "dimnames")=List of 3
@@ -1531,7 +1498,7 @@ This functionality is implemented in the \href{https://github.com/AzKurban-edX-D
 
 Since the result of the transformation is cached on the local disk, we can load the dataset from the backup file:
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The Flattened Training set was cached in the following file:
 ## data/dataset/train/ds.flatten.rds
 \end{lstlisting}
@@ -1549,7 +1516,7 @@ The \emph{Flattened Training Set} has the following structure:
 str(ds.train.flattened)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## List of 2
 ##  $ img.mx  : logi [1:834032, 1:784] FALSE FALSE FALSE FALSE FALSE FALSE ...
 ##   ..- attr(*, "dimnames")=List of 2
@@ -1591,7 +1558,7 @@ This script itself \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-
 The \emph{Default Split of the Flatten Dataset} is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/prepare-flattened-datasets.R\#L23-L51}{Splitting by Default (into 0.8/0.2 Train/Test Set)} section.
 As always, the result of the data processing is cached on the local disk, so we can later load the dataset from the backup file:
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The Default Flattened Split Set was cached in the following file:
 ## data/dataset/train/ds.flatten.20%test-split.rds
 \end{lstlisting}
@@ -1609,7 +1576,7 @@ The \emph{Default Flattened Split Set} has the following structure:
 str(ds.flattened.split)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## List of 2
 ##  $ train_set:List of 2
 ##   ..$ x.train: logi [1:132912, 1:784] FALSE FALSE FALSE FALSE FALSE FALSE ...
@@ -1651,9 +1618,7 @@ print(ds.group_by_class(ds.flattened.split$train_set$x.train),
       n = N.classes)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## # A tibble: 39 x 2
 ##    classID     n
 ##    <fct>   <int>
@@ -1698,8 +1663,6 @@ print(ds.group_by_class(ds.flattened.split$train_set$x.train),
 ## 39 Z        3408
 \end{lstlisting}
 
-\normalsize
-
 \newpage
 
 As well as for the \emph{test set}:
@@ -1709,9 +1672,7 @@ print(ds.group_by_class(ds.flattened.split$test_set$x.test),
       n = N.classes)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## # A tibble: 39 x 2
 ##    classID     n
 ##    <fct>   <int>
@@ -1756,8 +1717,6 @@ print(ds.group_by_class(ds.flattened.split$test_set$x.test),
 ## 39 Z         853
 \end{lstlisting}
 
-\normalsize
-
 \newpage
 
 The same is true for the \emph{0.1/0.9 Train/Test Set}. Let's verify this.
@@ -1767,7 +1726,7 @@ The \emph{Split of the Flattened Dataset} into \emph{0.1/0.9 Train/Test Set} is 
 
 As above, for the \emph{default splitting}, we can load the previously cached dataset from the backup file:
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The Flattened Split of the 0.1/0.9 Train/Test Set 
 ## was cached in the following file:
 ## data/dataset/train/ds.flatten-split(10%train-set).rds
@@ -1784,7 +1743,7 @@ The \emph{Flattened 0.1/0.9 Train/Test Set} has the following structure:
 str(ds_flattened.0.1split_list)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## List of 2
 ##  $ train_set:List of 2
 ##   ..$ x.train: logi [1:16614, 1:784] FALSE FALSE FALSE FALSE FALSE FALSE ...
@@ -1815,9 +1774,7 @@ print(ds.group_by_class(ds_flattened.0.1split_list$train_set$x.train),
       n = N.classes)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## # A tibble: 39 x 2
 ##    classID     n
 ##    <fct>   <int>
@@ -1862,8 +1819,6 @@ print(ds.group_by_class(ds_flattened.0.1split_list$train_set$x.train),
 ## 39 Z         426
 \end{lstlisting}
 
-\normalsize
-
 \newpage
 
 And for the \emph{test set}, we have:
@@ -1873,9 +1828,7 @@ print(ds.group_by_class(ds_flattened.0.1split_list$test_set$x.test),
       n = N.classes)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## # A tibble: 39 x 2
 ##    classID     n
 ##    <fct>   <int>
@@ -1920,8 +1873,6 @@ print(ds.group_by_class(ds_flattened.0.1split_list$test_set$x.test),
 ## 39 Z        3835
 \end{lstlisting}
 
-\normalsize
-
 \newpage
 
 \subparagraph{Normalized Training Set Splits}\label{normalized-training-set-splits}
@@ -1947,7 +1898,7 @@ All of the \emph{split datasets} listed above in this section are created by the
 
 Again, the result of the data processing is cached on the local disk, so we can later load the dataset from the backup file:
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The Default Split Set was cached in the following file:
 ## data/dataset/train/ds.split.train_0.8.backup.rds
 \end{lstlisting}
@@ -1965,7 +1916,7 @@ The \emph{Default Split Set} has the following structure:
 str(ds_norm.split)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## List of 2
 ##  $ train_set:List of 2
 ##   ..$ x.train: logi [1:132912, 1:28, 1:28] FALSE FALSE FALSE FALSE FALSE FALSE ...
@@ -1994,9 +1945,7 @@ print(ds.group_by_class(ds_norm.split$train_set$x.train),
       n = N.classes)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## # A tibble: 39 x 2
 ##    classID     n
 ##    <fct>   <int>
@@ -2041,8 +1990,6 @@ print(ds.group_by_class(ds_norm.split$train_set$x.train),
 ## 39 Z        3408
 \end{lstlisting}
 
-\normalsize
-
 \newpage
 
 And for the \emph{test set}, we have:
@@ -2052,9 +1999,7 @@ print(ds.group_by_class(ds_norm.split$test_set$x.test),
       n = N.classes)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## # A tibble: 39 x 2
 ##    classID     n
 ##    <fct>   <int>
@@ -2099,13 +2044,11 @@ print(ds.group_by_class(ds_norm.split$test_set$x.test),
 ## 39 Z         853
 \end{lstlisting}
 
-\normalsize
-
 \newpage
 
 The same is true for the \emph{0.1/0.9 Train/Test Split Set}:
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The 0.1/0.9 *Train/Test* split set 
 ## was cached in the following file:
 ## data/dataset/train/ds.split.train_0.1.backup.rds
@@ -2122,7 +2065,7 @@ The \emph{0.1/0.9 Train/Test Split Set} has the following structure:
 str(ds_norm.split0.1)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## List of 2
 ##  $ train_set:List of 2
 ##   ..$ x.train: logi [1:16614, 1:28, 1:28] FALSE FALSE FALSE FALSE FALSE FALSE ...
@@ -2151,9 +2094,7 @@ print(ds.group_by_class(ds_norm.split0.1$train_set$x.train),
       n = N.classes)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## # A tibble: 39 x 2
 ##    classID     n
 ##    <fct>   <int>
@@ -2198,8 +2139,6 @@ print(ds.group_by_class(ds_norm.split0.1$train_set$x.train),
 ## 39 Z         426
 \end{lstlisting}
 
-\normalsize
-
 \newpage
 
 And for the \emph{test set}, we have:
@@ -2209,9 +2148,7 @@ print(ds.group_by_class(ds_norm.split0.1$test_set$x.test),
       n = N.classes)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## # A tibble: 39 x 2
 ##    classID     n
 ##    <fct>   <int>
@@ -2256,8 +2193,6 @@ print(ds.group_by_class(ds_norm.split0.1$test_set$x.test),
 ## 39 Z        3835
 \end{lstlisting}
 
-\normalsize
-
 \newpage
 
 \subparagraph{\texorpdfstring{Imbalanced Split Dataset for Retraining the \emph{Best Final Model}}{Imbalanced Split Dataset for Retraining the Best Final Model}}\label{imbalanced-split-dataset-for-retraining-the-best-final-model}
@@ -2268,7 +2203,7 @@ This split is implemented in the section {[}Splitting by Default Without Balanci
 
 As before, we can load our \emph{Default Imbalanced Split Sets} from the cache file:
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The Default Imbalanced Split Set was cached in the following file:
 ## data/dataset/train/ds.imbalanced.final-retraining.backup.rds
 \end{lstlisting}
@@ -2284,7 +2219,7 @@ The \emph{Default Split Set} has the following structure:
 str(ds_norm.imbalanced_split)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## List of 2
 ##  $ train_set:List of 2
 ##   ..$ x.train: logi [1:667211, 1:28, 1:28] FALSE FALSE FALSE FALSE FALSE FALSE ...
@@ -2313,9 +2248,7 @@ print(ds.group_by_class(ds_norm.imbalanced_split$train_set$x.train),
       n = N.classes)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## # A tibble: 39 x 2
 ##    classID     n
 ##    <fct>   <int>
@@ -2360,8 +2293,6 @@ print(ds.group_by_class(ds_norm.imbalanced_split$train_set$x.train),
 ## 39 Z        3892
 \end{lstlisting}
 
-\normalsize
-
 \newpage
 
 And for the \emph{test set}:
@@ -2371,9 +2302,7 @@ print(ds.group_by_class(ds_norm.imbalanced_split$test_set$x.test),
       n = N.classes)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## # A tibble: 39 x 2
 ##    classID     n
 ##    <fct>   <int>
@@ -2418,8 +2347,6 @@ print(ds.group_by_class(ds_norm.imbalanced_split$test_set$x.test),
 ## 39 Z         974
 \end{lstlisting}
 
-\normalsize
-
 \newpage
 
 \subsubsection{Validation Dataset for the Final Test}\label{validation-dataset-for-the-final-test}
@@ -2437,9 +2364,7 @@ print(ds.group_by_class(final_test.img.std_bin.array$img_dat.array),
       n = N.classes)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## # A tibble: 39 x 2
 ##    classID     n
 ##    <fct>   <int>
@@ -2483,8 +2408,6 @@ print(ds.group_by_class(final_test.img.std_bin.array$img_dat.array),
 ## 38 Y         189
 ## 39 Z         181
 \end{lstlisting}
-
-\normalsize
 
 \chapter{Methods and Analysis}\label{chapter_MA}
 
@@ -2540,20 +2463,14 @@ stopifnot(file.exists(ds.flatten.0.1split.file))
 ds <- load_datasets(ds.flatten.0.1split.file)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## Function `load_datasets`: Loading dataset from the backup file... 
 ## Function `load_datasets`:
 ## The dataset has been loaded from the following backup file:
 ## data/dataset/train/ds.flatten-split(10%train-set).rds
 \end{lstlisting}
 
-\normalsize
-
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## The Split Flattened Dataset has the follwoing structure:
 ## List of 2
 ##  $ train:List of 2
@@ -2581,15 +2498,11 @@ ds <- load_datasets(ds.flatten.0.1split.file)
 ##   .. .. ..$ n      : int [1:39] 3835 3835 3835 3835 3835 3835 3835 3835 3835 3835 ...
 \end{lstlisting}
 
-\normalsize
-
 \begin{lstlisting}[language=R]
 x_train <- ds$train$x
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## The Train set is balanced with respect to the set of classes:
 ## # A tibble: 39 x 2
 ##    classID     n
@@ -2635,21 +2548,15 @@ x_train <- ds$train$x
 ## 39 Z         426
 \end{lstlisting}
 
-\normalsize
-
 \begin{lstlisting}[language=R]
 y_train <- ds$train$class_groups$classID
 rm(ds)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## The `y_train` object data structure (contains the set of Target Labels):
 ## Factor w/ 39 levels "#","$","&","@",..: 39 32 16 32 22 12 32 10 26 35 ...
 \end{lstlisting}
-
-\normalsize
 
 Finally, the code snippet below verifies the \emph{Train Set} consistency:
 
@@ -2669,7 +2576,7 @@ k.values <- seq_len(8)
 print(k.values)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## [1] 1 2 3 4 5 6 7 8
 \end{lstlisting}
 
@@ -2710,15 +2617,13 @@ saveRDS(k1_8nn_pca.model,
         file = k1_8nn_pca.model.backup.path)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The Model `kNN+PCA` pre-trained on the 10% size Training Set 
 ## for *k* values ranged from 1 to 8 has been backed up in the following file:
 ## `data/models/knn+pca-mcc/k1-8nn+pca(0.1train-set).rds`
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## The pre-trained `kNN+PCA MCC` Model tuned result:
 ## k-Nearest Neighbors 
 ## 
@@ -2745,8 +2650,6 @@ saveRDS(k1_8nn_pca.model,
 ## The final value used for the model was k = 5.
 \end{lstlisting}
 
-\normalsize
-
 The \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/1.knn\%2Bpca.build\%26tune.R\#L186-L199}{code snippet} below visualizes the \emph{pre-trained model} tuning results and figures out the best \(k\) value:
 
 \begin{lstlisting}[language=R]
@@ -2767,7 +2670,7 @@ k1_8nn_pca.max_accuracy <- k1_8nn_pca.model$results$Accuracy[acc.max.idx]
 k1_8nn.best <- k1_8nn_pca.model$results$k[acc.max.idx]
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The best result of tuning are as follows:
 ##   k  accuracy
 ## 1 5 0.7927614
@@ -2796,21 +2699,15 @@ stopifnot(file.exists(ds.flatten.split.file))
 ds <- load_datasets(ds.flatten.split.file)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## Function `load_datasets`: Loading dataset from the backup file... 
 ## Function `load_datasets`:
 ## The dataset has been loaded from the following backup file:
 ## data/dataset/train/ds.flatten.20%test-split.rds
 \end{lstlisting}
 
-\normalsize
-
 \protect\phantomsection\label{knn_pca.ds_struct}
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## The Default Flattened Train/Test Set has the follwoing structure:
 ## List of 2
 ##  $ train:List of 2
@@ -2838,15 +2735,11 @@ ds <- load_datasets(ds.flatten.split.file)
 ##   .. .. ..$ n      : int [1:39] 853 853 853 853 853 853 853 853 853 853 ...
 \end{lstlisting}
 
-\normalsize
-
 \begin{lstlisting}[language=R]
 x_train <- ds$train$x
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## The Train set is balanced with respect to the set of classes:
 ## # A tibble: 39 x 2
 ##    classID     n
@@ -2892,21 +2785,15 @@ x_train <- ds$train$x
 ## 39 Z        3408
 \end{lstlisting}
 
-\normalsize
-
 \begin{lstlisting}[language=R]
 y_train <- ds$train$class_groups$classID
 rm(ds)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## The `y_train` object data structure (contains the set of Target Labels):
 ## Factor w/ 39 levels "#","$","&","@",..: 16 18 30 32 19 8 6 35 39 7 ...
 \end{lstlisting}
-
-\normalsize
 
 Finally, the code snippet below verifies the \emph{Train Set} consistency:
 
@@ -2926,7 +2813,7 @@ stopifnot(file.exists(k1_8nn_pca.model.backup.path))
 k1_8nn_pca.model <- readRDS(k1_8nn_pca.model.backup.path)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The Model `kNN+PCA` pre-trained on the 10% size Training Set 
 ## for *k* values ranged from 1 to 8 has been loaded from the following file:
 ## `data/models/knn+pca-mcc/k1-8nn+pca(0.1train-set).rds`
@@ -2940,7 +2827,7 @@ k1_8nn_pca.max_accuracy <- k1_8nn_pca.model$results$Accuracy[acc.max.idx]
 k1_8nn.best <- k1_8nn_pca.model$results$k[acc.max.idx]
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The best `k` parameter value is as follows:
 ## `k1_8nn.best`: 5
 \end{lstlisting}
@@ -2985,7 +2872,7 @@ saveRDS(k_best.nn_pca.model,
 
 Finally, the \emph{stage of retraining the model with the best \(k\) parameter} concludes with the following results:
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## Summary of the final kNN+PCA MCC model 
 ## retrained with the best `k` parameter:
 ## k-Nearest Neighbors 
@@ -3005,7 +2892,7 @@ Finally, the \emph{stage of retraining the model with the best \(k\) parameter} 
 ## Tuning parameter 'k' was held constant at a value of 5
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The model `kNN+PCA MCC` retrained on the 80% size Training Set 
 ## with the best *k* parameter value has been cached in the following file:
 ## `data/models/knn+pca-mcc/k_best.nn+pca.rds`
@@ -3030,16 +2917,12 @@ stopifnot(file.exists(ds.flatten.split.file))
 ds <- load_datasets(ds.flatten.split.file)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## Function `load_datasets`: Loading dataset from the backup file... 
 ## Function `load_datasets`:
 ## The dataset has been loaded from the following backup file:
 ## data/dataset/train/ds.flatten.20%test-split.rds
 \end{lstlisting}
-
-\normalsize
 
 \begin{noteblock}
 The loaded dataset is the same as in the \hyperref[knn_pca.ds_struct]{previous step} because it comes from the same cache file.
@@ -3052,9 +2935,7 @@ The following line of code stores the \emph{Test Set} in the \passthrough{\lstin
 x_test <- ds$test$x
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## The Test set is balanced with respect to the set of classes:
 ## # A tibble: 39 x 2
 ##    classID     n
@@ -3100,21 +2981,15 @@ x_test <- ds$test$x
 ## 39 Z         853
 \end{lstlisting}
 
-\normalsize
-
 \begin{lstlisting}[language=R]
 y_test <- ds$test$class_groups$classID
 rm(ds)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## The `y_train` object data structure (contains the set of Target Labels):
 ## Factor w/ 39 levels "#","$","&","@",..: 16 18 30 32 19 8 6 35 39 7 ...
 \end{lstlisting}
-
-\normalsize
 
 Finally, the code snippet below verifies the \emph{Test Set} consistency:
 
@@ -3134,7 +3009,7 @@ stopifnot(file.exists(k_best.nn_pca.model.backup.path))
 k_best.nn_pca.model <- readRDS(k_best.nn_pca.model.backup.path)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The `kNN+PCA MCC` Model trained for the best `k` value 
 ## has been loaded from the following backup file:
 ## data/models/knn+pca-mcc/k_best.nn+pca.rds
@@ -3181,13 +3056,13 @@ saveRDS(knn_pca.eval.results,
         file = knn_pca.eval.results.backup)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The evaluation results of the final `kNN+PCA MCC` Model 
 ## has been saved to the following file:
 ## data/models/knn+pca-mcc/knn+pca.eval-results.rds
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## Accuracy of the predicted data for the `kNN+PCA MCC` Model 
 ## tuned by `k` parameter:
 ## 0.863227823368503
@@ -3205,7 +3080,7 @@ stopifnot(file.exists(knn_pca.eval.results.backup))
 knn_pca.eval.results <- readRDS(knn_pca.eval.results.backup)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The evaluation results of the final `kNN+PCA MCC` Model 
 ## has been loaded from the following file:
 ## data/models/knn+pca-mcc/knn+pca.eval-results.rds
@@ -3258,7 +3133,7 @@ saveRDS(tblResults.knn_pca,
         file = tblResults.knn_pca.backup)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The Results Table for `kNN+PCA MCC` Model has been saved to the following file:
 ## data/models/knn+pca-mcc/tblResults.knn_pca.backup.rds
 \end{lstlisting}
@@ -3295,7 +3170,7 @@ plots.args <-
     )
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The `plots.args` object of class `modelEvalResultPlotArgs` 
 ## has been created for use to generate a visual representation 
 ## of the DNNB MCC model evaluation results.
@@ -3343,7 +3218,7 @@ put_log("Loading the Light Flattened Train/Test Set from the backup file...")
 ds <- load_datasets(ds.flatten.0.1split.file)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The Light Flattened Train/Test Set has been loaded from the following file
 ## data/dataset/train/ds.flatten-split(10%train-set).rds
 \end{lstlisting}
@@ -3363,9 +3238,7 @@ Since the loaded dataset and the \emph{Training Set} it contains are already des
 x_test <- ds$test$x
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## The Test set is balanced with respect to the set of classes:
 ## # A tibble: 39 x 2
 ##    classID     n
@@ -3411,21 +3284,15 @@ x_test <- ds$test$x
 ## 39 Z        3835
 \end{lstlisting}
 
-\normalsize
-
 \begin{lstlisting}[language=R]
 y_test <- ds$test$class_groups$classID
 rm(ds)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## The `y_test` object data structure (contains the set of Target Labels):
 ## Factor w/ 39 levels "#","$","&","@",..: 32 28 27 14 4 1 30 14 11 1 ...
 \end{lstlisting}
-
-\normalsize
 
 \begin{lstlisting}[language=R]
 # Verifies the *Test Set* consistency:
@@ -3488,7 +3355,7 @@ has been saved to the following file:
 %1", fit_rf.mtry_default.backup.path)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The data of the pre-trained `RF MCC` Model (with the default `mtry` parameter value) 
 ## has been saved to the following file:
 ## data/models/rf-mcc/fit_rf.mtry_default.ntree500.back.rds
@@ -3548,7 +3415,7 @@ The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-
   mtry.coarse_tune.values <- seq(std_img.side/2, 2*std_img.side, 6)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## Tuning the `RF MCC` model by the following `mtry` parameter values:
 ## [1] 14 20 26 32 38 44 50 56
 \end{lstlisting}
@@ -3583,13 +3450,13 @@ The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-
           file = fit_rf.mtry.coarse_tuned.backup.path)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The `RF MCC` model trained with the default `mtry` parameter value 
 ## has been saved to the following backup file:
 ## data/models/rf-mcc/tuning/fit_rf.mtry-coarse_tuned.ntree200.back.rds
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## Results of the coarse tuning of the model by `mtry` parameter values, 
 ## trained using the `Random Forest` method on a 10% sample of the`Training Set` dataset:
 ## Random Forest 
@@ -3625,12 +3492,12 @@ plot(fit_rf.mtry.coarse_tuned,
 
 \pandocbounded{\includegraphics[keepaspectratio]{C:/git/edx/ds/capstone/edx.capstone.choose-your-own/reports/HW-Chars.Recognition.Site/index_files/figure-latex/rf_mcc@fit_rf.mtry.coarse_tuned$plot-1.pdf}}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The best accuracy obtained from the evaluation of the coarse tuned model:
 ## [1] 0.8236403
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The best parameter value obtained as a result of the coarse tuning:
 ##   mtry
 ## 6   44
@@ -3654,7 +3521,7 @@ The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-
   print(mtry.fine_tune.values)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## [1] 38 41 44 47 50
 \end{lstlisting}
 
@@ -3726,7 +3593,7 @@ has been saved to the following backup file:
   # Time difference of 32.83442 mins
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## Results of the fine-tuning of the model by `mtry` parameter values, 
 ## trained using the `Random Forest` method on a 10% sample of the`Training Set` dataset:
 ##   mtry  Accuracy     Kappa
@@ -3745,12 +3612,12 @@ plot(fit_rf.mtry.fine_tuned,
 
 \pandocbounded{\includegraphics[keepaspectratio]{C:/git/edx/ds/capstone/edx.capstone.choose-your-own/reports/HW-Chars.Recognition.Site/index_files/figure-latex/rf_mcc@finer_tuning$results$plot-1.pdf}}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The best accuracy obtained from the evaluation of the fine-tuned model:
 ## 0.822195501631617
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The best parameter value obtained as a result of the coarse tuning:
 ##   mtry
 ## 6   44
@@ -3794,7 +3661,7 @@ rm(mtry.seq)
 print(mtry.final_tune.values)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## [1] 39 40 42 43
 \end{lstlisting}
 
@@ -3898,7 +3765,7 @@ parameter values has been saved to the following backup file:
 }
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## Results of tuning the model by `mtry` parameter values, 
 ## trained using `Random Forest` method on a 10% sample 
 ## of the`Training Set`:
@@ -3909,7 +3776,7 @@ parameter values has been saved to the following backup file:
 ## 4   43 0.8192465 0.8144900
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The best accuracy obtained as a result of the final tuning:
 ## 0.822135007708012
 \end{lstlisting}
@@ -3941,7 +3808,7 @@ mtry.final_tune.values <- fit.bak$mtry
 rm(fit.bak)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The `RF MCC` model, final tuned on `mtry` parameter, 
 ## has been loaded from the following backup file:
 ## data/models/rf-mcc/tuning/fit_rf.fine-tuned.ntree200.back.rds
@@ -3954,7 +3821,7 @@ acc.final_tuned.max <- max(fit_rf.fine_tuned$results$Accuracy)
 print(acc.final_tuned.max)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## [1] 0.822135
 \end{lstlisting}
 
@@ -3969,7 +3836,7 @@ fit_rf.mtry.best <- ifelse(acc.final_tuned.max > acc.fine_tuned.max,
                            mtry.fine_tuned.best)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The best parameter value obtained as a result of the RF Model tuning:
 ## [1] 41
 \end{lstlisting}
@@ -3995,7 +3862,7 @@ for the Text Set from the backup file...")
 ds <- load_datasets(ds.flatten.split.file)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The Default Flattened Train/Test Set has been loaded 
 ## from the following file:
 ## data/dataset/train/ds.flatten.20%test-split.rds
@@ -4071,7 +3938,7 @@ fit_rf.final$test$targets <- y_test
 print(fit_rf.final$test$accuracy)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## [1] 0.8855923
 \end{lstlisting}
 
@@ -4081,7 +3948,7 @@ saveRDS(fit_rf.final,
         file = fit_rf.final.backup.path)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The data of the fine-tuned `RF MCC` Model
 ## has been saved to the following file:
 ## data/models/rf-mcc/fit_rf.final.ntree400.back.rds
@@ -4098,7 +3965,7 @@ stopifnot(file.exists(fit_rf.final.backup.path))
 fit_rf.final <- readRDS(fit_rf.final.backup.path)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The data of the fine-tuned `RF MCC` Model, 
 ## trained with the best `mtry` parameter value, 
 ## has been loaded from the following backup file:
@@ -4170,7 +4037,7 @@ plots.args <-
   )
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The `plots.args` object of class `modelEvalResultPlotArgs` 
 ## has been created for use to generate a visual representation 
 ## of the RF MCC model evaluation results.
@@ -4400,17 +4267,17 @@ kaggle_dataset <- "vaibhao/handwritten-characters"
   kaggle_cli.download(kaggle_dataset, raw_data.chars.dir, unzip = TRUE)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The Kaggle image files have been downloaded 
 ## and unziped to the following directory: 
 ## `data/raw/Vaibs.HW-Chars`
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## *** Dataset Raw Data Local Directory Structure ***
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## data/raw/Vaibs.HW-Chars
 ## +-- Train
 ## |   +-- #
@@ -4602,17 +4469,17 @@ Please wait...", img.train_root.dir)
                                         )
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## *** Training Image Data List Structure ***
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## Class Labels:
 ##  [1] # $ & @ 0 1 2 3 4 5 6 7 8 9 A B C D E F G H I J K L M N P Q R S T U V W X Y Z
 ## Levels: # $ & @ 0 1 2 3 4 5 6 7 8 9 A B C D E F G H I J K L M N P Q R S T U V W X Y Z
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## Class Name: #
 ## Image Files Number: 15600
 ## Image File Path example: 
@@ -5068,7 +4935,7 @@ Getting file path lists from the following Root Path:
 %1", img.train_root.dir)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## Function `load_image.list`:
 ## Getting file path lists from the following Root Path:
 ## data/raw/Vaibs.HW-Chars/Train
@@ -5090,7 +4957,7 @@ img.file_list <- img.file.get_list(img.train_root.dir,
                                         random_sample)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## Function: `img.file.get_list`:
 ## Getting file path list from the following char's root folders:
 ## data/raw/Vaibs.HW-Chars/Train/#
@@ -5568,7 +5435,7 @@ file_path <- "data/raw/Vaibs.HW-Chars/Train/W/0.jpg"
 img <- magick::image_read(file_path)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## *** Image visualization before processing ***
 \end{lstlisting}
 
@@ -5589,7 +5456,7 @@ In the \emph{code snippet} below, \emph{this function} is called internally from
 img.mx <- magick_img2matrix(img)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## *** Image data view after processing ***
 \end{lstlisting}
 
@@ -5597,7 +5464,7 @@ img.mx <- magick_img2matrix(img)
 str(img.mx)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ##  num [1:32, 1:32] 0 0.00392 0 0 0.00784 ...
 \end{lstlisting}
 
@@ -5702,7 +5569,7 @@ Calculates \passthrough{\lstinline!Per-Class Accuracy (PCA)!} values as part of 
 
 In the \emph{code snippet} below, \emph{this function} is called internally from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L1033}{barPlot.accuracy\_by\_class.default} function, which is a \emph{default method} of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L968}{barPlot.accuracy\_by\_class} \emph{generic function}, defined in section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R\#L963}{\passthrough{\lstinline!barPlot.accuracy\_by\_class!} Generic Function} of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R}{models-helper.R} script.
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The Random Forest MCC model's data was cached in the following 
 ## directory path, stored in the `data.models.rf.dir` object:
 ## data/models/rf-mcc
@@ -5735,9 +5602,7 @@ per_class.accuracy <- MCClassifier.accuracy.by_class(targets,
                                                        Y.Labels)
 \end{lstlisting}
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## Function `MCClassifier.accuracy.by_class`:
 ## Accuracy for the class `#` (of size 853) is 1.
 ## Function `MCClassifier.accuracy.by_class`:
@@ -5818,24 +5683,16 @@ per_class.accuracy <- MCClassifier.accuracy.by_class(targets,
 ## Accuracy for the class `Z` (of size 853) is 0.899179366940211.
 \end{lstlisting}
 
-\normalsize
-
 \newpage
 
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## Class Labels values stored in the `Y.Label` object
 ## are as follows:
 ##  [1] # $ & @ 0 1 2 3 4 5 6 7 8 9 A B C D E F G H I J K L M N P Q R S T U V W X Y Z
 ## Levels: # $ & @ 0 1 2 3 4 5 6 7 8 9 A B C D E F G H I J K L M N P Q R S T U V W X Y Z
 \end{lstlisting}
 
-\normalsize
-
-\footnotesize
-
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
 ## Per-Class Accuracy values are as follows:
 ##      
 ## class  accuracy
@@ -5879,8 +5736,6 @@ per_class.accuracy <- MCClassifier.accuracy.by_class(targets,
 ##     Y 0.8429074
 ##     Z 0.8991794
 \end{lstlisting}
-
-\normalsize
 
 \newpage
 
@@ -6111,7 +5966,7 @@ plots.args <- init.plots_args(targets = knn_pca.eval.results$targets,
                               cm.print.image = T)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## Function `init.plots_args.default`: Loading the model-related plots input data object from the backup file... 
 ## Function `init.plots_args.default`:
 ## The model-related plots input data object has been loaded from the following file:
@@ -6131,7 +5986,7 @@ The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-
 plots.dat$ROC <- plot.ROC_curves(plots.args)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## Function `plot.ROC_curves.plotsDat`: Using `S3 Method Dispatch` to call the `plot.ROC_curves.rocCurvesDat()` function... 
 ## Function `plot.ROC_curves.rocCurvesDat`: Plotting the ROC curves...
 \end{lstlisting}
@@ -6150,7 +6005,7 @@ The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-
 plots.dat$PCA <- barPlot.accuracy_by_class(plots.args)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## # A tibble: 1 x 7
 ##   format width height colorspace matte filesize density
 ##   <chr>  <int>  <int> <chr>      <lgl>    <int> <chr>  
@@ -6171,7 +6026,7 @@ The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-
 plots.dat$CM <- plot.confusion_matrix(plots.args)
 \end{lstlisting}
 
-\begin{lstlisting}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## # A tibble: 1 x 7
 ##   format width height colorspace matte filesize density
 ##   <chr>  <int>  <int> <chr>      <lgl>    <int> <chr>  

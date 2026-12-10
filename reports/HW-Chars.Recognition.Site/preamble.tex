@@ -1,5 +1,17 @@
 \usepackage{listings}
 
+\lstdefinelanguage{R}{
+  keywords={if,else,repeat,while,function,for,in,next,break,
+            TRUE,FALSE,NULL,Inf,NaN,NA,NA_integer_,NA_real_,NA_complex_,NA_character_,
+            return,library,require,source},
+  otherkeywords={},
+  alsoletter={._},
+  sensitive=true,
+  morecomment=[l]{\#},
+  morestring=[b]",
+  morestring=[b]'
+}
+
 \lstset{
   basicstyle=\ttfamily\footnotesize,
   backgroundcolor=\color{gray!10},
@@ -15,10 +27,29 @@
   columns=fullflexible,
   keepspaces=true,
   showstringspaces=false,
+  alsoletter={._},
   commentstyle=\color{gray},
   keywordstyle=\color{blue},
   stringstyle=\color{teal},
   escapeinside={(*@}{@*)}
+}
+
+\lstdefinestyle{routput}{
+  language={},
+  basicstyle=\ttfamily\scriptsize\color{darkgray},
+  backgroundcolor=\color{gray!3},
+  frame=leftline,
+  framerule=1pt,
+  rulecolor=\color{gray!35},
+  xleftmargin=8pt,
+  xrightmargin=6pt,
+  aboveskip=4pt,
+  belowskip=8pt,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false
 }
 
 \NewDocumentCommand{\hlnk}{v v}{%

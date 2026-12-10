@@ -78,6 +78,33 @@ header-includes:
       fonttitle=\bfseries,
       title=💡 Note
     }
+
+
+\lstdefinestyle{routput}{
+  language={},
+  basicstyle=\ttfamily\scriptsize\color{darkgray},
+  backgroundcolor=\color{gray!3},
+  frame=leftline,
+  framerule=1pt,
+  rulecolor=\color{gray!35},
+  xleftmargin=8pt,
+  xrightmargin=6pt,
+  aboveskip=4pt,
+  belowskip=8pt,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false
+}
+
+    
+    
+\makeatletter
+\lst@AddToHook{Init}{\lstset{alsoletter={._}, alsodigit={._}, deletekeywords={_}}}
+\makeatother
+
+
 ---
 
 
