@@ -1,7 +1,22 @@
-## Deep Learning Models
+## Deep Learning (DL) Models
 
+Deep Learning algorithms, particularly *Convolutional Neural Networks (CNNs)* and Hybrid Architectures, outperform traditional *Machine Learning (ML)* models (including those we explored in previous sections, such as [kNN](#knn_pca_model) and [Random Forest](#rf_model)) in *Multi-Class Image Classification (MCIC)* tasks (in particular, *Handwritten Character Recognition (HCR)* in our case). This is because they can extract hierarchical spatial features directly from raw pixels without relying on rigid, predefined rules.
 
-### Based on *Dense Neural Network* (*DNN*-Based) *Multiclass Classifier (MCC)* Models
+The article [Deep Learning vs. Traditional Computer Vision](https://arxiv.org/pdf/1910.13796) by *Niall O’Mahony, Sean Campbell (and others)*, for example, states[@omahony2019deeplearning]:
+
+::: {.accentquote data-latex=""}
+Deep Learning (DL) is used in the domain of digital image processing to solve difficult problems (e.g. image colourization, classification, segmentation and detection). DL methods such as Convolutional Neural Networks (CNNs) mostly improve prediction performance using big data and plentiful computing resources and have pushed the boundaries of what was possible. Problems which were assumed to be unsolvable are now being solved with super-human accuracy. Image classification is a prime example of this.
+:::
+
+Let's try to develop some *Deep Learning* models to achieve better results.
+
+::: {.noteblock data-latex=""}
+We develop our DL models using the [R Interface for Keras3](https://rstudio.r-universe.dev/keras3) and tune them with the [R interface to Keras Tuner](https://eagerai.github.io/kerastuneR/) (both are mentioned earlier in the [Environment Setup] section).
+:::
+
+### Based on *Dense Neural Network* (*DNN*-Based) *MCC* Models {#dnn_mcc_models}
+
+We begin with a *Fully Connected* or [*Dense* Neural Network](https://liora.io/en/dense-neural-networks-understanding-their-structure-and-function) *(DNN)* architecture in this section and will later, in the [next section](#cnn_mcc_models), build and optimize a more sophisticated [Convolutional Neural Network](https://builtin.com/machine-learning/fully-connected-layer) *(CNN)-based Multiclass Classifier (MCC)* model, which, as we expect, will be the **best solution** for our project.
 
 #### *DNN-Based Basic (DNNB) MCC* Model {#dnnb_model}
 
@@ -41,14 +56,72 @@ if(!dir.exists(dnnb_mcc.plots.dat.dir))
 
 ```
 
+In this subsection, we build a simple *DNN-based Basic Multiclass Classifier (DNNB MCC)* model, following an example from the article [MNIST Handwritten Digit Recognition in Keras](https://nextjournal.com/gkoehler/digit-recognition-with-keras)[@DL_R3_E2-S7.3].
+
+In the next subsection, [DNN-Based MCC Model Tuner], we will develop a more advanced version of the *DNNB MCC* model, optimizing it by moving from a base model to a *hyper-tuned one* using the [R Interface for Keras Tuner](https://eagerai.github.io/kerastuneR/) implemented in the [kerastuneR](https://www.rdocumentation.org/packages/kerastuneR/versions/0.1.0.7) package.
+
 ##### The Model Building  {#dnnb.build}
 \
 
 The *DNN-based Basic (DNNB) MCC model building* feature is implemented in the [1.dnnb-mcc.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R) script, which the *orchestrator* script [conditionally invokes](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L456) from its [DNN-Based Basic MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L420-L571) section during execution, provided that the operation's cached result does not yet exist.
 
 
-###### Prepare *Training Set* {#dnnb.train_set.tuning}
+###### Load *Default Training Set* {#dnnb.train_set.tuning}
 \
+
+```{r dnnb@ds_load$setup, include=FALSE}
+stopifnot(file.exists(ds.split.train_0.8.backup.path))
+train_set <- load.train_set(ds.split.train_0.8.backup.path)
+```
+
+The script section [Load Default Training Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R#L16-L99) extracts the *Training subset* from the *Default Train/Test Set* prepared by *default splitting*, as described above in the [Normalized Training Set Splits](#ds_norm.train_split) section, after loading it from cache.
+
+This is performed by the custom function [load.train_set]((https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L251) defined in the [Data Loading](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L5-L291) section of the [data-helper.R]((https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L251) script, which is executed from the [client script code](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R#L18:).
+```{r dnnb@ds_load, eval=FALSE}
+## Load Default Training Set
+put_log("Loading the Training Set of standardized image data...")
+train_set <- load.train_set(ds.split.train_0.8.backup.path)
+
+```
+```{r dnnb@ds_loaded, echo=FALSE,  output.size="footnotesize"}
+put_log("The Training Set of standardized image data 
+has been loaded from the following file:
+%1", ds.split.train_0.8.backup.path)
+```
+
+::: { #dnnb.ds_struct .sidebar }
+```{r dnnb@ds_load$echo-off, echo=FALSE, output.size="footnotesize"}
+put_log("The Default Flattened Train/Test Set has the follwoing structure:
+%1", capture.output(str(ds)))
+```
+:::
+
+```{r dnnb@ds_load$x_train}
+x_train <- ds$train$x
+```
+```{r dnnb@ds_load$x_train.balanced, echo=FALSE, output.size="footnotesize"}
+put_log("The Train set is balanced with respect to the set of classes:
+%1", capture.output(print(ds$train$class_groups$groupByClass, n = N.classes)))
+```
+```{r dnnb@ds_load$y_train}
+y_train <- ds$train$class_groups$classID
+rm(ds)
+```
+```{r dnnb@ds_load$y_train.struct, echo=FALSE, output.size="footnotesize"}
+put_log("The `y_train` object data structure (contains the set of Target Labels):
+%1", capture.output(str(y_train)))
+```
+
+Finally, the code snippet below verifies the *Train Set* consistency:
+```{r dnnb@ds_load$train_set$verify}
+stopifnot(sum(as.character(y_train) != rownames(x_train)) == 0)
+stopifnot(nrow(x_train) == length(y_train))
+```
+
+
+
+
+
 
 ###### Define & Train the Model {#dnnb.train}
 \

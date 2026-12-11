@@ -799,7 +799,7 @@ rm(ds.flattened.split0.1,
 
 \newpage
 
-###### Normalized Training Set Splits
+###### Normalized Training Set Splits {#ds_norm.train_split}
 \
 
 For the *Normalized* dataset, the *Balanced Splitting* feature is implemented in the following subsections of the [Splitting the Training Dataset (Array of Matrices)](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/prepare-training-set.R#L71-L194) section of the [prepare-training-set.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/prepare-training-set.R) script:

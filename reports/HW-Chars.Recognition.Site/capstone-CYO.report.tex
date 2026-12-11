@@ -195,7 +195,7 @@
 \makeatother
 \subtitle{edX HarvardX: PH125.9x - Data Science: Capstone}
 \author{Azamat Kurbanaev}
-\date{2026-12-10}
+\date{2026-12-11}
 
 \begin{document}
 \maketitle
@@ -1875,7 +1875,7 @@ print(ds.group_by_class(ds_flattened.0.1split_list$test_set$x.test),
 
 \newpage
 
-\subparagraph{Normalized Training Set Splits}\label{normalized-training-set-splits}
+\subparagraph{Normalized Training Set Splits}\label{ds_norm.train_split}
 
 \hfill\break
 
@@ -2199,7 +2199,7 @@ print(ds.group_by_class(ds_norm.split0.1$test_set$x.test),
 
 \hfill\break
 
-This split is implemented in the section {[}Splitting by Default Without Balancing (for the Final Retraining of the Best Model){]} of the script by executing the custom helper function {[}ds.split.img\_mx.array{]} mentioned above (the same one used for any other splits described in the \hyperref[normalized-training-set-splits]{Normalized Training Set Splits} section) with the argument value \passthrough{\lstinline!balanced = FALSE!}.
+This split is implemented in the section {[}Splitting by Default Without Balancing (for the Final Retraining of the Best Model){]} of the script by executing the custom helper function {[}ds.split.img\_mx.array{]} mentioned above (the same one used for any other splits described in the \hyperref[ds_norm.train_split]{Normalized Training Set Splits} section) with the argument value \passthrough{\lstinline!balanced = FALSE!}.
 
 As before, we can load our \emph{Default Imbalanced Split Sets} from the cache file:
 
@@ -4060,11 +4060,33 @@ plots.dat$PCA <- barPlot.accuracy_by_class(plots.args)
 
 \newpage
 
-\section{Deep Learning Models}\label{deep-learning-models}
+\section{Deep Learning (DL) Models}\label{deep-learning-dl-models-1}
 
-\subsection{\texorpdfstring{Based on \emph{Dense Neural Network} (\emph{DNN}-Based) \emph{Multiclass Classifier (MCC)} Models}{Based on Dense Neural Network (DNN-Based) Multiclass Classifier (MCC) Models}}\label{based-on-dense-neural-network-dnn-based-multiclass-classifier-mcc-models}
+Deep Learning algorithms, particularly \emph{Convolutional Neural Networks (CNNs)} and Hybrid Architectures, outperform traditional \emph{Machine Learning (ML)} models (including those we explored in previous sections, such as \hyperref[knn_pca_model]{kNN} and \hyperref[rf_model]{Random Forest}) in \emph{Multi-Class Image Classification (MCIC)} tasks (in particular, \emph{Handwritten Character Recognition (HCR)} in our case). This is because they can extract hierarchical spatial features directly from raw pixels without relying on rigid, predefined rules.
+
+The article \href{https://arxiv.org/pdf/1910.13796}{Deep Learning vs.~Traditional Computer Vision} by \emph{Niall O'Mahony, Sean Campbell (and others)}, for example, states\autocite{omahony2019deeplearning}:
+
+\begin{accentquote}
+Deep Learning (DL) is used in the domain of digital image processing to solve difficult problems (e.g.~image colourization, classification, segmentation and detection). DL methods such as Convolutional Neural Networks (CNNs) mostly improve prediction performance using big data and plentiful computing resources and have pushed the boundaries of what was possible. Problems which were assumed to be unsolvable are now being solved with super-human accuracy. Image classification is a prime example of this.
+
+\end{accentquote}
+
+Let's try to develop some \emph{Deep Learning} models to achieve better results.
+
+\begin{noteblock}
+We develop our DL models using the \href{https://rstudio.r-universe.dev/keras3}{R Interface for Keras3} and tune them with the \href{https://eagerai.github.io/kerastuneR/}{R interface to Keras Tuner} (both are mentioned earlier in the \hyperref[environment-setup]{Environment Setup} section).
+
+\end{noteblock}
+
+\subsection{\texorpdfstring{Based on \emph{Dense Neural Network} (\emph{DNN}-Based) \emph{MCC} Models}{Based on Dense Neural Network (DNN-Based) MCC Models}}\label{dnn_mcc_models}
+
+We begin with a \emph{Fully Connected} or \href{https://liora.io/en/dense-neural-networks-understanding-their-structure-and-function}{\emph{Dense} Neural Network} \emph{(DNN)} architecture in this section and will later, in the \hyperref[cnn_mcc_models]{next section}, build and optimize a more sophisticated \href{https://builtin.com/machine-learning/fully-connected-layer}{Convolutional Neural Network} \emph{(CNN)-based Multiclass Classifier (MCC)} model, which, as we expect, will be the \textbf{best solution} for our project.
 
 \subsubsection{\texorpdfstring{\emph{DNN-Based Basic (DNNB) MCC} Model}{DNN-Based Basic (DNNB) MCC Model}}\label{dnnb_model}
+
+In this subsection, we build a simple \emph{DNN-based Basic Multiclass Classifier (DNNB MCC)} model, following an example from the article \href{https://nextjournal.com/gkoehler/digit-recognition-with-keras}{MNIST Handwritten Digit Recognition in Keras}\autocite{DL_R3_E2-S7.3}.
+
+In the next subsection, \hyperref[dnn-based-mcc-model-tuner]{DNN-Based MCC Model Tuner}, we will develop a more advanced version of the \emph{DNNB MCC} model, optimizing it by moving from a base model to a \emph{hyper-tuned one} using the \href{https://eagerai.github.io/kerastuneR/}{R Interface for Keras Tuner} implemented in the \href{https://www.rdocumentation.org/packages/kerastuneR/versions/0.1.0.7}{kerastuneR} package.
 
 \paragraph{The Model Building}\label{dnnb.build}
 
@@ -4072,9 +4094,127 @@ plots.dat$PCA <- barPlot.accuracy_by_class(plots.args)
 
 The \emph{DNN-based Basic (DNNB) MCC model building} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R}{1.dnnb-mcc.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L456}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L420-L571}{DNN-Based Basic MCC Model} section during execution, provided that the operation's cached result does not yet exist.
 
-\subparagraph{\texorpdfstring{Prepare \emph{Training Set}}{Prepare Training Set}}\label{dnnb.train_set.tuning}
+\subparagraph{\texorpdfstring{Load \emph{Default Training Set}}{Load Default Training Set}}\label{dnnb.train_set.tuning}
 
 \hfill\break
+
+The script section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R\#L16-L100}{Load Default Training Set} extracts the \emph{Training subset} from the \emph{Default Train/Test Set} prepared by \emph{default splitting}, as described above in the \hyperref[ds_norm.train_split]{Normalized Training Set Splits} section, after loading it from cache.
+
+\begin{noteblock}
+As in the \hyperref[knn_pca_mcc.build]{Model Building and Tuning} section, the custom helper function \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R\#L227}{load\_datasets} is used, but this time for loading the \hyperref[ds_flattened.default_split]{Default Split of the Flattened Dataset}
+
+\end{noteblock}
+
+Below is the simplified \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R\#L18-L82}{code snippet} that performs the operation:
+
+\begin{lstlisting}[language=R]
+### Load Default (Flattened) Training Set
+stopifnot(file.exists(ds.flatten.split.file))
+ds <- load_datasets(ds.flatten.split.file)
+\end{lstlisting}
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
+## Function `load_datasets`: Loading dataset from the backup file... 
+## Function `load_datasets`:
+## The dataset has been loaded from the following backup file:
+## data/dataset/train/ds.flatten.20%test-split.rds
+\end{lstlisting}
+
+\protect\phantomsection\label{knn_pca.ds_struct}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
+## The Default Flattened Train/Test Set has the follwoing structure:
+## List of 2
+##  $ train:List of 2
+##   ..$ x           : logi [1:132912, 1:784] FALSE FALSE FALSE FALSE FALSE FALSE ...
+##   .. ..- attr(*, "dimnames")=List of 2
+##   .. .. ..$ : chr [1:132912] "B" "D" "Q" "S" ...
+##   .. .. ..$ : chr [1:784] "1" "2" "3" "4" ...
+##   ..$ class_groups:List of 2
+##   .. ..$ classID     : Factor w/ 39 levels "#","$","&","@",..: 16 18 30 32 19 8 6 35 39 7 ...
+##   .. ..$ groupByClass: tibble [39 x 2] (S3: tbl_df/tbl/data.frame)
+##   .. .. ..$ classID: Factor w/ 39 levels "#","$","&","@",..: 1 2 3 4 5 6 7 8 9 10 ...
+##   .. .. ..$ n      : int [1:39] 3408 3408 3408 3408 3408 3408 3408 3408 3408 3408 ...
+##  $ test :List of 3
+##   ..$ x           : logi [1:33267, 1:784] FALSE FALSE FALSE FALSE FALSE FALSE ...
+##   .. ..- attr(*, "dimnames")=List of 2
+##   .. .. ..$ : chr [1:33267] "B" "W" "B" "G" ...
+##   .. .. ..$ : chr [1:784] "1" "2" "3" "4" ...
+##   ..$ files       : chr [1:33267(1d)] "data/raw/Vaibs.HW-Chars/Train/B/2306.jpg" "data/raw/Vaibs.HW-Chars/Train/W/6426.jpg" "data/raw/Vaibs.HW-Chars/Train/B/1684.jpg" "data/raw/Vaibs.HW-Chars/Train/G/_1_1686.jpg" ...
+##   .. ..- attr(*, "dimnames")=List of 1
+##   .. .. ..$ : chr [1:33267] "B" "W" "B" "G" ...
+##   ..$ class_groups:List of 2
+##   .. ..$ classID     : Factor w/ 39 levels "#","$","&","@",..: 16 36 16 21 10 14 1 19 26 25 ...
+##   .. ..$ groupByClass: tibble [39 x 2] (S3: tbl_df/tbl/data.frame)
+##   .. .. ..$ classID: Factor w/ 39 levels "#","$","&","@",..: 1 2 3 4 5 6 7 8 9 10 ...
+##   .. .. ..$ n      : int [1:39] 853 853 853 853 853 853 853 853 853 853 ...
+\end{lstlisting}
+
+\begin{lstlisting}[language=R]
+x_train <- ds$train$x
+\end{lstlisting}
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
+## The Train set is balanced with respect to the set of classes:
+## # A tibble: 39 x 2
+##    classID     n
+##    <fct>   <int>
+##  1 #        3408
+##  2 $        3408
+##  3 &        3408
+##  4 @        3408
+##  5 0        3408
+##  6 1        3408
+##  7 2        3408
+##  8 3        3408
+##  9 4        3408
+## 10 5        3408
+## 11 6        3408
+## 12 7        3408
+## 13 8        3408
+## 14 9        3408
+## 15 A        3408
+## 16 B        3408
+## 17 C        3408
+## 18 D        3408
+## 19 E        3408
+## 20 F        3408
+## 21 G        3408
+## 22 H        3408
+## 23 I        3408
+## 24 J        3408
+## 25 K        3408
+## 26 L        3408
+## 27 M        3408
+## 28 N        3408
+## 29 P        3408
+## 30 Q        3408
+## 31 R        3408
+## 32 S        3408
+## 33 T        3408
+## 34 U        3408
+## 35 V        3408
+## 36 W        3408
+## 37 X        3408
+## 38 Y        3408
+## 39 Z        3408
+\end{lstlisting}
+
+\begin{lstlisting}[language=R]
+y_train <- ds$train$class_groups$classID
+rm(ds)
+\end{lstlisting}
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
+## The `y_train` object data structure (contains the set of Target Labels):
+## Factor w/ 39 levels "#","$","&","@",..: 16 18 30 32 19 8 6 35 39 7 ...
+\end{lstlisting}
+
+Finally, the code snippet below verifies the \emph{Train Set} consistency:
+
+\begin{lstlisting}[language=R]
+stopifnot(sum(as.character(y_train) != rownames(x_train)) == 0)
+stopifnot(nrow(x_train) == length(y_train))
+\end{lstlisting}
 
 \subparagraph{Define \& Train the Model}\label{dnnb.train}
 
@@ -4142,7 +4282,7 @@ The \emph{TDNN MCC best model evaluation} feature is implemented in the \href{ht
 
 \newpage
 
-\subsection{\texorpdfstring{Based on \emph{Convolutional Neural Network} (\emph{CNN}-Based) \emph{Multiclass Classifier (MCC)} Models}{Based on Convolutional Neural Network (CNN-Based) Multiclass Classifier (MCC) Models}}\label{based-on-convolutional-neural-network-cnn-based-multiclass-classifier-mcc-models}
+\subsection{\texorpdfstring{Based on \emph{Convolutional Neural Network} (\emph{CNN}-Based) \emph{MCC} Models}{Based on Convolutional Neural Network (CNN-Based) MCC Models}}\label{cnn_mcc_models}
 
 \subsubsection{\texorpdfstring{\emph{CNN-based Basic (CNNB) MCC} Model}{CNN-based Basic (CNNB) MCC Model}}\label{cnnb_model}
 
