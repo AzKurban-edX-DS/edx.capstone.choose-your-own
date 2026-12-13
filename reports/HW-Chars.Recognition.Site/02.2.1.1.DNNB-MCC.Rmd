@@ -14,7 +14,7 @@ Let's try to develop some *Deep Learning* models to achieve better results.
 We develop our DL models using the [R Interface for Keras3](https://rstudio.r-universe.dev/keras3) and tune them with the [R interface to Keras Tuner](https://eagerai.github.io/kerastuneR/) (both are mentioned earlier in the [Environment Setup] section).
 :::
 
-### Based on *Dense Neural Network* (*DNN*-Based) *MCC* Models {#dnn_mcc_models}
+### *Multi-Class Classifier (MCC)* Based on *Dense Neural Network (DNN)* {#dnn_mcc_models}
 
 We begin with a *Fully Connected* or [*Dense* Neural Network](https://liora.io/en/dense-neural-networks-understanding-their-structure-and-function) *(DNN)* architecture in this section and will later, in the [next section](#cnn_mcc_models), build and optimize a more sophisticated [Convolutional Neural Network](https://builtin.com/machine-learning/fully-connected-layer) *(CNN)-based Multiclass Classifier (MCC)* model, which, as we expect, will be the **best solution** for our project.
 
@@ -66,65 +66,179 @@ In the next subsection, [DNN-Based MCC Model Tuner], we will develop a more adva
 The *DNN-based Basic (DNNB) MCC model building* feature is implemented in the [1.dnnb-mcc.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R) script, which the *orchestrator* script [conditionally invokes](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L456) from its [DNN-Based Basic MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L420-L571) section during execution, provided that the operation's cached result does not yet exist.
 
 
-###### Load *Default Training Set* {#dnnb.train_set.tuning}
+###### Load the *Normalized Default Training Set* {#dnnb.train_set.tuning}
 \
 
-```{r dnnb@ds_load$setup, include=FALSE}
+```{r dnnb@train_set.load$setup, include=FALSE}
 stopifnot(file.exists(ds.split.train_0.8.backup.path))
 train_set <- load.train_set(ds.split.train_0.8.backup.path)
 ```
 
-The script section [Load Default Training Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R#L16-L99) extracts the *Training subset* from the *Default Train/Test Set* prepared by *default splitting*, as described above in the [Normalized Training Set Splits](#ds_norm.train_split) section, after loading it from cache.
+The script section [Load the Normalized Default Training Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R#L16-L99) extracts the *Training subset* from the *Default Train/Test Set* prepared by the *Default Splitting*, as described above in the [Normalized Training Set Splits](#ds_norm.train_split) section, after loading it from cache.
 
-This is performed by the custom function [load.train_set]((https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L251) defined in the [Data Loading](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L5-L291) section of the [data-helper.R]((https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L251) script, which is executed from the [client script code](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R#L18:).
-```{r dnnb@ds_load, eval=FALSE}
+This is performed by the custom function [load.train_set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L251) defined in the [Data Loading](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L5-L291) section of the [data-helper.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L251) script, which is executed from the [client script code](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R#L18:).
+```{r dnnb@train_set.load, eval=FALSE}
 ## Load Default Training Set
-put_log("Loading the Training Set of standardized image data...")
-train_set <- load.train_set(ds.split.train_0.8.backup.path)
+put_log("Loading the Training Set of the standardized image data...")
+train_set <- (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L251}{load.train_set}@*)(ds.split.train_0.8.backup.path)
 
 ```
-```{r dnnb@ds_loaded, echo=FALSE,  output.size="footnotesize"}
-put_log("The Training Set of standardized image data 
+```{r dnnb@train_set.loaded, echo=FALSE,  output.size="footnotesize"}
+put_log("The Training Set of the standardized image data 
 has been loaded from the following file:
 %1", ds.split.train_0.8.backup.path)
 ```
 
-::: { #dnnb.ds_struct .sidebar }
-```{r dnnb@ds_load$echo-off, echo=FALSE, output.size="footnotesize"}
-put_log("The Default Flattened Train/Test Set has the follwoing structure:
-%1", capture.output(str(ds)))
+::: { #dnnb.train_set.struct .sidebar }
+```{r dnnb@train_set.load$echo-off, echo=FALSE, output.size="footnotesize"}
+put_log("The Default Train Set has the follwoing structure:
+%1", capture.output(str(train_set)))
 ```
 :::
 
-```{r dnnb@ds_load$x_train}
-x_train <- ds$train$x
+The following code snippet extracts the objects we need to train the model:
+```{r dnnb@train_set.load$x_train}
+x_train <- train_set$x
+y.train.groups <- train_set$class_groups
+rm(train_set)
+
+y_train <- as.array(as.integer(y.train.groups$classID) - 1)
 ```
-```{r dnnb@ds_load$x_train.balanced, echo=FALSE, output.size="footnotesize"}
-put_log("The Train set is balanced with respect to the set of classes:
-%1", capture.output(print(ds$train$class_groups$groupByClass, n = N.classes)))
-```
-```{r dnnb@ds_load$y_train}
-y_train <- ds$train$class_groups$classID
-rm(ds)
-```
-```{r dnnb@ds_load$y_train.struct, echo=FALSE, output.size="footnotesize"}
-put_log("The `y_train` object data structure (contains the set of Target Labels):
+```{r dnnb@train_set.load$y_train.struct, echo=FALSE, output.size="footnotesize"}
+put_log("The `y_train` object data structure 
+(contains the set of Target Labels):
 %1", capture.output(str(y_train)))
 ```
 
-Finally, the code snippet below verifies the *Train Set* consistency:
-```{r dnnb@ds_load$train_set$verify}
-stopifnot(sum(as.character(y_train) != rownames(x_train)) == 0)
-stopifnot(nrow(x_train) == length(y_train))
+Next, the code snippet below verifies the *Train Set* consistency:
+```{r dnnb@train_set.load$train_set$verify}
+stopifnot(sum(as.character(y.train.groups$classID) != rownames(x_train)) == 0)
+
+stopifnot(min(y_train) == 0,
+          max(y_train) == N.classes - 1,
+          dim(y_train) == nrow(x_train))
+```
+
+Finally, we have the *balanced training dataset* as follows:
+```{r dnnb@train_set.load$x_train.balanced, echo=FALSE, output.size="footnotesize"}
+put_log("The Training set is balanced with respect to the set of classes:
+%1", capture.output(print(y.train.groups$groupByClass, n = N.classes)))
+```
+
+###### Define and Train the Model {#dnnb.train}
+\
+
+Section [Analyzing Image Data](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R#L100-L127) implements a quick analysis of the image data, based on the [Heaton Research](https://www.heatonresearch.com/) article [The Number of Hidden Layers](https://www.heatonresearch.com/2017/06/01/hidden-layers.html) by [Jeff Heaton](https://www.heatonresearch.com/about/), to determine the *DNN* architecture for the model we are currently building[@JH_NHL2017-06-01]:
+```{r dnnb@architecture$analysis$log}
+max_img_pixels <- max(rowSums(x_train))
+n.hl.units <- ceiling(std_img.side^2/3*2 + N.classes)
+```
+```{r dnnb@architecture$analysis, echo=FALSE, output.size="footnotesize"}
+put_log("The maximum number of pixels in the most densely filled image 
+among all images in the dataset:: %1",
+        max_img_pixels)
+
+put_log("For the couple of hidden layers of our first DL model, 
+we will choose `n.hl.units = %1` neurons, which meets the value 
+suggested by the rule-of-thumb methods, 
+and also does not exceed the maximum number of black pixels (%2) 
+making up every (pre-processed) image contained in the training set.",
+        n.hl.units,
+        max_img_pixels)
+```
+
+The section [Defining & Compiling the Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R#L140-L161) defines and compiles our first basic *(DNN-based) Deep Learning (DL)* model:
+```{r dnnb@architecture$compile}
+dnnb_mcc.inputs <- layer_input(shape = c(std_img.side,
+                                         std_img.side))
+
+dnnb_mcc.outputs <- dnnb_mcc.inputs |>
+  layer_flatten() |>
+  layer_dense(units = n.hl.units, activation = "relu") |>
+  layer_dropout(rate = 0.25) |> 
+  layer_dense(units = N.classes, activation = "softmax")
+
+
+dnnb_mcc <- keras_model(dnnb_mcc.inputs, dnnb_mcc.outputs)
+
+dnnb_mcc |> compile(loss = "sparse_categorical_crossentropy",
+                           optimizer = keras3::optimizer_adamax(0.001),
+                           metrics = "accuracy")
+```
+
+Figure \@ref(fig:dnnb-architecture) below presents the *DNNB MCC* model architecture.
+
+```{r dnnb-architecture, echo=FALSE, fig.cap="The DNN-based Basic MMC Model Architecture"}
+dnnb_mcc |> plot_keras_model(to_file = dnnb_mcc.plot_img.file,
+                             show_shapes = T)
+```
+
+\
+
+The [Training the Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R#L159-L218) section implements the *model training* feature.
+The following *code snippet* below trains the model and saves it, along with the training history, to the corresponding backup files on disk:
+```{r dnnb@train_history$setup, include=FALSE}
+stopifnot(file.exists(dnnb_mcc.train_history.file,
+                      dnnb_mcc.file))
+
+# dnnb_mcc <- readRDS(dnnb_mcc.file)
+dnnb_mcc.train_history <- readRDS(dnnb_mcc.train_history.file)
+```
+```{r dnnb@train_history$code, eval=FALSE}
+dnnb_mcc.callbacks <- list(
+  callback_early_stopping(patience = 3, monitor = 'val_accuracy'),
+  callback_model_checkpoint(filepath = dnnb_mcc.checkpoint.file.tmpl,
+                            monitor = "val_loss",
+                            save_best_only = TRUE,
+                            verbose = 1)
+)
+
+put_log("Training the BDNNB MCC Model...")
+start <- put_start_date()
+
+cl <- makeCluster(N_pcCores)
+registerDoParallel(cl)
+
+dnnb_mcc.train_history <- dnnb_mcc |>
+  fit(x_train, 
+      y_train, 
+      epochs = 100, 
+      # batch_size = 128, 
+      callbacks = dnnb_mcc.callbacks,
+      validation_split = 0.2
+  )
+
+stopCluster(cl)
+stopImplicitCluster()
+
+put_log("Saving pre-trained BDNNB MCC Model...")
+keras3::save_model(dnnb_mcc,
+                   filepath = dnnb_mcc.file,
+                   overwrite = T)
+
+put_log("Saving the BDNNB MCC Model History...")
+saveRDS(dnnb_mcc.train_history,
+        file = dnnb_mcc.train_history.file)
+```
+```{r dnnb@train_history$save_log, echo=FALSE}
+put_log("The BDNNB MCC Model has been trained 
+and saved in the following file:
+  %1", dnnb_mcc.file)
+
+put_log("The BDNNB MCC Model History has been saved 
+in the following file:
+  %1", dnnb_mcc.train_history.file)
+```
+
+
+Figure \@ref(fig:dnnb-train-history-plot) below provides a visual presentation of the *DNNB MCC* model's training history.
+
+```{r dnnb-train-history-plot, echo=FALSE, fig.cap="The DNN-based Basic MMC Model Train History"}
+plot(dnnb_mcc.train_history)
 ```
 
 
 
-
-
-
-###### Define & Train the Model {#dnnb.train}
-\
 
 ##### The *DNNB MCC* Model Evaluation {#dnnb.evaluation}
 \
@@ -132,12 +246,277 @@ stopifnot(nrow(x_train) == length(y_train))
 The *DNNB MCC model evaluation* feature is implemented in the [2.dnnb-mcc.eval.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/2.dnnb-mcc.eval.R) script, which the *orchestrator* script [conditionally invokes](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L464) from its [DNN-Based Basic MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L420-L571) section during execution, provided that the operation's cached result does not yet exist.
 
 
-###### Prepare *Test Set* {#dnnb.eval.test_set}
+###### Load the *Normalized Default Test Set* {#dnnb.test_set.tuning}
 \
+
+```{r dnnb@test_set.load$setup, include=FALSE}
+stopifnot(file.exists(ds.split.train_0.8.backup.path))
+test_set <- load.test_set(ds.split.train_0.8.backup.path)
+```
+
+The script section [Load the Normalized Default Test Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/2.dnnb-mcc.eval.R#L12-L95) extracts the *Test subset* from the *NDefault Train/Test Set* prepared by the *Default Splitting*, as described above in the [Normalized Training Set Splits](#ds_norm.test_split) section, after loading it from cache.
+
+This is performed by the custom function [load.test_set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L256) defined in the [Data Loading](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L5-L291) section of the [data-helper.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L256) script, which is executed from the [client script code](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/2.dnnb-mcc.eval.R#L15:).
+```{r dnnb@test_set.load, eval=FALSE}
+## Load Default Test Set
+put_log("Loading the Test Set of the standardized image data...")
+test_set <- (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L256}{load.test_set}@*)(ds.split.train_0.8.backup.path)
+
+```
+```{r dnnb@test_set.loaded, echo=FALSE,  output.size="footnotesize"}
+put_log("The Test Set of the standardized image data 
+has been loaded from the following file:
+%1", ds.split.train_0.8.backup.path)
+```
+
+::: { #dnnb.test_set.struct .sidebar }
+```{r dnnb@test_set.load$echo-off, echo=FALSE, output.size="footnotesize"}
+put_log("The Normalized Default Test Set 
+has the follwoing structure:
+%1", capture.output(str(test_set)))
+```
+:::
+
+The following code snippet extracts the objects we need to test the model:
+```{r dnnb@test_set.load$x_test}
+x_test <- test_set$x
+y.test.groups <- test_set$class_groups
+rm(test_set)
+
+y_test <- as.array(as.integer(y.test.groups$classID) - 1)
+```
+```{r dnnb@test_set.load$y_test.struct, echo=FALSE, output.size="footnotesize"}
+put_log("The `y_test` object data structure 
+(contains the set of Target Labels):
+%1", capture.output(str(y_test)))
+```
+
+Next, the code snippet below verifies the *Test Set* consistency:
+```{r dnnb@test_set.load$test_set$verify}
+stopifnot(sum(as.character(y.test.groups$classID) != rownames(x_test)) == 0)
+
+stopifnot(min(y_test) == 0,
+          max(y_test) == N.classes - 1,
+          dim(y_test) == nrow(x_test))
+```
+
+Finally, we have the *balanced test dataset* as follows:
+```{r dnnb@test_set.load$x_test.balanced, echo=FALSE, output.size="footnotesize"}
+put_log("The Test set is balanced with respect to the set of classes:
+%1", capture.output(print(y.test.groups$groupByClass, n = N.classes)))
+```
+
+\newpage
 
 ###### Evaluate the Pre-trained Model {#dnnb.best.eval}
 \
 
+```{r dnnb@eval$setup, include=FALSE}
+# stopifnot(file.exists(dnnb_mcc.file))
+# put_log("Loading pre-trained DNNB MCC Model...")
+# dnnb_mcc <- keras3::load_model(dnnb_mcc.file)
+
+```
+
+The [DNNB MCC Model Evaluation](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/2.dnnb-mcc.eval.R#L96-L197) section implements the pretrained model evaluation feature. The following *code snippet* loads the pretrained model, evaluates it, and saves the results to the cache file:
+```{r dnnb@eval@loading_model$log, echo=FALSE}
+put_log("Loading pre-trained DNNB MCC Model...")
+```
+```{r dnnb@eval$load_model}
+stopifnot(file.exists(dnnb_mcc.file))
+dnnb_mcc <- keras3::load_model(dnnb_mcc.file)
+```
+```{r dnnb@eval$model_loaded, echo=FALSE}
+put_log("The pretrained DNNB MCC Model 
+has been loaded from the backup file:
+%1", dnnb_mcc.file)
+
+put_log("Evaluating the pre-trained DNNB MCC Model...")
+```
+```{r dnnb@eval$no-eval, eval=FALSE}
+dnnb_mcc.eval.result <- dnnb_mcc |> evaluate(x_test, y_test)
+```
+```{r dnnb@eval$do$no-include, include=FALSE}
+dnnb_mcc.eval.result <- dnnb_mcc |> evaluate(x_test, y_test)
+```
+```{r dnnb@eval$result_struct, echo=FALSE}
+put_log("The DNN-Based Basic MCC Model 
+evaluation result:
+%1", capture.output(as.data.frame(dnnb_mcc.eval.result)))
+
+```
+```{r dnnb@eval$predict$do}
+dnnb_mcc.eval.result$predicted.probs <- dnnb_mcc |> predict(x_test) 
+colnames(dnnb_mcc.eval.result$predicted.probs) <- Y.Labels
+head(dnnb_mcc.eval.result$predicted.probs[,1:5])
+
+dnnb_mcc.preds.ts <- as_tensor(dnnb_mcc.eval.result$predicted.probs)
+dnnb_mcc.predictions <- dnnb_mcc.preds.ts |> op_argmax(2)
+dnnb_mcc.pred.values.idx <- dnnb_mcc.predictions$numpy()
+head(dnnb_mcc.pred.values.idx)
+
+dnnb_mcc.eval.result$predicted.values <- Y.Labels[dnnb_mcc.pred.values.idx]
+head(dnnb_mcc.eval.result$predicted.values)
+
+targets.idx <- y_test + 1
+dnnb_mcc.eval.result$targets <- Y.Labels[targets.idx]
+```
+```{r dnnb@eval$acc$log, echo=FALSE}
+dnnb_mcc.accuracy <- mean(dnnb_mcc.pred.values.idx == targets.idx)
+put_log("The overall DNN-Based Basic MCC Model accuracy: %1",dnnb_mcc.accuracy)
+
+```
+```{r dnnb@eval$save-results$no-eval, eval=FALSE}
+put_log("Saving the DNN-Based Basic MCC Model  
+Evaluation Result object...")
+saveRDS(dnnb_mcc.eval.result,
+        file = dnnb_mcc.eval.result.file)
+```
+```{r dnnb@eval$result_saved$log, echo=FALSE}
+put_log("The DNN-Based Basic MCC Model  
+Evaluation Result object has been trained 
+and saved to the following file:
+  %1", dnnb_mcc.eval.result.file)
+```
+
+```{r dnnb@eval$result-saved, echo=FALSE}
+
+```
+
+##### Evaluation Results 
+\
+
+
+\newpage
+
+##### The *DNNB MCC* Evaluation Results {#dnnb.eval_results}
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L350) from the [Visualization of Evaluation Results](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L473-L572) subsection of the [DNN-Based Basic MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L421-L572) section of the *orchestrator script* loads the *DNNB MCC model evaluation results* from the cache file:
+```{r dnnb@eval@load_results}
+stopifnot(file.exists(dnnb_mcc.eval.result.file))
+dnnb_mcc.eval.result <- readRDS(dnnb_mcc.eval.result.file)
+```
+```{r dnnb@eval@results_loaded, echo=FALSE}
+put_log("The DNNB MCC Model Evaluation Result object 
+has been loaded from the following file::
+%1", dnnb_mcc.eval.result.file)
+
+put_log("The DNNB MCC Model Evaluation Result accuracy: %1", 
+        dnnb_mcc.eval.result$accuracy)
+```
+The [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L246) below updates and renders the *Result Table* after loading it from cache.
+After that, it re-caches the updated table in the dedicated file:
+```{r dnnb@eval@result_table$load}
+stopifnot(file.exists(tblResults.rf.backup))
+tblResults.rf <- readRDS(tblResults.rf.backup)
+```
+```{r dnnb@eval@result_table$loaded, echo=FALSE}
+put_log("The Results Table for `RF MCC` Model 
+has been loading from the following file:
+%1", tblResults.rf.backup)
+```
+
+```{r dnnb@eval@result_table$update&show$no-eval, eval=FALSE}
+
+tblResults.dnnb <- tblResults.rf |> 
+  (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L19}{tblResults.AddRow}@*)(
+    method = "DNN Basic",
+    acc_value = dnnb_mcc.eval.result$accuracy,
+    loss = dnnb_mcc.eval.result$loss,
+    comment = "Dense Neural Network (DNN) Based Basic MCC model"
+  )
+
+(*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L82}{tblResults.kable}@*)(tblResults.dnnb)
+
+put_log("Saving Results Table for `DNNB MCC` Model...")
+saveRDS(tblResults.dnnb,
+        file = tblResults.dnnb.backup)
+```
+```{r dnnb@eval@result_table$update&show, echo=FALSE}
+
+tblResults.dnnb <- tblResults.rf |> tblResults.AddRow(method = "DNN Basic",
+                                                      acc_value = dnnb_mcc.eval.result$accuracy,
+                                                      loss = dnnb_mcc.eval.result$loss,
+                                                      comment = "Dense Neural Network (DNN) Based Basic MCC model")
+
+tblResults.kable(tblResults.dnnb)
+
+saveRDS(tblResults.dnnb,
+        file = tblResults.dnnb.backup)
+
+put_log("The Results Table for `DNNB MCC` Model 
+has been saved to the following file:
+%1", tblResults.dnnb.backup)
+```
+
+\newpage
+
+###### Visualization of the Results
+\
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L545) prepares the input parameters for the *visualization script* based on the *model evaluation results*:
+```{r dnnb@visulalization$input_params, eval=FALSE}
+#' Initialize the `plots.args` object containing argument values 
+#' for the visualization helper functions being called in the following script 
+#' about to launch:
+plots.args <- 
+  (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L625}{init.plots_args}@*)(
+    targets = dnnb_mcc.eval.result$targets,
+                          predicted.probabilities =                     dnnb_mcc.eval.result$predicted.probs,
+    predicted.values = dnnb_mcc.eval.result$predicted.values,
+    plots_dat.file = dnnb_mcc.eval.plots_dat.file,
+    model_type = "Basic MCC",
+    alg_name = "DNN",
+    roc.plot_title = "ROC Curves for the DNNB MCC Model",
+    pca.plot_title = "Per-Class Accuracy (PCA) for the DNNB MCC Model",
+    pca.export_img.file_name = "dnnb-mcc.eval.pca.png",
+    pca.export_img.dir = dnnb_mcc.plots.dat.dir,
+    cm.plot_title = "Confusion Matrix for the DNNB MCC Model",
+    cm.export.img_file = dnnb_mcc.eval.cm_img.file,
+    cm.print.image = T
+    )
+```
+```{r dnnb@visulalization$input_params.created, echo=FALSE}
+writeLines("The `plots.args` object of class `modelEvalResultPlotArgs` 
+has been created for use to generate a visual representation 
+of the DNNB MCC model evaluation results.")
+```
+```{r dnnb@visulalization$input_params$hidden, include=FALSE}
+dnnb_pca.export_img.file_name <- "dnnb-mcc.eval.pca.png"
+
+dnnb_pca.export_img.full_path <- file.path(dnnb_mcc.plots.dat.dir, 
+                                      dnnb_pca.export_img.file_name)
+
+
+stopifnot(file.exists(dnnb_mcc.eval.plots_dat.file))
+plots.dat <- readRDS(dnnb_mcc.eval.plots_dat.file)
+plots.dat$ROC$plot.logging_off <- TRUE
+plots.args <- plots.dat
+```
+
+Below are the visual presentations of the *DNN MCC model evaluation results* produced by the helper script [model-visualization.shared.R](appndx_b.model_visual.shared).
+
+```{r dnnb@visulalization$roc, echo=FALSE}
+plots.dat$ROC <- plot.ROC_curves(plots.args)
+```
+```{r dnnb@visulalization$pca.no-eval, eval=FALSE, include=FALSE}
+plots.args$PCA$export_img.height <- 8
+plots.args$PCA$export_img.width <- 6
+
+plots.dat$PCA <- barPlot.accuracy_by_class(plots.args)
+```
+```{r dnnb@visulalization$pca, echo=FALSE, out.width="100%", fig.height=10, fig.align="left" }
+stopifnot(file.exists(dnnb_pca.export_img.full_path))
+img <- magick::image_read(dnnb_pca.export_img.full_path)
+print(img, info = FALSE)
+
+```
+```{r dnnb@visulalization$cm, echo=FALSE, out.width="100%", fig.align="left" }
+stopifnot(file.exists(dnnb_mcc.eval.cm_img.file))
+img <- magick::image_read(dnnb_mcc.eval.cm_img.file)
+print(img, info = F)
+
+```
 
 ```{r dnnb@finalize, include=FALSE}
 log_close()

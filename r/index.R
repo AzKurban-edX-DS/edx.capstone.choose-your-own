@@ -263,12 +263,14 @@ put_log("The Results Table for `kNN+PCA MCC` Model has been saved to the followi
 plots.args <- init.plots_args(targets = knn_pca.eval.results$targets,
                               predicted.probabilities = knn_pca.eval.results$predicted.probs,
                               predicted.values = knn_pca.eval.results$predicted,
-                              # model_type = "MCC",
-                              # alg_name = "kNN+PCA",
+                              model_type = "MCC",
+                              alg_name = "kNN+PCA",
+                              roc.plot_title = "ROC Curves for the kNN+PCA MCC Model",
                               pca.plot_title = "Per-Class Accuracy (PCA) for the kNN+PCA MCC Model",
                               pca.export_img.file_name = "knn+pca-mcc.best.eval.pca.png",
                               pca.export_img.dir = knn_pca.data.plots.dat.dir,
                               plots_dat.file = knn_pca.eval.plots_dat.file,
+                              cm.plot_title = "Confusion Matrix for the kNN+PCA MCC Model",
                               cm.export.img_file = knn_pca.eval.conf.mx.img_file,
                               cm.print.image = T)
 
@@ -393,10 +395,12 @@ plots.args <- init.plots_args(targets = fit_rf.final$test$targets,
                               predicted.values = fit_rf.final$test$predicted,
                               model_type = "MCC",
                               alg_name = "Random Forest",
+                              roc.plot_title = "ROC Curves for the RF MCC Model",
                               pca.plot_title = "Per-Class Accuracy for the RF MCC Model",
                               pca.export_img.file_name = "rf-mcc.final.eval.pca.png",
                               pca.export_img.dir = data.models.rf.plots.dat.dir,
                               plots_dat.file = rf_tuned.eval.plots_dat.file,
+                              cm.plot_title = "Confusion Matrix for the RF MCC Model",
                               cm.export.img_file = rf_tuned.eval.conf.mx.img_file,
                               cm.print.image = T)
 
@@ -470,7 +474,7 @@ if(!file.exists(dnnb_mcc.eval.result.file)) {
          keep.source = TRUE)
 }
 
-#### Model Evaluation Results Visualization ------------------------------------
+#### Visualization of Evaluation Results ------------------------------------
 
 open_logfile(".dnnb-mcc.visual.eval-results")
 stopifnot(file.exists(dnnb_mcc.file,
@@ -548,8 +552,11 @@ plots.args <- init.plots_args(targets = dnnb_mcc.eval.result$targets,
                               plots_dat.file = dnnb_mcc.eval.plots_dat.file,
                               model_type = "Basic MCC",
                               alg_name = "DNN",
+                              roc.plot_title = "ROC Curves for the DNNB MCC Model",
+                              pca.plot_title = "Per-Class Accuracy (PCA) for the DNNB MCC Model",
                               pca.export_img.file_name = "dnnb-mcc.eval.pca.png",
                               pca.export_img.dir = dnnb_mcc.plots.dat.dir,
+                              cm.plot_title = "Confusion Matrix for the DNNB MCC Model",
                               cm.export.img_file = dnnb_mcc.eval.cm_img.file,
                               cm.print.image = T)
 
@@ -717,9 +724,12 @@ plots.args <- init.plots_args(targets = tdnn_mcc.final.eval.result$targets,
                               predicted.values = tdnn_mcc.final.eval.result$predicted.values,
                               model_type = "Tuned MCC",
                               alg_name = "DNN",
+                              roc.plot_title = "ROC Curves for the TDNN MCC Model",
+                              pca.plot_title = "Per-Class Accuracy (PCA) for the TDNN MCC Model",
                               plots_dat.file = tdnn_mcc.final.eval.plots_dat.file,
                               pca.export_img.file_name = "tdnn.final.eval.pca.png",
                               pca.export_img.dir = dnn_mcc.tuner.plots.dat.dir,
+                              cm.plot_title = "Confusion Matrix for the TDNN MCC Model",
                               cm.export.img_file = tdnn_mcc.final.eval.conf.mx.img_file,
                               cm.print.image = T)
 
@@ -791,7 +801,7 @@ if(!file.exists(cnnb_mcc.eval.result.file)) {
          keep.source = TRUE)
 }
 
-#### Model Evaluation Results Visualization ------------------------------------
+#### Visualization of Evaluation Results ---------------------------------------
 
 open_logfile(".cnnb-mcc.visual.eval-results")
 
@@ -868,8 +878,11 @@ plots.args <- init.plots_args(targets = cnnb_mcc.eval.result$targets,
                               plots_dat.file = cnnb_mcc.eval.plots_dat.file,
                               model_type = "Basic MCC",
                               alg_name = "CNN",
+                              roc.plot_title = "ROC Curves for the CNNB MCC Model",
+                              pca.plot_title = "Per-Class Accuracy (PCA) for the CNNB MCC Model",
                               pca.export_img.file_name = "cnn-mcc.eval.pca.png",
                               pca.export_img.dir = cnnb_mcc.plots.dat.dir,
+                              cm.plot_title = "Confusion Matrix for the CNNB MCC Model",
                               cm.export.img_file = cnnb_mcc.eval.cm_img.file,
                               cm.print.image = T)
 
@@ -1083,9 +1096,12 @@ plots.args <- init.plots_args(targets = tcnn_mcc.final.eval.result$targets,
                               predicted.values = tcnn_mcc.final.eval.result$predicted.values,
                               model_type = "Fine-Tuned MCC",
                               alg_name = "CNN",
+                              roc.plot_title = "ROC Curves for the TCNN MCC Model",
+                              pca.plot_title = "Per-Class Accuracy (PCA) for the TCNN MCC Model",
                               plots_dat.file = tcnn_mcc.final.eval.plots_dat.file,
                               pca.export_img.file_name = "tcnn.final.eval.pca.png",
                               pca.export_img.dir = cnn_mcc.tuner.plots.dat.dir,
+                              cm.plot_title = "Confusion Matrix for the TCNN MCC Model",
                               cm.export.img_file = tcnn_mcc.final.eval.conf.mx.img_file,
                               cm.print.image = T)
 

@@ -9,12 +9,12 @@ open_logfile(".dnnb-mcc.evaluation")
 stopifnot(file.exists(dnnb_mcc.file))
 start <- put_start_date()
 
-## Preparing a Test Set for the Model Evaluation Job --------------------------
+## Load the Normalized Default Test Set ----------------------------------------
 
-put_log("Loading the Test Set of standardized image data...")
+put_log("Loading the Test Set of the standardized image data...")
 test_set <- load.test_set(ds.split.train_0.8.backup.path)
 
-put_log("The Test Set of standardized image data has been loaded from the following file:
+put_log("The Test Set of the standardized image data has been loaded from the following file:
 %1", ds.split.train_0.8.backup.path)
 
 
@@ -25,20 +25,20 @@ x_test <- test_set$x
 # storage.mode(x_test) <- "integer"
 
 # x_test <- x_test[seq(1e4),,]
-str(x_test)
-dim(x_test)
+# str(x_test)
+# dim(x_test)
 
 y.test.groups <- test_set$class_groups
 rm(test_set)
 
+y_test <- as.array(as.integer(y.test.groups$classID) - 1)
+# str(y_test)
+# dim(y_test)
+
 stopifnot(sum(as.character(y.test.groups$classID) != rownames(x_test)) == 0)
 
-y_test <- as.array(as.integer(y.test.groups$classID) - 1)
-str(y_test)
-dim(y_test)
-
 stopifnot(min(y_test) == 0,
-          max(y_test) == 38,
+          max(y_test) == N.classes - 1,
           dim(y_test) == nrow(x_test))
 
 ### Size of the Test Set by Class ------------------------------------------
@@ -121,7 +121,7 @@ if(file.exists(dnnb_mcc.train_history.file)){
 
 put_log("Evaluating the pre-trained DNNB MCC Model...")
 dnnb_mcc.eval.result <- dnnb_mcc |> evaluate(x_test, y_test)
-put_log("DNN-Based Basic MCC Model evaluation result:
+put_log("DNN-Based Basic MCC Model evaluation result structure:
 %1", capture.output(str(dnnb_mcc.eval.result)))
 # List of 2
 # $ accuracy: num 0.898
@@ -154,13 +154,13 @@ dim(dnnb_mcc.eval.result$predicted.probs)
 #> [1] 33228    39
 
 dnnb_mcc.preds.ts <- as_tensor(dnnb_mcc.eval.result$predicted.probs)
-str(dnnb_mcc.preds.ts)
+# str(dnnb_mcc.preds.ts)
 #> <tf.Tensor: shape=(684467, 39), dtype=float64, numpy=…>
 
 dnnb_mcc.predictions <- dnnb_mcc.preds.ts |> op_argmax(2)
-dnnb_mcc.predictions
+# dnnb_mcc.predictions
 #> tf.Tensor([11  7 15 ... 24 30  7], shape=(33228), dtype=int32)
-shape(dnnb_mcc.predictions)
+# shape(dnnb_mcc.predictions)
 #> shape(33228)
 # dnnb_mcc.predictions$numpy()
 

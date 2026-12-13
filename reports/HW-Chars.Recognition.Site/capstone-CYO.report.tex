@@ -195,13 +195,13 @@
 \makeatother
 \subtitle{edX HarvardX: PH125.9x - Data Science: Capstone}
 \author{Azamat Kurbanaev}
-\date{2026-12-11}
+\date{2026-12-13}
 
 \begin{document}
 \maketitle
 
 {
-\setcounter{tocdepth}{3}
+\setcounter{tocdepth}{4}
 \tableofcontents
 }
 \newenvironment{infobox}[1]
@@ -780,8 +780,8 @@ print(img.dat$annotation)
 \end{lstlisting}
 
 \begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
-##  [1] "#: 28x28px" "$: 28x28px" "&: 28x28px" "@: 28x28px" "1: 32x32px" "L: 32x32px" "I: 32x32px" "J: 32x32px" "6: 32x32px"
-## [10] "B: 32x32px" "D: 32x32px" "5: 32x32px" "9: 32x32px" "G: 32x32px" "Q: 32x32px" "S: 32x32px"
+##  [1] "#: 28x28px" "$: 28x28px" "&: 28x28px" "@: 28x28px" "1: 32x32px" "L: 32x32px" "I: 32x32px" "J: 32x32px"
+##  [9] "6: 32x32px" "B: 32x32px" "D: 32x32px" "5: 32x32px" "9: 32x32px" "G: 32x32px" "Q: 32x32px" "S: 32x32px"
 \end{lstlisting}
 
 Figure \ref{fig:intro-ds-overview-img-diff-size-sample} below shows what these images look like.
@@ -1219,8 +1219,8 @@ print(img.dat$annotation)
 \end{lstlisting}
 
 \begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
-##  [1] "#: 28x28px" "$: 28x28px" "&: 28x28px" "@: 28x28px" "1: 28x28px" "L: 28x28px" "I: 28x28px" "J: 28x28px" "6: 28x28px"
-## [10] "B: 28x28px" "D: 28x28px" "5: 28x28px" "9: 28x28px" "G: 28x28px" "Q: 28x28px" "S: 28x28px"
+##  [1] "#: 28x28px" "$: 28x28px" "&: 28x28px" "@: 28x28px" "1: 28x28px" "L: 28x28px" "I: 28x28px" "J: 28x28px"
+##  [9] "6: 28x28px" "B: 28x28px" "D: 28x28px" "5: 28x28px" "9: 28x28px" "G: 28x28px" "Q: 28x28px" "S: 28x28px"
 \end{lstlisting}
 
 Now, we can see that all the sample images are the same size.
@@ -1724,7 +1724,7 @@ The same is true for the \emph{0.1/0.9 Train/Test Set}. Let's verify this.
 \protect\phantomsection\label{ds_flattened.0.1_0.9_split}
 The \emph{Split of the Flattened Dataset} into \emph{0.1/0.9 Train/Test Set} is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/prepare-flattened-datasets.R\#L52-L84}{Splitting into 0.1/0.9 Train/Test Set (for the Models' Tuning)} section.
 
-As above, for the \emph{default splitting}, we can load the previously cached dataset from the backup file:
+As above, for the \emph{Default Splitting}, we can load the previously cached dataset from the backup file:
 
 \begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
 ## The Flattened Split of the 0.1/0.9 Train/Test Set 
@@ -2684,7 +2684,7 @@ The \emph{identification and retraining of the best KNN+PCA MCC model} feature i
 
 \hfill\break
 
-The script section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/2.knn\%2Bpca.re-train.best-k.R\#L18-L83}{Load Default (Flattened) Training Set} extracts the \emph{Training subset} from the \emph{Flattened Train/Test Set} prepared by \emph{default splitting}, as \hyperref[ds_flattened.default_split]{described above} in the \hyperref[splitting-the-flattened-training-set]{Splitting the Flattened Training Set} section, after loading it from cache.
+The script section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/2.knn\%2Bpca.re-train.best-k.R\#L18-L83}{Load Default (Flattened) Training Set} extracts the \emph{Training subset} from the \emph{Flattened Train/Test Set} prepared by the \emph{Default Splitting}, as \hyperref[ds_flattened.default_split]{described above} in the \hyperref[splitting-the-flattened-training-set]{Splitting the Flattened Training Set} section, after loading it from cache.
 
 \begin{noteblock}
 As in the \hyperref[knn_pca_mcc.build]{Model Building and Tuning} section, the custom helper function \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R\#L227}{load\_datasets} is used, but this time for loading the \hyperref[ds_flattened.default_split]{Default Split of the Flattened Dataset}
@@ -2906,7 +2906,7 @@ The \emph{KNN+PCA MCC best model evaluation} feature is implemented in the \href
 
 \hfill\break
 
-The script section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/3.knn\%2Bpca.best-eval.R\#L14-L81}{Load Default (Flattened) Test Set} extracts the \emph{Test subset} from the \emph{Flattened Train/Test Set} prepared by the \emph{default splitting}, as \hyperref[ds_flattened.default_split]{described above} in the \hyperref[splitting-the-flattened-training-set]{Splitting the Flattened Training Set} section, after it is loaded from the cache.
+The script section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/3.knn\%2Bpca.best-eval.R\#L14-L81}{Load Default (Flattened) Test Set} extracts the \emph{Test subset} from the \emph{Flattened Train/Test Set} prepared by the \emph{Default Splitting}, as \hyperref[ds_flattened.default_split]{described above} in the \hyperref[splitting-the-flattened-training-set]{Splitting the Flattened Training Set} section, after it is loaded from the cache.
 As before, the custom helper function \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R\#L227}{load\_datasets} loads the \emph{Train/Test} set.
 
 Below is the simplified \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn\%2Bpca-mcc/3.knn\%2Bpca.best-eval.R\#L14-L81}{code snippet} that performs the operation:
@@ -3161,10 +3161,12 @@ plots.args <-
     predicted.values = knn_pca.eval.results$predicted,
     model_type = "MCC",
     alg_name = "kNN+PCA",
-    pca.plot_title = "Per-Class Accuracy for the kNN+PCA MCC Model",
+    roc.plot_title = "ROC Curves for the kNN+PCA MCC Model",
+    pca.plot_title = "Per-Class Accuracy (PCA) for the kNN+PCA MCC Model",
     pca.export_img.file_name = "knn+pca-mcc.best.eval.pca.png",
     pca.export_img.dir = knn_pca.data.plots.dat.dir,
     plots_dat.file = knn_pca.eval.plots_dat.file,
+    cm.plot_title = "Confusion Matrix for the kNN+PCA MCC Model",
     cm.export.img_file = knn_pca.eval.conf.mx.img_file,
     cm.print.image = T
     )
@@ -3845,7 +3847,7 @@ fit_rf.mtry.best <- ifelse(acc.final_tuned.max > acc.fine_tuned.max,
 
 \hfill\break
 
-As with the \hyperref[knn_pca_mcc.retraining_best]{\emph{kNN+PCA MCC} Final Model Retraining} feature, the script section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R\#L79-L197}{Load Default Flattened Train/Test Set} loads the pre-prepared, cached \emph{Flattened Train/Test Set} prepared by the \emph{default splitting} \hyperref[ds_flattened.default_split]{described above} in the \hyperref[splitting-the-flattened-training-set]{Splitting the Flattened Training Set} section, but this time it uses both the \emph{Train} and \emph{Test} subsets for \emph{retraining and evaluating the best model}.
+As with the \hyperref[knn_pca_mcc.retraining_best]{\emph{kNN+PCA MCC} Final Model Retraining} feature, the script section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/rf-mcc/2.rf-retraining.best-par.R\#L79-L197}{Load Default Flattened Train/Test Set} loads the pre-prepared, cached \emph{Flattened Train/Test Set} prepared by the \emph{Default Splitting} \hyperref[ds_flattened.default_split]{described above} in the \hyperref[splitting-the-flattened-training-set]{Splitting the Flattened Training Set} section, but this time it uses both the \emph{Train} and \emph{Test} subsets for \emph{retraining and evaluating the best model}.
 
 \begin{noteblock}
 As already mentioned, the custom helper function \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R\#L227}{load\_datasets} is used to loads datasets for the \emph{RF MCC} model.
@@ -4028,10 +4030,12 @@ plots.args <-
     predicted.values = fit_rf.final$test$predicted,
     model_type = "MCC",
     alg_name = "Random Forest",
+    roc.plot_title = "ROC Curves for the RF MCC Model",
     pca.plot_title = "Per-Class Accuracy for the RF MCC Model",
     pca.export_img.file_name = "rf-mcc.final.eval.pca.png",
     pca.export_img.dir = data.models.rf.plots.dat.dir,
     plots_dat.file = rf_tuned.eval.plots_dat.file,
+    cm.plot_title = "Confusion Matrix for the RF MCC Model",
     cm.export.img_file = rf_tuned.eval.conf.mx.img_file,
     cm.print.image = T
   )
@@ -4046,13 +4050,6 @@ plots.args <-
 Below are the visual presentations of the \emph{RF MCC final model evaluation results} produced by the helper script \href{appndx_b.model_visual.shared}{model-visualization.shared.R}.
 
 \pandocbounded{\includegraphics[keepaspectratio]{C:/git/edx/ds/capstone/edx.capstone.choose-your-own/reports/HW-Chars.Recognition.Site/index_files/figure-latex/rf_mcc@visulalization$roc-1.pdf}}
-
-\begin{lstlisting}[language=R]
-plots.args$PCA$export_img.height <- 8
-plots.args$PCA$export_img.width <- 6
-
-plots.dat$PCA <- barPlot.accuracy_by_class(plots.args)
-\end{lstlisting}
 
 \begin{flushleft}\includegraphics[width=1\linewidth]{index_files/figure-latex/rf_mcc@visulalization$pca-1} \end{flushleft}
 
@@ -4078,7 +4075,7 @@ We develop our DL models using the \href{https://rstudio.r-universe.dev/keras3}{
 
 \end{noteblock}
 
-\subsection{\texorpdfstring{Based on \emph{Dense Neural Network} (\emph{DNN}-Based) \emph{MCC} Models}{Based on Dense Neural Network (DNN-Based) MCC Models}}\label{dnn_mcc_models}
+\subsection{\texorpdfstring{\emph{Multi-Class Classifier (MCC)} Based on \emph{Dense Neural Network (DNN)}}{Multi-Class Classifier (MCC) Based on Dense Neural Network (DNN)}}\label{dnn_mcc_models}
 
 We begin with a \emph{Fully Connected} or \href{https://liora.io/en/dense-neural-networks-understanding-their-structure-and-function}{\emph{Dense} Neural Network} \emph{(DNN)} architecture in this section and will later, in the \hyperref[cnn_mcc_models]{next section}, build and optimize a more sophisticated \href{https://builtin.com/machine-learning/fully-connected-layer}{Convolutional Neural Network} \emph{(CNN)-based Multiclass Classifier (MCC)} model, which, as we expect, will be the \textbf{best solution} for our project.
 
@@ -4094,67 +4091,72 @@ In the next subsection, \hyperref[dnn-based-mcc-model-tuner]{DNN-Based MCC Model
 
 The \emph{DNN-based Basic (DNNB) MCC model building} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R}{1.dnnb-mcc.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L456}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L420-L571}{DNN-Based Basic MCC Model} section during execution, provided that the operation's cached result does not yet exist.
 
-\subparagraph{\texorpdfstring{Load \emph{Default Training Set}}{Load Default Training Set}}\label{dnnb.train_set.tuning}
+\subparagraph{\texorpdfstring{Load the \emph{Normalized Default Training Set}}{Load the Normalized Default Training Set}}\label{dnnb.train_set.tuning}
 
 \hfill\break
 
-The script section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R\#L16-L100}{Load Default Training Set} extracts the \emph{Training subset} from the \emph{Default Train/Test Set} prepared by \emph{default splitting}, as described above in the \hyperref[ds_norm.train_split]{Normalized Training Set Splits} section, after loading it from cache.
+The script section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R\#L16-L99}{Load the Normalized Default Training Set} extracts the \emph{Training subset} from the \emph{Default Train/Test Set} prepared by the \emph{Default Splitting}, as described above in the \hyperref[ds_norm.train_split]{Normalized Training Set Splits} section, after loading it from cache.
 
-\begin{noteblock}
-As in the \hyperref[knn_pca_mcc.build]{Model Building and Tuning} section, the custom helper function \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R\#L227}{load\_datasets} is used, but this time for loading the \hyperref[ds_flattened.default_split]{Default Split of the Flattened Dataset}
-
-\end{noteblock}
-
-Below is the simplified \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R\#L18-L82}{code snippet} that performs the operation:
+This is performed by the custom function \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R\#L251}{load.train\_set} defined in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R\#L5-L291}{Data Loading} section of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R\#L251}{data-helper.R} script, which is executed from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R\#L18:}{client script code}.
 
 \begin{lstlisting}[language=R]
-### Load Default (Flattened) Training Set
-stopifnot(file.exists(ds.flatten.split.file))
-ds <- load_datasets(ds.flatten.split.file)
+## Load Default Training Set
+put_log("Loading the Training Set of the standardized image data...")
+train_set <- (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L251}{load.train_set}@*)(ds.split.train_0.8.backup.path)
 \end{lstlisting}
 
 \begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
-## Function `load_datasets`: Loading dataset from the backup file... 
-## Function `load_datasets`:
-## The dataset has been loaded from the following backup file:
-## data/dataset/train/ds.flatten.20%test-split.rds
+## The Training Set of the standardized image data 
+## has been loaded from the following file:
+## data/dataset/train/ds.split.train_0.8.backup.rds
 \end{lstlisting}
 
-\protect\phantomsection\label{knn_pca.ds_struct}
+\protect\phantomsection\label{dnnb.train_set.struct}
 \begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
-## The Default Flattened Train/Test Set has the follwoing structure:
+## The Default Train Set has the follwoing structure:
 ## List of 2
-##  $ train:List of 2
-##   ..$ x           : logi [1:132912, 1:784] FALSE FALSE FALSE FALSE FALSE FALSE ...
-##   .. ..- attr(*, "dimnames")=List of 2
-##   .. .. ..$ : chr [1:132912] "B" "D" "Q" "S" ...
-##   .. .. ..$ : chr [1:784] "1" "2" "3" "4" ...
-##   ..$ class_groups:List of 2
-##   .. ..$ classID     : Factor w/ 39 levels "#","$","&","@",..: 16 18 30 32 19 8 6 35 39 7 ...
-##   .. ..$ groupByClass: tibble [39 x 2] (S3: tbl_df/tbl/data.frame)
-##   .. .. ..$ classID: Factor w/ 39 levels "#","$","&","@",..: 1 2 3 4 5 6 7 8 9 10 ...
-##   .. .. ..$ n      : int [1:39] 3408 3408 3408 3408 3408 3408 3408 3408 3408 3408 ...
-##  $ test :List of 3
-##   ..$ x           : logi [1:33267, 1:784] FALSE FALSE FALSE FALSE FALSE FALSE ...
-##   .. ..- attr(*, "dimnames")=List of 2
-##   .. .. ..$ : chr [1:33267] "B" "W" "B" "G" ...
-##   .. .. ..$ : chr [1:784] "1" "2" "3" "4" ...
-##   ..$ files       : chr [1:33267(1d)] "data/raw/Vaibs.HW-Chars/Train/B/2306.jpg" "data/raw/Vaibs.HW-Chars/Train/W/6426.jpg" "data/raw/Vaibs.HW-Chars/Train/B/1684.jpg" "data/raw/Vaibs.HW-Chars/Train/G/_1_1686.jpg" ...
-##   .. ..- attr(*, "dimnames")=List of 1
-##   .. .. ..$ : chr [1:33267] "B" "W" "B" "G" ...
-##   ..$ class_groups:List of 2
-##   .. ..$ classID     : Factor w/ 39 levels "#","$","&","@",..: 16 36 16 21 10 14 1 19 26 25 ...
-##   .. ..$ groupByClass: tibble [39 x 2] (S3: tbl_df/tbl/data.frame)
-##   .. .. ..$ classID: Factor w/ 39 levels "#","$","&","@",..: 1 2 3 4 5 6 7 8 9 10 ...
-##   .. .. ..$ n      : int [1:39] 853 853 853 853 853 853 853 853 853 853 ...
+##  $ x           : logi [1:132912, 1:28, 1:28] FALSE FALSE FALSE FALSE FALSE FALSE ...
+##   ..- attr(*, "dimnames")=List of 3
+##   .. ..$ : chr [1:132912] "B" "D" "Q" "S" ...
+##   .. ..$ : NULL
+##   .. ..$ : NULL
+##  $ class_groups:List of 2
+##   ..$ classID     : Factor w/ 39 levels "#","$","&","@",..: 16 18 30 32 19 8 6 35 39 7 ...
+##   ..$ groupByClass: tibble [39 x 2] (S3: tbl_df/tbl/data.frame)
+##   .. ..$ classID: Factor w/ 39 levels "#","$","&","@",..: 1 2 3 4 5 6 7 8 9 10 ...
+##   .. ..$ n      : int [1:39] 3408 3408 3408 3408 3408 3408 3408 3408 3408 3408 ...
 \end{lstlisting}
 
+The following code snippet extracts the objects we need to train the model:
+
 \begin{lstlisting}[language=R]
-x_train <- ds$train$x
+x_train <- train_set$x
+y.train.groups <- train_set$class_groups
+rm(train_set)
+
+y_train <- as.array(as.integer(y.train.groups$classID) - 1)
 \end{lstlisting}
 
 \begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
-## The Train set is balanced with respect to the set of classes:
+## The `y_train` object data structure 
+## (contains the set of Target Labels):
+##  num [1:132912(1d)] 15 17 29 31 18 7 5 34 38 6 ...
+\end{lstlisting}
+
+Next, the code snippet below verifies the \emph{Train Set} consistency:
+
+\begin{lstlisting}[language=R]
+stopifnot(sum(as.character(y.train.groups$classID) != rownames(x_train)) == 0)
+
+stopifnot(min(y_train) == 0,
+          max(y_train) == N.classes - 1,
+          dim(y_train) == nrow(x_train))
+\end{lstlisting}
+
+Finally, we have the \emph{balanced training dataset} as follows:
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
+## The Training set is balanced with respect to the set of classes:
 ## # A tibble: 39 x 2
 ##    classID     n
 ##    <fct>   <int>
@@ -4199,26 +4201,119 @@ x_train <- ds$train$x
 ## 39 Z        3408
 \end{lstlisting}
 
+\subparagraph{Define and Train the Model}\label{dnnb.train}
+
+\hfill\break
+
+Section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R\#L100-L127}{Analyzing Image Data} implements a quick analysis of the image data, based on the \href{https://www.heatonresearch.com/}{Heaton Research} article \href{https://www.heatonresearch.com/2017/06/01/hidden-layers.html}{The Number of Hidden Layers} by \href{https://www.heatonresearch.com/about/}{Jeff Heaton}, to determine the \emph{DNN} architecture for the model we are currently building\autocite{JH_NHL2017-06-01}:
+
 \begin{lstlisting}[language=R]
-y_train <- ds$train$class_groups$classID
-rm(ds)
+max_img_pixels <- max(rowSums(x_train))
+n.hl.units <- ceiling(std_img.side^2/3*2 + N.classes)
 \end{lstlisting}
 
 \begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
-## The `y_train` object data structure (contains the set of Target Labels):
-## Factor w/ 39 levels "#","$","&","@",..: 16 18 30 32 19 8 6 35 39 7 ...
+## The maximum number of pixels in the most densely filled image 
+## among all images in the dataset:: 588
 \end{lstlisting}
 
-Finally, the code snippet below verifies the \emph{Train Set} consistency:
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
+## For the couple of hidden layers of our first DL model, 
+## we will choose `n.hl.units = 562` neurons, which meets the value 
+## suggested by the rule-of-thumb methods, 
+## and also does not exceed the maximum number of black pixels (588) 
+## making up every (pre-processed) image contained in the training set.
+\end{lstlisting}
+
+The section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R\#L140-L161}{Defining \& Compiling the Model} defines and compiles our first basic \emph{(DNN-based) Deep Learning (DL)} model:
 
 \begin{lstlisting}[language=R]
-stopifnot(sum(as.character(y_train) != rownames(x_train)) == 0)
-stopifnot(nrow(x_train) == length(y_train))
+dnnb_mcc.inputs <- layer_input(shape = c(std_img.side,
+                                         std_img.side))
+
+dnnb_mcc.outputs <- dnnb_mcc.inputs |>
+  layer_flatten() |>
+  layer_dense(units = n.hl.units, activation = "relu") |>
+  layer_dropout(rate = 0.25) |> 
+  layer_dense(units = N.classes, activation = "softmax")
+
+
+dnnb_mcc <- keras_model(dnnb_mcc.inputs, dnnb_mcc.outputs)
+
+dnnb_mcc |> compile(loss = "sparse_categorical_crossentropy",
+                           optimizer = keras3::optimizer_adamax(0.001),
+                           metrics = "accuracy")
 \end{lstlisting}
 
-\subparagraph{Define \& Train the Model}\label{dnnb.train}
+Figure \ref{fig:dnnb-architecture} below presents the \emph{DNNB MCC} model architecture.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={\label{fig:dnnb-architecture}The DNN-based Basic MMC Model Architecture}]{C:/git/edx/ds/capstone/edx.capstone.choose-your-own/reports/HW-Chars.Recognition.Site/index_files/figure-latex/dnnb-architecture-1.pdf}}
+\caption{\label{fig:dnnb-architecture}The DNN-based Basic MMC Model Architecture}
+\end{figure}
 
 \hfill\break
+
+The \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/1.dnnb-mcc.R\#L159-L218}{Training the Model} section implements the \emph{model training} feature.
+The following \emph{code snippet} below trains the model and saves it, along with the training history, to the corresponding backup files on disk:
+
+\begin{lstlisting}[language=R]
+dnnb_mcc.callbacks <- list(
+  callback_early_stopping(patience = 3, monitor = 'val_accuracy'),
+  callback_model_checkpoint(filepath = dnnb_mcc.checkpoint.file.tmpl,
+                            monitor = "val_loss",
+                            save_best_only = TRUE,
+                            verbose = 1)
+)
+
+put_log("Training the BDNNB MCC Model...")
+start <- put_start_date()
+
+cl <- makeCluster(N_pcCores)
+registerDoParallel(cl)
+
+dnnb_mcc.train_history <- dnnb_mcc |>
+  fit(x_train, 
+      y_train, 
+      epochs = 100, 
+      # batch_size = 128, 
+      callbacks = dnnb_mcc.callbacks,
+      validation_split = 0.2
+  )
+
+stopCluster(cl)
+stopImplicitCluster()
+
+put_log("Saving pre-trained BDNNB MCC Model...")
+keras3::save_model(dnnb_mcc,
+                   filepath = dnnb_mcc.file,
+                   overwrite = T)
+
+put_log("Saving the BDNNB MCC Model History...")
+saveRDS(dnnb_mcc.train_history,
+        file = dnnb_mcc.train_history.file)
+\end{lstlisting}
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
+## The BDNNB MCC Model has been trained 
+## and saved in the following file:
+##   data/models/dl.keras3/dnn-mcc/basic/dnnb_mcc.pre-trained.keras
+\end{lstlisting}
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
+## The BDNNB MCC Model History has been saved 
+## in the following file:
+##   data/models/dl.keras3/dnn-mcc/basic/dnnb_mcc.train_history.rds
+\end{lstlisting}
+
+Figure \ref{fig:dnnb-train-history-plot} below provides a visual presentation of the \emph{DNNB MCC} model's training history.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={\label{fig:dnnb-train-history-plot}The DNN-based Basic MMC Model Train History}]{C:/git/edx/ds/capstone/edx.capstone.choose-your-own/reports/HW-Chars.Recognition.Site/index_files/figure-latex/dnnb-train-history-plot-1.pdf}}
+\caption{\label{fig:dnnb-train-history-plot}The DNN-based Basic MMC Model Train History}
+\end{figure}
 
 \paragraph{\texorpdfstring{The \emph{DNNB MCC} Model Evaluation}{The DNNB MCC Model Evaluation}}\label{dnnb.evaluation}
 
@@ -4226,17 +4321,349 @@ stopifnot(nrow(x_train) == length(y_train))
 
 The \emph{DNNB MCC model evaluation} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/2.dnnb-mcc.eval.R}{2.dnnb-mcc.eval.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L464}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L420-L571}{DNN-Based Basic MCC Model} section during execution, provided that the operation's cached result does not yet exist.
 
-\subparagraph{\texorpdfstring{Prepare \emph{Test Set}}{Prepare Test Set}}\label{dnnb.eval.test_set}
+\subparagraph{\texorpdfstring{Load the \emph{Normalized Default Test Set}}{Load the Normalized Default Test Set}}\label{dnnb.test_set.tuning}
 
 \hfill\break
+
+The script section \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/2.dnnb-mcc.eval.R\#L12-L95}{Load the Normalized Default Test Set} extracts the \emph{Test subset} from the \emph{NDefault Train/Test Set} prepared by the \emph{Default Splitting}, as described above in the \hyperref[ds_norm.test_split]{Normalized Training Set Splits} section, after loading it from cache.
+
+This is performed by the custom function \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R\#L256}{load.test\_set} defined in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R\#L5-L291}{Data Loading} section of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R\#L256}{data-helper.R} script, which is executed from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/2.dnnb-mcc.eval.R\#L15:}{client script code}.
+
+\begin{lstlisting}[language=R]
+## Load Default Test Set
+put_log("Loading the Test Set of the standardized image data...")
+test_set <- (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L256}{load.test_set}@*)(ds.split.train_0.8.backup.path)
+\end{lstlisting}
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
+## The Test Set of the standardized image data 
+## has been loaded from the following file:
+## data/dataset/train/ds.split.train_0.8.backup.rds
+\end{lstlisting}
+
+\protect\phantomsection\label{dnnb.test_set.struct}
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
+## The Normalized Default Test Set 
+## has the follwoing structure:
+## List of 2
+##  $ x           : logi [1:33267, 1:28, 1:28] FALSE FALSE FALSE FALSE FALSE FALSE ...
+##   ..- attr(*, "dimnames")=List of 3
+##   .. ..$ : chr [1:33267] "B" "W" "B" "G" ...
+##   .. ..$ : NULL
+##   .. ..$ : NULL
+##  $ class_groups:List of 2
+##   ..$ classID     : Factor w/ 39 levels "#","$","&","@",..: 16 36 16 21 10 14 1 19 26 25 ...
+##   ..$ groupByClass: tibble [39 x 2] (S3: tbl_df/tbl/data.frame)
+##   .. ..$ classID: Factor w/ 39 levels "#","$","&","@",..: 1 2 3 4 5 6 7 8 9 10 ...
+##   .. ..$ n      : int [1:39] 853 853 853 853 853 853 853 853 853 853 ...
+\end{lstlisting}
+
+The following code snippet extracts the objects we need to test the model:
+
+\begin{lstlisting}[language=R]
+x_test <- test_set$x
+y.test.groups <- test_set$class_groups
+rm(test_set)
+
+y_test <- as.array(as.integer(y.test.groups$classID) - 1)
+\end{lstlisting}
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
+## The `y_test` object data structure 
+## (contains the set of Target Labels):
+##  num [1:33267(1d)] 15 35 15 20 9 13 0 18 25 24 ...
+\end{lstlisting}
+
+Next, the code snippet below verifies the \emph{Test Set} consistency:
+
+\begin{lstlisting}[language=R]
+stopifnot(sum(as.character(y.test.groups$classID) != rownames(x_test)) == 0)
+
+stopifnot(min(y_test) == 0,
+          max(y_test) == N.classes - 1,
+          dim(y_test) == nrow(x_test))
+\end{lstlisting}
+
+Finally, we have the \emph{balanced test dataset} as follows:
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\footnotesize\color{darkgray}]
+## The Test set is balanced with respect to the set of classes:
+## # A tibble: 39 x 2
+##    classID     n
+##    <fct>   <int>
+##  1 #         853
+##  2 $         853
+##  3 &         853
+##  4 @         853
+##  5 0         853
+##  6 1         853
+##  7 2         853
+##  8 3         853
+##  9 4         853
+## 10 5         853
+## 11 6         853
+## 12 7         853
+## 13 8         853
+## 14 9         853
+## 15 A         853
+## 16 B         853
+## 17 C         853
+## 18 D         853
+## 19 E         853
+## 20 F         853
+## 21 G         853
+## 22 H         853
+## 23 I         853
+## 24 J         853
+## 25 K         853
+## 26 L         853
+## 27 M         853
+## 28 N         853
+## 29 P         853
+## 30 Q         853
+## 31 R         853
+## 32 S         853
+## 33 T         853
+## 34 U         853
+## 35 V         853
+## 36 W         853
+## 37 X         853
+## 38 Y         853
+## 39 Z         853
+\end{lstlisting}
+
+\newpage
 
 \subparagraph{Evaluate the Pre-trained Model}\label{dnnb.best.eval}
 
 \hfill\break
 
+The \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/basic/2.dnnb-mcc.eval.R\#L96-L197}{DNNB MCC Model Evaluation} section implements the pretrained model evaluation feature. The following \emph{code snippet} loads the pretrained model, evaluates it, and saves the results to the cache file:
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
+## Loading pre-trained DNNB MCC Model...
+\end{lstlisting}
+
+\begin{lstlisting}[language=R]
+stopifnot(file.exists(dnnb_mcc.file))
+dnnb_mcc <- keras3::load_model(dnnb_mcc.file)
+\end{lstlisting}
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
+## The pretrained DNNB MCC Model 
+## has been loaded from the backup file:
+## data/models/dl.keras3/dnn-mcc/basic/dnnb_mcc.pre-trained.keras
+\end{lstlisting}
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
+## Evaluating the pre-trained DNNB MCC Model...
+\end{lstlisting}
+
+\begin{lstlisting}[language=R]
+dnnb_mcc.eval.result <- dnnb_mcc |> evaluate(x_test, y_test)
+\end{lstlisting}
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
+## The DNN-Based Basic MCC Model 
+## evaluation result:
+##    accuracy      loss
+## 1 0.9114438 0.2779155
+\end{lstlisting}
+
+\begin{lstlisting}[language=R]
+dnnb_mcc.eval.result$predicted.probs <- dnnb_mcc |> predict(x_test) 
+\end{lstlisting}
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
+## 1040/1040 - 2s - 2ms/step
+\end{lstlisting}
+
+\begin{lstlisting}[language=R]
+colnames(dnnb_mcc.eval.result$predicted.probs) <- Y.Labels
+head(dnnb_mcc.eval.result$predicted.probs[,1:5])
+\end{lstlisting}
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
+##                 #            $            &            @            0
+## [1,] 1.197000e-13 5.519577e-12 6.611549e-13 6.923639e-13 1.884427e-06
+## [2,] 1.962049e-07 2.525362e-10 1.657265e-08 7.042937e-09 1.277830e-06
+## [3,] 8.297788e-08 1.539967e-06 9.061006e-09 3.481001e-07 2.982129e-04
+## [4,] 8.797820e-11 1.082072e-09 7.177124e-14 3.163676e-13 3.314735e-06
+## [5,] 4.847467e-14 2.781087e-14 2.732710e-15 7.432442e-15 1.838567e-08
+## [6,] 2.946231e-11 4.008108e-11 5.217229e-15 4.560594e-14 1.451666e-07
+\end{lstlisting}
+
+\begin{lstlisting}[language=R]
+dnnb_mcc.preds.ts <- as_tensor(dnnb_mcc.eval.result$predicted.probs)
+dnnb_mcc.predictions <- dnnb_mcc.preds.ts |> op_argmax(2)
+dnnb_mcc.pred.values.idx <- dnnb_mcc.predictions$numpy()
+head(dnnb_mcc.pred.values.idx)
+\end{lstlisting}
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
+## [1] 16 36 16 21 10 14
+\end{lstlisting}
+
+\begin{lstlisting}[language=R]
+dnnb_mcc.eval.result$predicted.values <- Y.Labels[dnnb_mcc.pred.values.idx]
+head(dnnb_mcc.eval.result$predicted.values)
+\end{lstlisting}
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
+## [1] B W B G 5 9
+## Levels: # $ & @ 0 1 2 3 4 5 6 7 8 9 A B C D E F G H I J K L M N P Q R S T U V W X Y Z
+\end{lstlisting}
+
+\begin{lstlisting}[language=R]
+targets.idx <- y_test + 1
+dnnb_mcc.eval.result$targets <- Y.Labels[targets.idx]
+\end{lstlisting}
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
+## The overall DNN-Based Basic MCC Model accuracy: 0.911443773108486
+\end{lstlisting}
+
+\begin{lstlisting}[language=R]
+put_log("Saving the DNN-Based Basic MCC Model  
+Evaluation Result object...")
+saveRDS(dnnb_mcc.eval.result,
+        file = dnnb_mcc.eval.result.file)
+\end{lstlisting}
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
+## The DNN-Based Basic MCC Model  
+## Evaluation Result object has been trained 
+## and saved to the following file:
+##   data/models/dl.keras3/dnn-mcc/basic/dnnb_mcc.eval.result.rds
+\end{lstlisting}
+
+\paragraph{Evaluation Results}\label{evaluation-results}
+
+\hfill\break
+
+\newpage
+
+\paragraph{\texorpdfstring{The \emph{DNNB MCC} Evaluation Results}{The DNNB MCC Evaluation Results}}\label{dnnb.eval_results}
+
+The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L350}{code snippet} from the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L473-L572}{Visualization of Evaluation Results} subsection of the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L421-L572}{DNN-Based Basic MCC Model} section of the \emph{orchestrator script} loads the \emph{DNNB MCC model evaluation results} from the cache file:
+
+\begin{lstlisting}[language=R]
+stopifnot(file.exists(dnnb_mcc.eval.result.file))
+dnnb_mcc.eval.result <- readRDS(dnnb_mcc.eval.result.file)
+\end{lstlisting}
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
+## The DNNB MCC Model Evaluation Result object 
+## has been loaded from the following file::
+## data/models/dl.keras3/dnn-mcc/basic/dnnb_mcc.eval.result.rds
+\end{lstlisting}
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
+## The DNNB MCC Model Evaluation Result accuracy: 0.911443769931793
+\end{lstlisting}
+
+The \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L246}{code snippet} below updates and renders the \emph{Result Table} after loading it from cache.
+After that, it re-caches the updated table in the dedicated file:
+
+\begin{lstlisting}[language=R]
+stopifnot(file.exists(tblResults.rf.backup))
+tblResults.rf <- readRDS(tblResults.rf.backup)
+\end{lstlisting}
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
+## The Results Table for `RF MCC` Model 
+## has been loading from the following file:
+## data/models/rf-mcc/tblResults.rf.backup.rds
+\end{lstlisting}
+
+\begin{lstlisting}[language=R]
+tblResults.dnnb <- tblResults.rf |> 
+  (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L19}{tblResults.AddRow}@*)(
+    method = "DNN Basic",
+    acc_value = dnnb_mcc.eval.result$accuracy,
+    loss = dnnb_mcc.eval.result$loss,
+    comment = "Dense Neural Network (DNN) Based Basic MCC model"
+  )
+
+(*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L82}{tblResults.kable}@*)(tblResults.dnnb)
+
+put_log("Saving Results Table for `DNNB MCC` Model...")
+saveRDS(tblResults.dnnb,
+        file = tblResults.dnnb.backup)
+\end{lstlisting}
+
+\begin{tabular}{>{\raggedright\arraybackslash}p{10em}>{\centering\arraybackslash}p{5em}>{\raggedright\arraybackslash}p{5em}>{\raggedright\arraybackslash}p{20em}}
+\toprule
+\textbf{Method} & \textbf{Accuracy} & \textbf{Loss} & \textbf{Comment}\\
+\midrule
+kNN+PCA & 0.8632278 & 0.1367722 & Fine-tuned using Principal Component Analysis (PCA) 
+integrated with k-Nearest Neighbors (kNN) Multiclass Classification (MCC).\\
+RF & 0.8855923 & 0.1144077 & Fine-tuned using Random Forest (RF) MCC.\\
+DNN Basic & 0.9114438 & 0.2779155 & Dense Neural Network (DNN) Based Basic MCC model\\
+\bottomrule
+\end{tabular}
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
+## The Results Table for `DNNB MCC` Model 
+## has been saved to the following file:
+## data/models/dl.keras3/dnn-mcc/basic/tblResults.dnnb.backup.rds
+\end{lstlisting}
+
+\newpage
+
+\subparagraph{Visualization of the Results}\label{visualization-of-the-results-2}
+
+\hfill\break
+
+The following \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L545}{code snippet} prepares the input parameters for the \emph{visualization script} based on the \emph{model evaluation results}:
+
+\begin{lstlisting}[language=R]
+#' Initialize the `plots.args` object containing argument values 
+#' for the visualization helper functions being called in the following script 
+#' about to launch:
+plots.args <- 
+  (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L625}{init.plots_args}@*)(
+    targets = dnnb_mcc.eval.result$targets,
+                          predicted.probabilities =                     dnnb_mcc.eval.result$predicted.probs,
+    predicted.values = dnnb_mcc.eval.result$predicted.values,
+    plots_dat.file = dnnb_mcc.eval.plots_dat.file,
+    model_type = "Basic MCC",
+    alg_name = "DNN",
+    roc.plot_title = "ROC Curves for the DNNB MCC Model",
+    pca.plot_title = "Per-Class Accuracy (PCA) for the DNNB MCC Model",
+    pca.export_img.file_name = "dnnb-mcc.eval.pca.png",
+    pca.export_img.dir = dnnb_mcc.plots.dat.dir,
+    cm.plot_title = "Confusion Matrix for the DNNB MCC Model",
+    cm.export.img_file = dnnb_mcc.eval.cm_img.file,
+    cm.print.image = T
+    )
+\end{lstlisting}
+
+\begin{lstlisting}[style=routput, basicstyle=\ttfamily\scriptsize\color{darkgray}]
+## The `plots.args` object of class `modelEvalResultPlotArgs` 
+## has been created for use to generate a visual representation 
+## of the DNNB MCC model evaluation results.
+\end{lstlisting}
+
+Below are the visual presentations of the \emph{DNN MCC model evaluation results} produced by the helper script \href{appndx_b.model_visual.shared}{model-visualization.shared.R}.
+
+\pandocbounded{\includegraphics[keepaspectratio]{C:/git/edx/ds/capstone/edx.capstone.choose-your-own/reports/HW-Chars.Recognition.Site/index_files/figure-latex/dnnb@visulalization$roc-1.pdf}}
+
+\begin{flushleft}\includegraphics[width=1\linewidth]{index_files/figure-latex/dnnb@visulalization$pca-1} \end{flushleft}
+
+\begin{flushleft}\includegraphics[width=1\linewidth]{index_files/figure-latex/dnnb@visulalization$cm-1} \end{flushleft}
+
 \newpage
 
 \subsubsection{DNN-Based MCC Model Tuner}\label{dnn-based-mcc-model-tuner}
+
+Now, let's optimize our first DNN-based MCC model.
+As mentioned earlier, at the beginning of the \hyperref[dnnb_model]{previous section}, we tune our \emph{Deep Learning} models using the \href{https://eagerai.github.io/kerastuneR/}{R interface to Keras Tuner}.
+
+\begin{noteblock}
+The article \href{https://machinecurve.com/index.php/2020/06/09/automating-neural-network-configuration-with-keras-tuner}{Automating neural network configuration with Keras Tuner} written by \href{https://www.linkedin.com/in/christianversloot/}{Christian Versloot} provides insight into using the \href{https://keras.io/keras_tuner/}{Keras Tuner framework}.
+
+\end{noteblock}
 
 \paragraph{Model Tuner}\label{tdnn.build}
 
@@ -4244,7 +4671,7 @@ The \emph{DNNB MCC model evaluation} feature is implemented in the \href{https:/
 
 The \emph{DNN-based MCC model tuning} feature is implemented in the \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/tuner/1.dnn-mcc.tuner.R}{1.dnn-mcc.tuner.R} script, which the \emph{orchestrator} script \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L618}{conditionally invokes} from its \href{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R\#L572-L734}{DNN-Based MCC Model Tuner} section during execution, provided the operation's cached result does not yet exist.
 
-\subparagraph{\texorpdfstring{Prepare \emph{Training Set}}{Prepare Training Set}}\label{tdnn.train_set.tuning}
+\subparagraph{Load Normalized 0.1/0.9 Train/Test Set}\label{tdnn.train_set.tuning}
 
 \hfill\break
 
@@ -6149,7 +6576,7 @@ plots.dat$PCA <- barPlot.accuracy_by_class(plots.args)
 ## # A tibble: 1 x 7
 ##   format width height colorspace matte filesize density
 ##   <chr>  <int>  <int> <chr>      <lgl>    <int> <chr>  
-## 1 PNG     1800   2400 sRGB       FALSE   107677 118x118
+## 1 PNG     2103   2931 sRGB       FALSE   119284 118x118
 \end{lstlisting}
 
 \begin{flushleft}\includegraphics[width=1\linewidth]{index_files/figure-latex/appndx_b@model_visual.shared$pca-1} \end{flushleft}
@@ -6170,7 +6597,7 @@ plots.dat$CM <- plot.confusion_matrix(plots.args)
 ## # A tibble: 1 x 7
 ##   format width height colorspace matte filesize density
 ##   <chr>  <int>  <int> <chr>      <lgl>    <int> <chr>  
-## 1 PNG     2418   3931 sRGB       FALSE  1027113 118x118
+## 1 PNG     2103   2931 sRGB       FALSE   867013 118x118
 \end{lstlisting}
 
 \begin{flushleft}\includegraphics[width=1\linewidth]{index_files/figure-latex/appndx_b@model_visual.shared$cm-1} \end{flushleft}

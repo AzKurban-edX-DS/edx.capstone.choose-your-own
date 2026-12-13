@@ -757,7 +757,7 @@ The same is true for the *0.1/0.9 Train/Test Set*. Let's verify this.
 ::: { #ds_flattened.0.1_0.9_split .sidebar }
 The *Split of the Flattened Dataset* into *0.1/0.9 Train/Test Set* is implemented in the [Splitting into 0.1/0.9 Train/Test Set (for the Models' Tuning)](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/prepare-flattened-datasets.R#L52-L84) section.
 
-As above, for the *default splitting*, we can load the previously cached dataset from the backup file:
+As above, for the *Default Splitting*, we can load the previously cached dataset from the backup file:
 
 ```{r ds.flattened0.1split@print_backup_flle_name, echo=FALSE}
 print_log("The Flattened Split of the 0.1/0.9 Train/Test Set 

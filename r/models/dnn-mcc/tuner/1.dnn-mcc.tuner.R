@@ -26,15 +26,15 @@ start <- put_start_date()
 # options(timeout = max(1000, getOption("timeout")))
 # options(expressions = 50000) # Increases nesting limit if needed
 
-## Prepare Input Datasets for the DNN MCC Model Tuning -------------------------
+## Load Normalized 0.1/0.9 Train/Test Set --------------------------------------
 
-put_log("Loading the Input Datasets of standardized image data...")
+put_log("Loading the Input Datasets of the standardized image data...")
 ds <- load_datasets(ds.split.train_0.1.file)
 train_set <- ds$train
 test_set <- ds$test
 rm(ds)
 
-put_log("The Input Dataset of standardized image data has been loaded from the following file:
+put_log("The Input Dataset of the standardized image data has been loaded from the following file:
 %1", ds.split.train_0.1.file)
 
 ### Prepare a Training Set -----------------------------------------------------

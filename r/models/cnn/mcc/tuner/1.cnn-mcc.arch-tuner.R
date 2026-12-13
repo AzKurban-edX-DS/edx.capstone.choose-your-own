@@ -17,7 +17,7 @@ train_set <- ds$train
 test_set <- ds$test
 rm(ds)
 
-put_log("The Input Dataset of standardized image data has been loaded from the following file:
+put_log("The Input Dataset of the standardized image data has been loaded from the following file:
 %1", ds.split.train_0.1.file)
 
 ### Prepare a Training Set -----------------------------------------------------

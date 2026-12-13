@@ -14,10 +14,10 @@ start <- put_start_date()
 
 ## Prepare a Training Set for Re-training the Final Model -----------------------
 
-put_log("Loading the Training Set of standardized image data...")
+put_log("Loading the Training Set of the standardized image data...")
 train_set <- load.train_set(ds.split.train_0.8.backup.path)
 
-put_log("The Training Set of standardized image data has been loaded from the following file:
+put_log("The Training Set of the standardized image data has been loaded from the following file:
 %1", ds.split.train_0.8.backup.path)
 
 
