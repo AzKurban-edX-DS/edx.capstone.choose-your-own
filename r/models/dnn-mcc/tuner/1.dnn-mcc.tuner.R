@@ -26,15 +26,15 @@ start <- put_start_date()
 # options(timeout = max(1000, getOption("timeout")))
 # options(expressions = 50000) # Increases nesting limit if needed
 
-## Prepare Input Datasets for the DNN MCC Model Tuning -------------------------
+## Load Normalized 0.1/0.9 Train/Test Set --------------------------------------
 
-put_log("Loading the Input Datasets of standardized image data...")
+put_log("Loading the Input Datasets of the standardized image data...")
 ds <- load_datasets(ds.split.train_0.1.file)
 train_set <- ds$train
 test_set <- ds$test
 rm(ds)
 
-put_log("The Input Dataset of standardized image data has been loaded from the following file:
+put_log("The Input Dataset of the standardized image data has been loaded from the following file:
 %1", ds.split.train_0.1.file)
 
 ### Prepare a Training Set -----------------------------------------------------
@@ -48,18 +48,17 @@ x_train <- train_set$x
 # storage.mode(x_train) <- "integer"
 
 # x_train <- x_train[seq(1e4),,]
-str(x_train)
-dim(x_train)
+# str(x_train)
+# dim(x_train)
 
 y.train.groups <- train_set$class_groups
 rm(train_set)
 
-stopifnot(sum(as.character(y.train.groups$classID) != rownames(x_train)) == 0)
-
-
 y_train <- as.array(as.integer(y.train.groups$classID) - 1)
-str(y_train)
-dim(y_train)
+# str(y_train)
+# dim(y_train)
+
+stopifnot(sum(as.character(y.train.groups$classID) != rownames(x_train)) == 0)
 
 stopifnot(min(y_train) == 0,
           max(y_train) == 38,
@@ -127,17 +126,17 @@ x_test <- test_set$x
 # storage.mode(x_test) <- "integer"
 
 # x_test <- x_test[seq(1e4),,]
-str(x_test)
-dim(x_test)
+# str(x_test)
+# dim(x_test)
 
 y.test.groups <- test_set$class_groups
 rm(test_set)
 
-stopifnot(sum(as.character(y.test.groups$classID) != rownames(x_test)) == 0)
-
 y_test <- as.array(as.integer(y.test.groups$classID) - 1)
-str(y_test)
-dim(y_test)
+# str(y_test)
+# dim(y_test)
+
+stopifnot(sum(as.character(y.test.groups$classID) != rownames(x_test)) == 0)
 
 stopifnot(min(y_test) == 0,
           max(y_test) == 38,
@@ -159,8 +158,6 @@ rm(y.test.groups)
 
 ## Tuning the  DNN MCC Model ---------------------------------------------------
 ### Init the Model Tuner Paths -------------------------------------------------
-
-
 tdnn_mcc.best_model.plot_img.file <- file.path(dnn_mcc.tuner.plots.dat.dir, 
                                                "tdnn-mcc.best-model.png")
 

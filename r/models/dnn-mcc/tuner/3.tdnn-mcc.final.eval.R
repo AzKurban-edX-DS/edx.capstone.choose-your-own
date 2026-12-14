@@ -10,13 +10,13 @@ stopifnot(dir.exists(dnn_mcc.tuner.dir),
           file.exists(tdnn_mcc.final.file,
                       ds.split.train_0.8.backup.path))
 
-## Prepare a Test Set for the TDNN MCC Final Model Evaluation ------------------
+## Load the Normalized Default Test Set ----------------------------------------
 start <- put_start_date()
 
-put_log("Loading the Test Set of standardized image data...")
+put_log("Loading the Test Set of the standardized image data...")
 test_set <- load.test_set(ds.split.train_0.8.backup.path)
 
-put_log("The Test Set of standardized image data has been loaded from the following file:
+put_log("The Test Set of the standardized image data has been loaded from the following file:
 %1", ds.split.train_0.8.backup.path)
 
 
@@ -114,12 +114,12 @@ put_end_date(start)
 # Time difference of 1.668308 mins
 
 tdnn_mcc.final.preds <- tdnn_mcc.final |> predict(x_test)
-str(tdnn_mcc.final.preds)
+#str(tdnn_mcc.final.preds)
 # put_end_date(start)
 # Time difference of  mins
 
 colnames(tdnn_mcc.final.preds) <- Y.Labels
-head(tdnn_mcc.final.preds[,1:5])
+#head(tdnn_mcc.final.preds[,1:5])
 #                 #            $            &            @            0
 # [1,] 1.291058e-08 2.551113e-09 1.649115e-10 3.021582e-07 1.282524e-06
 # [2,] 1.855945e-11 2.930238e-11 1.776997e-09 3.246364e-06 1.664781e-08
@@ -131,14 +131,14 @@ dim(tdnn_mcc.final.preds)
 #> [1] 33228    39
 
 tdnn_mcc.final.eval.result$predicted.probs <- tdnn_mcc.final.preds
-str(tdnn_mcc.final.eval.result)
+# str(tdnn_mcc.final.eval.result)
 
 tdnn_mcc.final.preds.ts <- as_tensor(tdnn_mcc.final.preds)
-str(tdnn_mcc.final.preds.ts)
+# str(tdnn_mcc.final.preds.ts)
 #> <tf.Tensor: shape=(684467, 39), dtype=float64, numpy=…>
 
 tdnn_mcc.final.predictions <- tdnn_mcc.final.preds.ts |> op_argmax(2)
-tdnn_mcc.final.predictions
+# tdnn_mcc.final.predictions
 #> tf.Tensor([13  4 21 ... 19  5  1], shape=(684467), dtype=int32)
 dim(tdnn_mcc.final.predictions)
 #> [1] 33228
@@ -154,10 +154,10 @@ tdnn_mcc.final.pred.values.idx <- tdnn_mcc.final.predictions$numpy()
 # max(tdnn_mcc.final.pred.values.idx)
 
 tdnn_mcc.final.pred.values <- Y.Labels[tdnn_mcc.final.pred.values.idx]
-head(tdnn_mcc.final.pred.values)
+# head(tdnn_mcc.final.pred.values)
 
 tdnn_mcc.final.eval.result$predicted.values <- tdnn_mcc.final.pred.values
-str(tdnn_mcc.final.eval.result)
+# str(tdnn_mcc.final.eval.result)
 
 
 y_test.idx <- y_test + 1

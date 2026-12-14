@@ -13,12 +13,11 @@ start <- put_start_date()
 # https://nextjournal.com/gkoehler/digit-recognition-with-keras
 # ref.bib: DL_R3_E2-S7.3
 
-## Prepare a Data Set for the Model Training -----------------------------------
-
-put_log("Loading the Training Set of standardized image data...")
+## Load the Normalized Default Training Set ------------------------------------
+put_log("Loading the Training Set of the standardized image data...")
 train_set <- load.train_set(ds.split.train_0.8.backup.path)
 
-put_log("The Training Set of standardized image data has been loaded from the following file:
+put_log("The Training Set of the standardized image data has been loaded from the following file:
 %1", ds.split.train_0.8.backup.path)
 
 
@@ -35,20 +34,20 @@ dim(x_train)
 y.train.groups <- train_set$class_groups
 rm(train_set)
 
+y_train <- as.array(as.integer(y.train.groups$classID) - 1)
+
+put_log("The `y_train` object data structure (contains the set of Target Labels):
+%1", capture.output(str(y_train)))
+
 stopifnot(sum(as.character(y.train.groups$classID) != rownames(x_train)) == 0)
 
-
-y_train <- as.array(as.integer(y.train.groups$classID) - 1)
-str(y_train)
-dim(y_train)
-
 stopifnot(min(y_train) == 0,
-          max(y_train) == 38,
+          max(y_train) == N.classes - 1,
           dim(y_train) == nrow(x_train))
 
 ### Size of the Training Set by Class ------------------------------------------
 
-put_log("The Training Set is balanced by the set of Classes:
+put_log("The Training set is balanced with respect to the set of classes:
 %1", capture.output(print(y.train.groups$groupByClass, n = N.classes)))
 {
   # A tibble: 39 × 2
@@ -99,13 +98,11 @@ put_log("The Training Set is balanced by the set of Classes:
 rm(y.train.groups)
 
 ## Analyzing Image Data --------------------------------------------------------
-
 max_img_pixels <- max(rowSums(x_train))
-# put_log("The maximum number of pixels in the Training Set images is as follows: %1",
-#         max_img_pixels)
+put_log("The maximum number of pixels in the most densely filled image 
+among all images in the dataset:: %1",
+        max_img_pixels)
 #> 593
-
-
 
 # References:
 # https://community.deeplearning.ai/t/number-of-the-hidden-units-in-hidden-layers/24916
@@ -117,11 +114,11 @@ max_img_pixels <- max(rowSums(x_train))
 # https://ijettjournal.org/assets/volume-3/issue-6/IJETT-V3I6P206.pdf
 # https://www.heatonresearch.com/2017/06/01/hidden-layers.html [JH_NHL]
 
-n.hl.units <- ceiling(std_img.side^2/3*2 + 39)
+n.hl.units <- ceiling(std_img.side^2/3*2 + N.classes)
 # 562
 
 put_log("For the couple of hidden layers of our first deep learning model, 
-we will choose %1 neurons, which meets the value suggested by the rule-of-thumb methods 
+we will choose `n.hl.units = %1` neurons, which meets the value suggested by the rule-of-thumb methods 
 (outlined in the article 'Heaton Research: The Number of Hidden Layers' [JH_NHL2017-06-01]), 
 and also does not exceed the maximum number of black pixels (%2) making up every (pre-processed) image 
 contained in the training set.",
@@ -140,11 +137,7 @@ dnnb_mcc.checkpoint.file.tmpl <-
             "dnnb_mcc.{epoch:02d}-{val_loss:.2f}.keras")
 
 ## Building DNNB MCC Model -----------------------------------------------------
-### Defining & Compiling the model ---------------------------------------------
-
-n.input_shape <- ncol(x_train)
-# 784
-
+### Defining & Compiling the Model ---------------------------------------------
 dnnb_mcc.inputs <- layer_input(shape = c(std_img.side,
                                          std_img.side))
 
@@ -160,9 +153,10 @@ dnnb_mcc <- keras_model(dnnb_mcc.inputs, dnnb_mcc.outputs)
 dnnb_mcc |> compile(loss = "sparse_categorical_crossentropy",
                            optimizer = keras3::optimizer_adamax(0.001),
                            metrics = "accuracy")
-summary(dnnb_mcc)
+put_log("The DNNB MCC model summary:
+%1", capture.output(summary(dnnb_mcc)))
 
-### Training the model ---------------------------------------------------------
+### Training the Model ---------------------------------------------------------
 
 dnnb_mcc.callbacks <- list(
   callback_early_stopping(patience = 3, monitor = 'val_accuracy'),

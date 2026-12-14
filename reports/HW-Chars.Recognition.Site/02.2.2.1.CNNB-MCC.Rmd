@@ -1,4 +1,4 @@
-### Based on *Convolutional Neural Network* (*CNN*-Based) *Multiclass Classifier (MCC)* Models
+### Based on *Convolutional Neural Network* (*CNN*-Based) *MCC* Models {#cnn_mcc_models}
 
 #### *CNN-based Basic (CNNB) MCC* Model {#cnnb_model}
 

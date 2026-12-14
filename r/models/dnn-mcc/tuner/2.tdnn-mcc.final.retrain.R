@@ -12,12 +12,12 @@ stopifnot(dir.exists(dnn_mcc.tuner.dir),
 
 start <- put_start_date()
 
-## Prepare a Training Set for Re-training the Final Model -----------------------
+## Load the Normalized Default Training Set ------------------------------------
 
-put_log("Loading the Training Set of standardized image data...")
+put_log("Loading the Training Set of the standardized image data...")
 train_set <- load.train_set(ds.split.train_0.8.backup.path)
 
-put_log("The Training Set of standardized image data has been loaded from the following file:
+put_log("The Training Set of the standardized image data has been loaded from the following file:
 %1", ds.split.train_0.8.backup.path)
 
 
@@ -112,7 +112,7 @@ if(!dir.exists(dnn_mcc.tuner.plots.dat.dir))
 if(!dir.exists(tdnn_mcc.final.checkpoints.dir))
   dir.create(tdnn_mcc.final.checkpoints.dir)
 
-### Process Re-trainnng --------------------------------------------------------
+### Process Retraining ---------------------------------------------------------
 
 put_log("Loading the Best Hyper-parameter Configuration from file...")
 tdnn_mcc.best_hp.config <- readRDS(tdnn_mcc.best_hp.config.file)
@@ -120,17 +120,12 @@ tdnn_mcc.best_hp.config <- readRDS(tdnn_mcc.best_hp.config.file)
 put_log("The Best Hyper-parameter Configuration has been loaded from the following file:
   %1", tdnn_mcc.best_hp.config.file)
 
-# restored_hp <- HyperParameters$from_config(loaded_config)
-#dnn_mcc.tuner.best_hp <- kerastuneR::HyperParameters$from_config(tdnn_mcc.best_hp.config)
-
 # Build the HyperParameters object from the configuration
 kt <- import("keras_tuner")
 dnn_mcc.tuner.best_hp <- kt$HyperParameters$from_config(tdnn_mcc.best_hp.config)
 
 
 # 1. Re-build a clean model structure using the winning hyperparams
-# tdnn_mcc.final <- dnn_mcc.tuner$hypermodel$build(dnn_mcc.tuner.best_hp)
-  
 tdnn_mcc.final <- dnn_mcc.tuner.build_model(dnn_mcc.tuner.best_hp)
 
 # print(tdnn_mcc.final)

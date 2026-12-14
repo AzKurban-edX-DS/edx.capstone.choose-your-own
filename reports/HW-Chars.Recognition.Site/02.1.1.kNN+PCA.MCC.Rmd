@@ -191,7 +191,7 @@ The *identification and retraining of the best KNN+PCA MCC model* feature is imp
 ##### Load *Default Flattened Training Set* {#knn_pca_mcc.train_set.retrain}
 \
 
-The script section [Load Default (Flattened) Training Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/2.knn%2Bpca.re-train.best-k.R#L18-L83) extracts the *Training subset* from the *Flattened Train/Test Set* prepared by *default splitting*, as [described above](#ds_flattened.default_split) in the [Splitting the Flattened Training Set] section, after loading it from cache.
+The script section [Load Default (Flattened) Training Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/2.knn%2Bpca.re-train.best-k.R#L18-L83) extracts the *Training subset* from the *Flattened Train/Test Set* prepared by the *Default Splitting*, as [described above](#ds_flattened.default_split) in the [Splitting the Flattened Training Set] section, after loading it from cache.
 
 ::: {.noteblock data-latex=""}
 As in the [Model Building and Tuning](#knn_pca_mcc.build) section, the custom helper function [load_datasets](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L227) is used, but this time for loading the [Default Split of the Flattened Dataset](#ds_flattened.default_split)
@@ -240,7 +240,6 @@ stopifnot(nrow(x_train) == length(y_train))
 ```{r knn_pca@retrain$setup, include=FALSE}
 stopifnot(file.exists(k_best.nn_pca.model.backup.path))
 k_best.nn_pca.model <- readRDS(k_best.nn_pca.model.backup.path)
-
 ```
 
 The operation starts with [loading the *pretrained model*](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/2.knn%2Bpca.re-train.best-k.R#L94) tuned on the [previous *Stage*](#knn_pca_mcc.tuning) from the cache:
@@ -321,7 +320,7 @@ The *KNN+PCA MCC best model evaluation* feature is implemented in the [3.knn+pca
 ##### Load *Default Flattened Test Set* {#knn_pca_mcc.eval.test_set}
 \
 
-The script section [Load Default (Flattened) Test Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/3.knn%2Bpca.best-eval.R#L14-L81) extracts the *Test subset* from the *Flattened Train/Test Set* prepared by the *default splitting*, as [described above](#ds_flattened.default_split) in the [Splitting the Flattened Training Set] section, after it is loaded from the cache.
+The script section [Load Default (Flattened) Test Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/3.knn%2Bpca.best-eval.R#L14-L81) extracts the *Test subset* from the *Flattened Train/Test Set* prepared by the *Default Splitting*, as [described above](#ds_flattened.default_split) in the [Splitting the Flattened Training Set] section, after it is loaded from the cache.
 As before, the custom helper function [load_datasets](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L227) loads the *Train/Test* set. 
 
 Below is the simplified [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/3.knn%2Bpca.best-eval.R#L14-L81) that performs the operation:
@@ -500,10 +499,12 @@ plots.args <-
     predicted.values = knn_pca.eval.results$predicted,
     model_type = "MCC",
     alg_name = "kNN+PCA",
-    pca.plot_title = "Per-Class Accuracy for the kNN+PCA MCC Model",
+    roc.plot_title = "ROC Curves for the kNN+PCA MCC Model",
+    pca.plot_title = "Per-Class Accuracy (PCA) for the kNN+PCA MCC Model",
     pca.export_img.file_name = "knn+pca-mcc.best.eval.pca.png",
     pca.export_img.dir = knn_pca.data.plots.dat.dir,
     plots_dat.file = knn_pca.eval.plots_dat.file,
+    cm.plot_title = "Confusion Matrix for the kNN+PCA MCC Model",
     cm.export.img_file = knn_pca.eval.conf.mx.img_file,
     cm.print.image = T
     )
