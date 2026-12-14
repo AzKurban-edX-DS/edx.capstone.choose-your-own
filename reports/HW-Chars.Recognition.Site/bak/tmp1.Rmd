@@ -137,6 +137,79 @@ header-includes:
 ```
 
 
+```{r tuner-plot, screenshot.force = TRUE, screenshot.opts = list(delay = 2), out.width = "100%"}
+kerastuneR::plot_tuner(tuner_object)
+```
+
+```{r tdnn_tuning@final_model$eval}
+
+```
+```{r tdnn_tuning@final_model$eval}
+
+```
+```{r tdnn_tuning@retrain$}
+
+```
+```{r tdnn_tuning@retrain$results}
+
+```
+
+```{r tdnn_tuning@retrain$}
+
+```
+```{r tdnn_tuning@retrain$}
+
+```
+```{r tdnn_tuning@retrain$}
+
+```
+```{r tdnn_tuning@retrain$}
+
+```
+```{r tdnn_tuning@retrain$}
+
+```
+```{r tdnn_tuning@retrain$}
+
+```
+```{r tdnn_tuning@retrain$}
+
+```
+```{r tdnn_tuning@retrain$}
+
+```
+```{r tdnn_tuning@}
+
+```
+```{r tdnn_tuning@}
+
+```
+```{r tdnn_tuning@}
+
+```
+```{r tdnn_tuning@}
+
+```
+```{r tdnn_tuning@}
+
+```
+```{r tdnn_tuning@}
+
+```
+```{r tdnn_tuning@}
+
+```
+```{r tdnn_tuning@}
+
+```
+```{r tdnn_tuning@}
+
+```
+```{r tdnn_tuning@}
+
+```
+
+
 tcnn.arch.tuning.train_set
 
 So, we can see that this is true for the *training set*:

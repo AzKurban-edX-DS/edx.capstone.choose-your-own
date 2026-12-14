@@ -240,7 +240,6 @@ stopifnot(nrow(x_train) == length(y_train))
 ```{r knn_pca@retrain$setup, include=FALSE}
 stopifnot(file.exists(k_best.nn_pca.model.backup.path))
 k_best.nn_pca.model <- readRDS(k_best.nn_pca.model.backup.path)
-
 ```
 
 The operation starts with [loading the *pretrained model*](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/knn%2Bpca-mcc/2.knn%2Bpca.re-train.best-k.R#L94) tuned on the [previous *Stage*](#knn_pca_mcc.tuning) from the cache:

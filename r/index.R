@@ -647,7 +647,7 @@ if(!file.exists(tdnn_mcc.final.eval_result.file)) {
          keep.source = TRUE)
 }
 
-#### Visualization of Evaluation Results ---------------------------
+#### Visualization of Evaluation Results ---------------------------------------
 
 open_logfile(".tdnn-mcc.visual.eval-results")
 stopifnot(file.exists(tdnn_mcc.final.file,
@@ -700,7 +700,7 @@ put_log("The Tuned DNN-Based MCC Final Model Evaluation Result accuracy: %1",
 
 put_log("Loading Results Table for Tuned DNN MCC Model...")
 tblResults.dnnb <- readRDS(tblResults.dnnb.backup)
-put_log("The Results Table for Tuned DNN MCC Model has been loading from the following file:
+put_log("The Results Table for Tuned DNN MCC Model has been loaded from the following file:
 %1", tblResults.dnnb.backup)
 
 tblResults.tdnn <- tblResults.dnnb |> tblResults.AddRow(method = "Tuned DNN",

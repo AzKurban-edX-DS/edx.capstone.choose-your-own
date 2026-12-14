@@ -13,7 +13,7 @@ start <- put_start_date()
 # https://nextjournal.com/gkoehler/digit-recognition-with-keras
 # ref.bib: DL_R3_E2-S7.3
 
-## Load the Normalized Default Training Set ---------------------------------------------------
+## Load the Normalized Default Training Set ------------------------------------
 put_log("Loading the Training Set of the standardized image data...")
 train_set <- load.train_set(ds.split.train_0.8.backup.path)
 

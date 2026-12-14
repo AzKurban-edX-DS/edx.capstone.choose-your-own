@@ -375,10 +375,6 @@ cnn_mcc.tunable_model <- function(hp,
   return(model)
 }
 
-dnn_mcc.tuner.build_model <- function(hp) {
-  dnn_mcc.tunable_model(hp)
-}
-
 dnn_mcc.tuner.build_model <- function(hp,
                                       input_shape = c(std_img.side, 
                                                       std_img.side),

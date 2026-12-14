@@ -109,6 +109,10 @@ if(!require("bookdown"))
 if(!require("fs"))
   install.packages("fs")
 
+if(!require("webshot2"))
+  install.packages("webshot2")
+
+
 library(pacman)
 
 p_load(conflicted, latex2exp, kableExtra)
@@ -171,6 +175,8 @@ library(doParallel)
 
 library(knitr)
 library(here)
+library(webshot2)
+library(htmlwidgets)
 
 # Importing sqldf
 #library(sqldf)
