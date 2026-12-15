@@ -19,14 +19,14 @@ stopifnot(file.exists(ds.split.train_0.8.backup.path),
 
 start <- put_start_date()
 
-### Prepare a Training Set -----------------------------------------------------
+## Load the Normalized Default Training Set ------------------------------------
 
-put_log("Loading the Training Set...")
+put_log("Loading the Training Set of the standardized image data...")
 
 ds.train <- load.train_set(ds.split.train_0.8.backup.path)
 
-
-put_log("The Training Set has been loaded from the following file:
+put_log("The Training Set of the standardized image data 
+has been loaded from the following file:
 %1", ds.split.train_0.8.backup.path)
 
 x_train <- array_reshape(ds.train$x, 
@@ -41,11 +41,11 @@ y_train <- ds.train$class_groups$classID
 stopifnot(sum(as.character(y_train) != rownames(x_train)) == 0,
           length(y_train) == nrow(x_train))
 
-str(x_train)
-str(y_train)
-
-dim(x_train)
-dim(y_train)
+# str(x_train)
+# str(y_train)
+# 
+# dim(x_train)
+# dim(y_train)
 
 y_train.cat <- to_categorical(y_train)
 colnames(y_train.cat) <- Y.Labels

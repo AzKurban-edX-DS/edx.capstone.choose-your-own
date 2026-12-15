@@ -58,7 +58,7 @@ if(!dir.exists(dnnb_mcc.plots.dat.dir))
 
 In this subsection, we build a simple *DNN-based Basic Multiclass Classifier (DNNB MCC)* model, following an example from the article [MNIST Handwritten Digit Recognition in Keras](https://nextjournal.com/gkoehler/digit-recognition-with-keras)[@DL_R3_E2-S7.3].
 
-In the next subsection, [DNN-Based MCC Model Tuner], we will develop a more advanced version of the *DNNB MCC* model, optimizing it by moving from a base model to a *hyper-tuned one* using the [R Interface for Keras Tuner](https://eagerai.github.io/kerastuneR/) implemented in the [kerastuneR](https://www.rdocumentation.org/packages/kerastuneR/versions/0.1.0.7) package.
+In the next subsection, [DNN-Based MCC Model Tuner], we will develop a more advanced version of the *DNN-Based MCC* model, optimizing it by moving from a base model to a *hyper-tuned one* using the [R Interface for Keras Tuner](https://eagerai.github.io/kerastuneR/) implemented in the [kerastuneR](https://www.rdocumentation.org/packages/kerastuneR/versions/0.1.0.7) package.
 
 ##### The *DNNB MCC* Model Building {#dnnb.build}
 \
@@ -119,11 +119,13 @@ stopifnot(min(y_train) == 0,
           dim(y_train) == nrow(x_train))
 ```
 
+::: { #dnnb.train_set.balanced .sidebar }
 Finally, we have the *balanced training dataset* as follows:
 ```{r dnnb@train_set.load$x_train.balanced, echo=FALSE, output.size="footnotesize"}
 put_log("The Training set is balanced with respect to the set of classes:
 %1", capture.output(print(y.train.groups$groupByClass, n = N.classes)))
 ```
+:::
 
 ###### Define and Train the Model {#dnnb.train}
 \

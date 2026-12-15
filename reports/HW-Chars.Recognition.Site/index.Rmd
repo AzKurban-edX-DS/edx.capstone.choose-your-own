@@ -13,7 +13,7 @@ output:
     latex_engine: xelatex
     df_print: paged
     toc: true
-    toc_depth: 5
+    toc_depth: 6
     fig_caption: true
     keep_tex: true
     css: custom.css

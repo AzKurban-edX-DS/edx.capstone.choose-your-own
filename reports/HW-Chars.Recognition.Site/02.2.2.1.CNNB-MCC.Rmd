@@ -1,4 +1,6 @@
-### Based on *Convolutional Neural Network* (*CNN*-Based) *MCC* Models {#cnn_mcc_models}
+### *Multi-Class Classifier (MCC)* Based on *Convolutional Neural Network (CNN)* {#cnn_mcc_models}
+
+Ultimately, drawing on various sources, including the article [Building a Vision Inspection CNN for an Industrial Application](https://towardsdatascience.com/building-a-vision-inspection-cnn-for-an-industrial-application-138936d7a34a/) by [Ingo Nowitzky](https://towardsdatascience.com/author/ingo.nowitzky/)[@nowitzky2024vision], we decided to develop and explore a convolutional neural network (CNN)-based model.
 
 #### *CNN-based Basic (CNNB) MCC* Model {#cnnb_model}
 
@@ -32,13 +34,16 @@ cnnb_mcc.eval.plots_dat.file <- file.path(cnnb_mcc.plots.dat.dir,
 
 ```
 
+In this subsection, we build a simple *CNN-based Basic Multiclass Classifier (CNNB MCC)* model, following an example from the article [Deep Learning Using `R` with `keras` (CNN)](https://databricks-prod-cloudfront.cloud.databricks.com/public/4027ec902e239c93eaaa8714f173bcfc/2961012104553482/4462572393058129/1806228006848429/latest.html)[@deepLearningRkerasCNN].
+
+In the next subsection, [CNN-Based MCC Model Tuner], we will develop a more advanced version of the *CNN-Based MCC* model, optimizing it by moving from a base model to a *hyper-tuned one* using the [R Interface for Keras Tuner](https://eagerai.github.io/kerastuneR/) implemented in the [kerastuneR](https://www.rdocumentation.org/packages/kerastuneR/versions/0.1.0.7) package.
 
 ##### The Model Building  {#cnnb.build}
+\
 
-The *CNN-Based Basic (CNNB) MCC model building* feature is implemented in the [1.cnnb-mcc.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/1.cnnb-mcc.R) script, which the *orchestrator* script [conditionally invokes](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L777) from its [CNN-Based Basic MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L738-L891) section during execution, provided the operation's cached result does not yet exist.
+The *CNN-Based Basic (CNNB) MCC model building* feature is implemented in the [1.cnnb-mcc.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/1.cnnb-mcc.R) script, which the *orchestrator* script [conditionally invokes](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L888) from its [CNN-Based Basic MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L749-L905s) section during execution, provided the operation's cached result does not yet exist.
 
-
-###### Prepare *Training Set* {#cnnb.train_set.tuning}
+###### Load the *Normalized Default Training Set* {#cnnb.train_set.load}
 \
 
 ###### Define & Train the Model {#cnnb.train}
