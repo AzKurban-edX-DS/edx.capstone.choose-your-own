@@ -339,7 +339,7 @@ The *TDNN MCC best model evaluation* feature is implemented in the [3.tdnn-mcc.f
 Load the [Normalized Default Test Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/dnn-mcc/tuner/3.tdnn-mcc.final.eval.R#L13-L97) extracts the *Test subset* from the *Default Train/Test Set* prepared by the *Default Splitting*, as described above in the [Normalized Training Set Splits](#ds_norm.train_split) section, after loading it from cache.
 
 ::: {.noteblock data-latex=""}
-To evaluate the *Final Tuned DNN Model* model, we use the same dataset as for the [*DNNB MCC* Model](#dnnb.eval.test_set) (as described in the section [The *DNNB MCC* Model Evaluation](#dnnb.eval.test_set) above), so we do not need to describe it again here.
+To evaluate the *Final Tuned DNN Model* model, we use the same dataset as for the [*DNNB MCC* Model](#dnnb.test_set.load) (as described in the section [The *DNNB MCC* Model Evaluation](#dnnb.test_set.load) above), so we do not need to describe it again here.
 :::
 
 ###### Evaluate the *Final Model* {#tdnn.final.eval.do}

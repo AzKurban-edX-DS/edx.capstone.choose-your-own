@@ -107,6 +107,12 @@ header-includes:
 
 ---
 
+Finally, using the custom helper function [print.missclass_image.grid](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L478) (also defined in the [Data Visualization](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L369-L518) section of the [data-helper.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L478) script), the following [line of code](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/2.cnnb-mcc.eval.R#L244) visualizes the mixed-up characters we just obtained: 
+```{r cnnb@eval$errors$visualize}
+print.missclass_image.grid(recg.err.info)
+```
+
+
 
 ```{r, eval=FALSE}
 
