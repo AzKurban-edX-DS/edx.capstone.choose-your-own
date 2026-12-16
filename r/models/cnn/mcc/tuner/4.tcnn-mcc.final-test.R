@@ -7,7 +7,7 @@ open_logfile(".tuner.cnn-mcc.final-model.test")
 stopifnot(file.exists(tcnn_mcc.final.file,
                       final_test.img.std_bin.array.file))
 
-### Preparing a Test Set for the Best Model Final Test -------------------------
+## Prepare the Final Test Set --------------------------------------------------
 put_log("Loading the Test Standardized Image Binary Data array set from the backup file...")
 ftest_set <- readRDS(final_test.img.std_bin.array.file)
 put_log("The Test Standardized Image Binary Data array set has been loaded from the following file:
@@ -33,8 +33,8 @@ rm(x)
 stopifnot(sum(as.character(y.test.groups$classID) != rownames(x_test)) == 0)
 
 y_test <- as.array(as.integer(y.test.groups$classID) - 1)
-str(y_test)
-dim(y_test)
+# str(y_test)
+# dim(y_test)
 
 stopifnot(min(y_test) == 0,
           max(y_test) == N.classes - 1,
@@ -92,7 +92,7 @@ put_log("This imbalanced Test Set is prepared to use for the final testing of th
   invisible(NULL)
 }
 
-### Loading the Pre-trained CNN-based Multiclass Classifier Model --------------
+## Loading the Final (Best) Pretrained Model -----------------------------------
 
 put_log("Loading pre-trained tuned Final MCC Model...")
 
@@ -103,9 +103,9 @@ put_log("The Tuned Final MCC Model has been loaded from the backup file:
 
 put_log("The Tuned Final MCC Model Summary:
 %1", cnn_mcc.final)
-## Evaluating the CNN-based Multiclass Classifier Model ----------------------
+## Perform the Final Test ------------------------------------------------------
 
-put_log("Evaluating the pre-trained Multiclass Classifier model...")
+put_log("Evaluating the TCNN MCC Final Model...")
 start <- put_start_date()
 
 put_log("Evaluating tuned Final CNN MCC Model...")
@@ -135,12 +135,12 @@ colnames(tcnn_mcc.final.eval.result$predicted.probs) <- Y.Labels
 head(tcnn_mcc.final.eval.result$predicted.probs[,1:5])
 
 cnn_preds.ts <- as_tensor(tcnn_mcc.final.eval.result$predicted.probs)
-str(cnn_preds.ts)
+# str(cnn_preds.ts)
 #> <tf.Tensor: shape=(817379, 39), dtype=float64, numpy=…>
 
 cnn_mcc.final.predictions <- cnn_preds.ts |> op_argmax(2)
-str(cnn_mcc.final.predictions)
-cnn_mcc.final.predictions
+# str(cnn_mcc.final.predictions)
+# cnn_mcc.final.predictions
 #> tf.Tensor([13  4 21 ... 19  5  1], shape=(684467), dtype=int32)
 dim(cnn_mcc.final.predictions)
 #> [1] 684467

@@ -47,17 +47,38 @@ tcnn_mcc.final.eval.plots_dat.file <- file.path(cnn_mcc.tuner.plots.dat.dir,
 ##### Two-Step Model Tuning {#cnn_mcc.2step_tuner}
 \
 
+Following the recommendations from the [Tailor the search space](https://keras.io/keras_tuner/guides/tailor_the_search_space/) article of the *Official KerasTuner Guide*, we decided to choose a *sequential two-stage tuning approach: "Architecture first, Learning rate second"*[@invernizzi2019tailor].
+
+::: {.warningblock data-latex=""}
+Unfortunately, we didn't have time to provide more details here due to the [Course Deadline](https://learning.edx.org/course/course-v1:HarvardX+PH125.9x+1T2026/dates). We will update this section later with a detailed description if (and when) we have time for that.
+:::
+
 ###### Tuning the Model *Architecture* {#tcnn.arch.tuning}
 \
 
 The *TCNN MCC model architecture tuning* feature is implemented in the [1.cnn-mcc.arch-tuner.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/tuner/1.cnn-mcc.arch-tuner.R) script, which the *orchestrator* script [conditionally invokes](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L948) from its [CNN-based MCC Model Tuner](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L892-L1180) section during execution, provided the operation's cached result does not yet exist.
 
+::: {.warningblock data-latex=""}
+Unfortunately, we didn't have time to provide more details here due to the [Course Deadline](https://learning.edx.org/course/course-v1:HarvardX+PH125.9x+1T2026/dates). We will update this section later with a detailed description if (and when) we have time for that.
+:::
+
 
 ####### Load *Training Set* {#tcnn.arch.tuning.train_set}
 \
 
+::: {.warningblock data-latex=""}
+Unfortunately, we didn't have time to provide more details here due to the [Course Deadline](https://learning.edx.org/course/course-v1:HarvardX+PH125.9x+1T2026/dates). We will update this section later with a detailed description if (and when) we have time for that.
+:::
+
+
+
 ####### Perform Tuning {#tcnn.arch.tuning.do}
 \
+
+::: {.warningblock data-latex=""}
+Unfortunately, we didn't have time to provide more details here due to the [Course Deadline](https://learning.edx.org/course/course-v1:HarvardX+PH125.9x+1T2026/dates). We will update this section later with a detailed description if (and when) we have time for that.
+:::
+
 
 
 ###### Tuning the Model *Learning Rate* {#tcnn.lr.tuning}
@@ -68,8 +89,17 @@ The *TCNN MCC model learning rate tuning* feature is implemented in the [2.cnn-m
 ####### Load *Training Set* {#tcnn.lr.tuning.train_set}
 \
 
+::: {.warningblock data-latex=""}
+Unfortunately, we didn't have time to provide more details here due to the [Course Deadline](https://learning.edx.org/course/course-v1:HarvardX+PH125.9x+1T2026/dates). We will update this section later with a detailed description if (and when) we have time for that.
+:::
+
+
 ####### Perform Tuning {#tcnn.lr.tuning.do}
 \
+
+::: {.warningblock data-latex=""}
+Unfortunately, we didn't have time to provide more details here due to the [Course Deadline](https://learning.edx.org/course/course-v1:HarvardX+PH125.9x+1T2026/dates). We will update this section later with a detailed description if (and when) we have time for that.
+:::
 
 
 ##### Retraining the *Final Model* {#tcnn.retraining_best}
@@ -80,23 +110,306 @@ The *identification and retraining of the best TCNN MCC model* feature is implem
 ###### Load the *Train/Test Set* {#tcnn.best.retrain.train_set}
 \
 
+::: {.warningblock data-latex=""}
+Unfortunately, we didn't have time to provide more details here due to the [Course Deadline](https://learning.edx.org/course/course-v1:HarvardX+PH125.9x+1T2026/dates). We will update this section later with a detailed description if (and when) we have time for that.
+:::
+
+
 ###### Retrain the *Final Model* {#tcnn.best.retrain}
 \
 
+::: {.warningblock data-latex=""}
+Unfortunately, we didn't have time to provide more details here due to the [Course Deadline](https://learning.edx.org/course/course-v1:HarvardX+PH125.9x+1T2026/dates). We will update this section later with a detailed description if (and when) we have time for that.
+:::
 
-#### TCNN MCC (The *Final Model*): Final Test {#tcnn.final_test}
+
+#### TCNN MCC: *Final Test* of the *Final Model* {#tcnn.final_test}
 
 The *Final Test* of the *best (CNN-based MCC) model* developed in *this Study* is performed using the [4.tcnn-mcc.final-test.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/tuner/4.tcnn-mcc.final-test.R) script, which the *orchestrator* script [conditionally invokes](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L) from its [CNN-based MCC Model Tuner](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L892-L1180) section during execution, provided the operation's cached result does not yet exist.
 
+::: {.warningblock data-latex=""}
+Unfortunately, we didn't have time to provide more details here due to the [Course Deadline](https://learning.edx.org/course/course-v1:HarvardX+PH125.9x+1T2026/dates). We will update this section later with a detailed description if (and when) we have time for that.
+:::
 
-##### Load the *Final Test Set* {#tcnn.final_test_set}
+
+##### Prepare the *Final Test Set* {#tcnn.final_test_set}
 \
 
+The section [Prepare the Final Test Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/tuner/4.tcnn-mcc.final-test.R#L10-L94) prepares the *Validation Dataset* for the *Final Test* of the *Final (Best)* model we have managed to develop in *this Project*. 
 
-##### Perform the *Final Model* {#tcnn.do.final_test}
+```{r tcn@ftest_set$load}
+stopifnot(file.exists(final_test.img.std_bin.array.file))
+ftest_set <- readRDS(final_test.img.std_bin.array.file)
 
+ds.test <-shuffle.rows.x3d(ftest_set$img_dat.array,
+                           ftest_set$file_path.array)
+
+x <- ds.test$x
+x_test.files <- ds.test$x.files
+rm(ftest_set, ds.test)
+
+x_test <- array_reshape(x, c(nrow(x), 
+                             std_img.side, 
+                             std_img.side, 
+                             1))
+
+y.test.groups <- ds.get_classIDs.grouped(x)
+rm(x)
+
+stopifnot(sum(as.character(y.test.groups$classID) != rownames(x_test)) == 0)
+
+y_test <- as.array(as.integer(y.test.groups$classID) - 1)
+
+stopifnot(min(y_test) == 0,
+          max(y_test) == N.classes - 1,
+          dim(y_test) == nrow(x_test))
+
+y_test.cat <- to_categorical(y_test)
+colnames(y_test.cat) <- Y.Labels
+```
+
+```{r tcn@ftest_set$loaded$log, echo=FALSE}
+put_log("This imbalanced Test Set is prepared to use for the final testing of the best model:
+%1", capture.output(print(y.test.groups$groupByClass, n = N.classes)))
+```
+
+As we can see, the dataset we prepared is considerably imbalanced, so we account for this when using it for the *Final Test*.
+
+::: {.warningblock data-latex=""}
+Unfortunately, we didn't have time to provide more details here due to the [Course Deadline](https://learning.edx.org/course/course-v1:HarvardX+PH125.9x+1T2026/dates). We will update this section later with a detailed description if (and when) we have time for that.
+:::
+
+
+
+##### Perform the *Final Test* {#tcnn.do.final_test}
+\
+
+The section [Loading the Final (Best) Pretrained Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/tuner/4.tcnn-mcc.final-test.R#L95-L105) loads the previously trained *Final Mode* from the cache file.
+
+```{r tcnn@final_test$load_model}
+stopifnot(file.exists(tcnn_mcc.final.file))
+cnn_mcc.final <- keras3::load_model(tcnn_mcc.final.file)
+```
+```{r tcnn@final_test$model_loaded$log, echo=FALSE}
+put_log("The Tuned Final MCC Model has been loaded from the backup file:
+%1", tcnn_mcc.final.file)
+```
+Figure \@ref(fig:tcnn-architecture-plot) below presents the *Final Model* architecture.
+
+```{r tcnn@architecture$plot, include=FALSE}
+tcnn_mcc.final |> plot_keras_model(to_file = tcnn_mcc.final.plot_img.file,
+                             show_shapes = TRUE)
+```
+```{r tcnn-architecture-plot, echo=FALSE, out.width="70%", fig.align="center", fig.cap="The Tuned DNN-based MMC Model Architecture"}
+stopifnot(file.exists(tcnn_mcc.final.plot_img.file))
+img <- magick::image_read(tcnn_mcc.final.plot_img.file)
+print(img, info = FALSE)
+```
+
+The section [Perform the Final Test](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/tuner/4.tcnn-mcc.final-test.R#L106-L201) performs the *Final Test* of the *Final* model and saves the result in the cache file:
+```{r tcnn@eval$model_loaded, echo=FALSE}
+put_log("Evaluating the TCNN MCC Final Model...")
+```
+```{r tcnn@eval$no-eval, eval=FALSE}
+tcnn_mcc.final.eval.result <- cnn_mcc.final |> evaluate(x_test, y_test.cat)
+```
+```{r tcnn@eval$do$no-include, include=FALSE}
+tcnn_mcc.final.eval.result <- cnn_mcc.final |> evaluate(x_test, y_test.cat)
+```
+```{r tcnn@eval$result_struct, echo=FALSE}
+put_log("The TCNN MCC Final Model evaluation result:
+%1", capture.output(as.data.frame(tcnn_mcc.final.eval.result)))
+```
+```{r tcnn@eval$predict$do$hidden, include=FALSE}
+tcnn_mcc.final.eval.result$predicted.probs <- cnn_mcc.final |> predict(x_test) 
+```
+```{r tcnn@eval$predict$do$demo, eval=FALSE}
+tcnn_mcc.final.eval.result$predicted.probs <- cnn_mcc.final |> predict(x_test) 
+```
+```{r tcnn@eval$predict$probs}
+colnames(tcnn_mcc.final.eval.result$predicted.probs) <- Y.Labels
+head(tcnn_mcc.final.eval.result$predicted.probs[,1:5])
+```
+```{r tcnn@eval$predict$values.idx}
+cnn_preds.ts <- as_tensor(tcnn_mcc.final.eval.result$predicted.probs)
+cnn_mcc.final.predictions <- cnn_preds.ts |> op_argmax(2)
+cnn.prediction.values.idx <- cnn_mcc.final.predictions$numpy()
+head(cnn.prediction.values.idx)
+```
+```{r tcnn@eval$predict$values}
+tcnn_mcc.final.eval.result$predicted.values <- Y.Labels[cnn.prediction.values.idx]
+head(tcnn_mcc.final.eval.result$predicted.values)
+
+targets.idx <- y_test + 1
+tcnn_mcc.final.eval.result$targets <- Y.Labels[targets.idx]
+```
+```{r tcnn@eval$acc$log, echo=FALSE}
+cnn_mcc.final.accuracy <- mean(cnn.prediction.values.idx == targets.idx)
+put_log("CNN-based Multiclass Classifier Model accuracy: 
+%1", cnn_mcc.final.accuracy)
+```
+```{r tcnn@eval$save-results$no-eval, eval=FALSE}
+put_log("Saving the TCNN MCC Final Model Evaluation Result object...")
+saveRDS(tcnn_mcc.final.eval.result,
+        file = tcnn_mcc.final.eval_result.file)
+```
+```{r tcnn@eval$result_saved$log, echo=FALSE}
+put_log("The TCNN MCC Final Model Evaluation Result object 
+has been saved in the following file:
+  %1", tcnn_mcc.final.eval_result.file)
+```
+
+```{r tcnn@eval$f1macro}
+metric <- metric_f1_score(average = 'macro', name = 'macro_f1', threshold = 0.5)
+metric$update_state(y_test.cat, tcnn_mcc.final.eval.result$predicted.probs)
+result <- metric$result()
+cnn_mcc.final.f1_macro <- result$numpy()
+```
+```{r tcnn@eval$f1macro$log, echo=FALSE}
+put_log("CNN-based Multiclass Classifier Model, Macro F1 Score: 
+%1", cnn_mcc.final.f1_macro)
+```
+```{r tcnn_tuning@final_model$eval$cleanup, include=FALSE}
+rm(x_test,
+   y_test,
+   y_test.cat)
+```
+
+\newpage
+
+##### The *Final Test* Results {#tcnn.eval_results}
+\
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L350) from the [Final Test Results Visualization](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L994-L1197) subsection of the [CNN-Based MCC Model Tuner](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L906-L1197) section of the *orchestrator script* loads the *TCNN MCC model evaluation results* from the cache file:
+```{r tcnn@eval@load_results}
+stopifnot(file.exists(tcnn_mcc.final.eval_result.file))
+tcnn_mcc.final.eval.result <- readRDS(tcnn_mcc.final.eval_result.file)
+```
+```{r tcnn@eval@results_loaded, echo=FALSE}
+put_log("The Tuned CNN-Based MCC Final Model Evaluation Result object 
+has been loaded from the following file:
+%1", tcnn_mcc.final.eval_result.file)
+```
+
+The [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L1048-L1068) below updates and renders the *Result Table* after loading it from cache.
+After that, it re-caches the updated table in the dedicated file:
+```{r tcnn@eval@result_table$load}
+stopifnot(file.exists(tblResults.cnnb.backup))
+tblResults.cnnb <- readRDS(tblResults.cnnb.backup)
+```
+```{r tcnn@eval@result_table$loaded, echo=FALSE}
+put_log("The Summary Table of Results 
+has been loaded from the following file:
+%1", tblResults.cnnb.backup)
+```
+```{r tcnn@eval@result_table$update&show$no-eval, eval=FALSE}
+tblResults.cnnb_f1 <- tblResults.cnnb |> 
+  (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L58}{tblResults.AddColumn.F1Macro}@*)()
+
+tblResults.tcnn <- tblResults.cnnb_f1 |> 
+  (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L42}{tblResults_F1Macro.AddRow}@*)(
+    method = "CNN Tuned (Final Test)",
+    acc_value = tcnn_mcc.final.eval.result$accuracy,
+    loss = tcnn_mcc.final.eval.result$loss,
+    f1_macro = tcnn_mcc.final.eval.result$f1_macro,
+    comment = "Fine-Tuned CNN-based MCC"
+  )
+
+(*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L82}{tblResults.kable}@*)(tblResults.tcnn)
+
+put_log("Saving Results Table for Tuned CNN MCC Model...")
+saveRDS(tblResults.tcnn,
+        file = tblResults.tcnn.backup)
+```
+```{r tcnn@eval@result_table$update&show, echo=FALSE}
+tblResults.cnnb_f1 <- tblResults.cnnb |> 
+  tblResults.AddColumn.F1Macro()
+
+tblResults.tcnn <- tblResults.cnnb_f1 |> 
+  tblResults_F1Macro.AddRow(
+    method = "CNN Tuned (Final Test)",
+    acc_value = tcnn_mcc.final.eval.result$accuracy,
+    loss = tcnn_mcc.final.eval.result$loss,
+    f1_macro = tcnn_mcc.final.eval.result$f1_macro,
+    comment = "Fine-Tuned CNN-based MCC"
+  )
+
+tblResults.kable(tblResults.tcnn)
+
+saveRDS(tblResults.tcnn,
+        file = tblResults.tcnn.backup)
+put_log("The Results Table for Tuned CNN MCC Model 
+has been saved to the following file:
+%1", tblResults.tcnn.backup)
+```
+
+\newpage
+
+###### Visualization of the Results
+\
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L722) prepares the input parameters for the *visualization script* based on the *model evaluation results*:
+```{r tcnn@visulalization$input_params, eval=FALSE}
+#' Initialize the `plots.args` object containing argument values 
+#' for the visualization helper functions being called in the following script 
+#' about to launch:
+plots.args <- 
+  (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L625}{init.plots_args}@*)(
+    targets = tcnn_mcc.final.eval.result$targets,
+      predicted.probabilities = tcnn_mcc.final.eval.result$predicted.probs,
+      predicted.values = tcnn_mcc.final.eval.result$predicted.values,
+      model_type = "Fine-Tuned MCC",
+      alg_name = "CNN",
+      roc.plot_title = "ROC Curves for the TCNN MCC Model",
+      pca.plot_title = "Per-Class Accuracy (PCA) for the TCNN MCC Model",
+      plots_dat.file = tcnn_mcc.final.eval.plots_dat.file,
+      pca.export_img.file_name = "tcnn.final.eval.pca.png",
+      pca.export_img.dir = cnn_mcc.tuner.plots.dat.dir,
+      cm.plot_title = "Confusion Matrix for the TCNN MCC Model",
+      cm.export.img_file = tcnn_mcc.final.eval.conf.mx.img_file,
+      cm.print.image = TRUE
+  )
+```
+```{r tcnn@visulalization$input_params.created, echo=FALSE}
+writeLines("The `plots.args` object of class `modelEvalResultPlotArgs` 
+has been created for use to generate a visual representation 
+of the TCNN MCC model evaluation results.")
+```
+```{r tcnn@visulalization$input_params$hidden, include=FALSE}
+tcnn_pca.export_img.file_name <- "tcnn.final.eval.pca.png"
+
+tcnn_pca.export_img.full_path <- file.path(cnn_mcc.tuner.plots.dat.dir, 
+                                      tcnn_pca.export_img.file_name)
+
+
+stopifnot(file.exists(tcnn_mcc.final.eval.plots_dat.file))
+plots.dat <- readRDS(tcnn_mcc.final.eval.plots_dat.file)
+plots.dat$ROC$plot.logging_off <- TRUE
+plots.args <- plots.dat
+```
+
+Below are the visual presentations of the *Fine-Tuned CNN-Based MCC model Final Test results* produced by the helper script [model-visualization.shared.R](appndx_b.model_visual.shared).
+
+```{r tcnn@visulalization$roc, echo=FALSE}
+plots.dat$ROC <- plot.ROC_curves(plots.args)
+```
+```{r tcnn@visulalization$pca, echo=FALSE, out.width="100%", fig.height=10, fig.align="left" }
+stopifnot(file.exists(tcnn_pca.export_img.full_path))
+img <- magick::image_read(tcnn_pca.export_img.full_path)
+print(img, info = FALSE)
+
+```
+```{r tcnn@visulalization$cm, echo=FALSE, out.width="100%", fig.align="left" }
+stopifnot(file.exists(tcnn_mcc.final.eval.conf.mx.img_file))
+img <- magick::image_read(tcnn_mcc.final.eval.conf.mx.img_file)
+print(img, info = F)
+
+```
 ```{r tcnn@finalize, include=FALSE}
 log_close()
 ```
+
+\newpage
+
 
 
