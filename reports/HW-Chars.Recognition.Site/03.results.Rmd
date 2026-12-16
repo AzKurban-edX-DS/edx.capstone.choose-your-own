@@ -31,3 +31,10 @@ tblResults.Total_kable(tblTotalResults)
 ```
 
 ## The Most Confusing Characters for Recognition
+
+The [Reviewing the Most Frequent Error Results](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L1117-L1197) section analyzes the most error-prone characters in the *project dataset*. 
+
+::: {.warningblock data-latex=""}
+Unfortunately, we didn't have time to provide more details here due to the [Course Deadline](https://learning.edx.org/course/course-v1:HarvardX+PH125.9x+1T2026/dates). We will update this section later with a detailed description if (and when) we have time for that.
+:::
+
