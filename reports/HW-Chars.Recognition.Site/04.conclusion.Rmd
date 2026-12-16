@@ -1,3 +1,44 @@
 # Conclusion
 
+We designed, built and benchmarked an end-to-end multi-class classification pipeline in R for Handwritten Character Recognition (HCR) across 39 classes (0–9, A–Z and #, $, &, @). We used reticulate to integrate R with Python deep learning frameworks (TensorFlow, Keras 3 and Keras Tuner) and so created a fully reproducible, modular pipeline that covered the full range of steps from raw data ingestion through to image standardization, balanced and imbalanced data splits, model tuning and multi-metric evaluation.
+
+## Summary of Findings
+
+Exploratory analysis of the raw Kaggle dataset showed a massive imbalance of classes as well as inconsistent image sizes (some 28x28, some 32x32 pixels). After normalizing all the samples to 28x28, removing the whitespace margins that were of no use and binarising the pixel intensities we saw a significant reduction in memory usage and training time, without losing any of the structural information that would be required to be able to distinguish the characters.
+
+Throughout our experimental progression from Shallow Learning (SL) to Deep Learning (DL) architectures we saw a significant improvement in classification performance as the spatial feature extraction became increasingly expressive:
+
+* **Shallow learning baselines (kNN+PCA and Random Forest):** both models were operating on the flattened 784-feature vectors and achieved 83.17% accuracy (macro F1-score 0.8313) and 82.06% accuracy (macro F1-score 0.8199) respectively on the balanced test set (66,534 images). They're both effective as interpretable baselines of course, but the act of flattening the 2D character matrices means that the local spatial structure of the characters is lost and hence they're not really any good at separating out the fine structural differences.
+* **Dense Neural Networks (DNNB and TDNN):** Moving to a fully connected architecture (i.e. the TDNN) improved the test accuracy from 86.88% (macro F1-score 0.8685) for the baseline DNNB to 88.91% (macro F1-score 0.8889) after hyperparameter tuning. The DNNB's performance was still limited by the fact that the dense layers were processing flattened inputs and so the number of parameters increased very rapidly. The TDNN didn't do anything to explicitly capture the translation invariant nature of the stroke patterns.
+* **Convolutional Neural Networks (CNNB and TCNN):** By reshaping the inputs into (28,28,1) tensors the 2D convolutional layers were able to learn hierarchical spatial features directly from the stroke geometry. The baseline CNNB achieved 92.81% accuracy (macro F1-score 0.9280) and the TCNN with two step optimization of the network architecture and learning rate achieved a balanced test accuracy of 93.56% (macro F1-score 0.9355) at the expense of a significant reduction in training time (from 28.43 minutes for the CNNB to 11.49 minutes for the TCNN).
+
+When retrained on the full imbalanced training set (834,032 images) and evaluated on the held out Validation Set (22,524 images) the final TCNN model achieved 90.24% overall accuracy, a 0.9286 macro F1-score and a 0.9963 micro-averaged ROC AUC, with Per-Class Accuracy (PCA) in excess of 90% for 29 of the 39 classes. The error analysis shows that the remaining misclassifications are all in the visually ambiguous character pairs (I and L, 0 and O, 1 and I, 5 and S, 8 and B, 2 and Z, U and V, C and G) where the cursive and/or rushed handwriting makes the distinction between the characters very difficult even for a human reader.
+
+## Limitations
+
+Several practical constraints shaped the scope of our experiments:
+
+* **Hardware and runtime constraints:** All model training and hyperparameter tuning was done on a single consumer laptop CPU (See appendix C). The TCNN two step tuning workflow took 17.44 hours (over 1,046 minutes). As such the hyperparameter searches for the deep learning models were performed using a 0.1/0.9 “lite” training split (426 samples per class) and single train/test partitions rather than full k-fold cross validation.
+* **Information loss from binarisation and downscaling:** going from 32x32 to 28x28 and converting grayscale intensities to binary values sped up computation, at the cost of losing fine anti-aliased stroke gradients that would have been useful in distinguishing very similar symbols.
+* **Static dataset representation:** the models were trained entirely on static, centrally cropped characters with no synthetic geometric variations. As such, the predictions were quite sensitive to atypical slant, stroke thickness, and cropping offset.
+
+## Future Work
+
+Building on the modular architecture established in this study, several enhancements could further improve recognition accuracy and real-world applicability:
+
+1. **Data Augmentation:** introducing real time affine transforms (small rotations, width/height shifts, zoom and shear) during the CNN training would expose the network to a greater degree of handwriting variation and would therefore be expected to reduce overfitting on the minority classes.
+2. **Grayscale preservation and higher resolution:** Maintain the normalized grayscale pixel intensities ([0,1]) at 32x32 resolution (with GPU or cloud acceleration) to preserve the fine stroke weight cues and allow for much broader hyperparameter exploration.
+3. **Modern CNNS and hybrid architectures** (with residual connections, batch norm, spatial attention etc) as well as ensembleing of the best performing models could go some way to reducing the confusion between structurally similar alphanumeric characters (I/L/1 and 0/O).
+4. **Sequence level recognition:** Extending the single character classifier with some form of segmentation or CTC (Connectionist Temporal Classification) layers would allow for end to end recognition of sequences of characters, words and even whole handwritten documents.
+
+
+
+
+
+
+
+
+
+
+
 
