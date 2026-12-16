@@ -10,9 +10,9 @@ stopifnot(file.exists(cnnb_mcc.file,
 
 start <- put_start_date()
 
-### Preparing a Test Set for the Model Evaluation Job ---------------------------
+## Load the Normalized Default Test Set ----------------------------------------
 
-put_log("Loading the Test Set...")
+put_log("Loading the Test Set of the standardized image data...")
 ds.test <- load.test_set(ds.split.train_0.8.backup.path)
 
 put_log("The Test Set has been loaded from the following file:
@@ -111,10 +111,6 @@ put_log("The Training Set is balanced by the set of Classes:
 rm(ds.test)
 
 ## CNNB MCC Model Evaluation ---------------------------------------------------
-
-cnnb_mcc.eval.result.file <- file.path(data.cnnb_mcc.dir,
-                                       "cnnb_mcc.eval.result.rds")
-
 put_log("Loading the pre-trained CNN-based Multiclass Classifier model...")
 cnnb_mcc <- keras3::load_model(cnnb_mcc.file)
 put_log("The pre-trained CNN-based Multiclass Classifier model 
@@ -199,14 +195,15 @@ put_log("Saving the Multiclass Classifier model Evaluation Results...")
 saveRDS(cnnb_mcc.eval.result,
         file = cnnb_mcc.eval.result.file)
 
-## Review Some Errors --------------------------------------------------------- 
+## Review Some Errors ---------------------------------------------------------- 
 
 # [*] Reference: https://databricks-prod-cloudfront.cloud.databricks.com/public/4027ec902e239c93eaaa8714f173bcfc/2961012104553482/4462572393058129/1806228006848429/latest.html
 
 recg.err.info <- recognition_err.table(cnnb_mcc.eval.result$predicted.values,
                                         cnnb_mcc.eval.result$targets,
                                         x_test.files)
-put_log("First 30 prediction errors:
+
+put_log("The first 30 mixed-up characters are as follows::
 %1", capture.output(head(recg.err.info, n = 30)))
 {
   #    predicted actual                                         file
@@ -244,7 +241,7 @@ put_log("First 30 prediction errors:
 }
 
 # dev.off()
-print.missclass_image.grid(recg.err.info)
+# print.missclass_image.grid(recg.err.info)
 # str(recg.err.info)
 
 ## Finalizing ------------------------------------------------------------------

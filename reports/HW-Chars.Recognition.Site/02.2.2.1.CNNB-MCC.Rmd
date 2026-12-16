@@ -1,4 +1,6 @@
-### Based on *Convolutional Neural Network* (*CNN*-Based) *MCC* Models {#cnn_mcc_models}
+### *Multi-Class Classifier (MCC)* Based on *Convolutional Neural Network (CNN)* {#cnn_mcc_models}
+
+Ultimately, drawing on various sources, including the article [Building a Vision Inspection CNN for an Industrial Application](https://towardsdatascience.com/building-a-vision-inspection-cnn-for-an-industrial-application-138936d7a34a/) by [Ingo Nowitzky](https://towardsdatascience.com/author/ingo.nowitzky/)[@nowitzky2024vision], we decided to develop and explore a convolutional neural network (CNN)-based model.
 
 #### *CNN-based Basic (CNNB) MCC* Model {#cnnb_model}
 
@@ -32,30 +34,490 @@ cnnb_mcc.eval.plots_dat.file <- file.path(cnnb_mcc.plots.dat.dir,
 
 ```
 
+In this subsection, we build a simple *CNN-based Basic Multiclass Classifier (CNNB MCC)* model, following an example from the article [Deep Learning Using `R` with `keras` (CNN)](https://databricks-prod-cloudfront.cloud.databricks.com/public/4027ec902e239c93eaaa8714f173bcfc/2961012104553482/4462572393058129/1806228006848429/latest.html)[@deepLearningRkerasCNN].
+
+In the next subsection, [CNN-Based MCC Model Tuner], we will develop a more advanced version of the *CNN-Based MCC* model, optimizing it by moving from a base model to a *hyper-tuned one* using the [R Interface for Keras Tuner](https://eagerai.github.io/kerastuneR/) implemented in the [kerastuneR](https://www.rdocumentation.org/packages/kerastuneR/versions/0.1.0.7) package.
 
 ##### The Model Building  {#cnnb.build}
-
-The *CNN-Based Basic (CNNB) MCC model building* feature is implemented in the [1.cnnb-mcc.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/1.cnnb-mcc.R) script, which the *orchestrator* script [conditionally invokes](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L777) from its [CNN-Based Basic MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L738-L891) section during execution, provided the operation's cached result does not yet exist.
-
-
-###### Prepare *Training Set* {#cnnb.train_set.tuning}
 \
+
+The *CNN-Based Basic (CNNB) MCC model building* feature is implemented in the [1.cnnb-mcc.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/1.cnnb-mcc.R) script, which the *orchestrator* script [conditionally invokes](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L888) from its [CNN-Based Basic MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L749-L905s) section during execution, provided the operation's cached result does not yet exist.
+
+###### Load the *Normalized Default Training Set* {#cnnb.train_set.load}
+\
+
+We use the same dataset as for the [*DNNB MCC* Model](#dnnb.train_set.load) (as described in the section The [*DNNB MCC* Model Building](#dnnb.train_set.load) above). Still, this time we have to reshape it, adding a *color channel* to meet the requirements for the *input shape* of the [2D Convolutional layers](https://keras3.posit.co/reference/layer_conv_2d.html), which we use in our *CNN-based models*, as explained in the *3.2 Data preprocessing* section of the [Deep Learning Using R with keras (CNN)](https://databricks-prod-cloudfront.cloud.databricks.com/public/4027ec902e239c93eaaa8714f173bcfc/2961012104553482/4462572393058129/1806228006848429/latest.html) article[@deepLearningRkerasCNN].
+
+```{r cnnb@train_set.load$setup, include=FALSE}
+stopifnot(file.exists(ds.split.train_0.8.backup.path))
+ds.train <- load.train_set(ds.split.train_0.8.backup.path)
+```
+
+The script section [Load the Normalized Default Training Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/1.cnnb-mcc.R#L22-L135) extracts the *Training subset* from the *Default Train/Test Set* prepared by the *Default Splitting*, as described above in the [Normalized Training Set Splits](#ds_norm.train_split) section, after loading it from cache.
+
+::: {.noteblock data-latex=""}
+As with the [*DNNB MCC* model](#dnnb.train_set.load), this is performed by the custom function [load.train_set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L251) defined in the [Data Loading](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L5-L291) section of the [data-helper.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L251) script, which is executed from the [client script code](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/1.cnnb-mcc.R#L26).
+:::
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/1.cnnb-mcc.R#L24-L40) loads and reshapes the *training dataset* as needed:
+```{r cnnb@train_set.load, eval=FALSE}
+## Load Default Training Set
+put_log("Loading the Training Set of the standardized image data...")
+ds.train <- (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L251}{load.train_set}@*)(ds.split.train_0.8.backup.path)
+
+```
+```{r cnnb@train_set.loaded, echo=FALSE,  output.size="footnotesize"}
+put_log("The Training Set of the standardized image data 
+has been loaded from the following file:
+%1", ds.split.train_0.8.backup.path)
+```
+```{r cnnb@load.train_set$xy_train}
+x_train <- array_reshape(ds.train$x, 
+                         c(nrow(ds.train$x), 
+                           std_img.side, 
+                           std_img.side, 
+                           1L))
+
+y_train <- ds.train$class_groups$classID
+```
+```{r cnnb@train_set.load$y_train.struct, echo=FALSE, output.size="footnotesize"}
+put_log("The `y_train` object data structure 
+(contains the set of Target Labels):
+%1", capture.output(str(y_train)))
+```
+
+Next, the [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/1.cnnb-mcc.R#L41) below verifies the *Train Set* consistency:
+```{r cnnb@train_set.load$train_set$verify}
+stopifnot(sum(as.character(y_train) != rownames(x_train)) == 0,
+          length(y_train) == nrow(x_train))
+```
+
+In *this model*, we use the [categorical crossentropy loss function](https://keras3.posit.co/reference/loss_categorical_crossentropy.html), so, as explained in [this article](https://keras3.posit.co/reference/to_categorical.html), we also need to convert a *class vector of target values* (`y_test` in our case) to *binary class matrix*[@keras3-sparse-categorical-crossentropy;@keras3-to-categorical].
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/1.cnnb-mcc.R#L50) performs this operation:
+```{r cnnb@y_train$to_categorical$do}
+y_train.cat <- to_categorical(y_train)
+colnames(y_train.cat) <- Y.Labels
+
+head(y_train.cat)
+```
+```{r cnnb@y_train$to_categorical$done, echo=FALSE,  output.size="footnotesize"}
+put_log("The Class Labels vector has been converted 
+to a categorical matrix with the following dimensions:
+%1", capture.output(dim(y_train.cat)))
+```
+
+Finally, we have the *training dataset* balanced the same way as for the [*DNNB MCC* model](#dnnb.train_set.balanced).
 
 ###### Define & Train the Model {#cnnb.train}
 \
 
+```{r cnnb@train$setup, include=FALSE}
+stopifnot(file.exists(cnnb_mcc.train_history.file,
+                      cnnb_mcc.file))
+cnnb_mcc.train_history <- readRDS(cnnb_mcc.train_history.file)
+```
+
+Section [Defining & Compiling the model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/1.cnnb-mcc.R#L137-L187) defines and compiles the *CNNB MCC* model. The following *code snippet performs the operation: 
+```{r cnnb@define&compile}
+cnnb_mcc.inputs <- layer_input(shape = shape(std_img.side, 
+                                             std_img.side, 
+                                             1L))
+cnnb_mcc.outputs <- cnnb_mcc.inputs |>
+  layer_conv_2d(filters = 32L,
+                kernel_size = c(3L, 3L), 
+                # strides = list(1L, 1L),
+                activation = "relu") |>
+  # layer_max_pooling_2d() |>
+  layer_max_pooling_2d(pool_size = c(2, 2)) |>
+  # layer_dropout(rate = 0.25) |>
+  layer_conv_2d(filters = 64L, 
+                kernel_size = c(3L, 3L),
+                # strides = list(1L, 1L),
+                activation = "relu") |>
+  # layer_max_pooling_2d() |>
+  layer_max_pooling_2d(pool_size = c(2L, 2L)) |>
+  layer_dropout(rate = 0.25) |>
+  layer_flatten() |>
+  layer_dense(units = 128L, activation = "relu") |>
+  layer_dropout(rate = 0.5) |>
+  layer_dense(units = N.classes, activation = "softmax")
+
+
+cnnb_mcc <- keras_model(cnnb_mcc.inputs, cnnb_mcc.outputs)
+
+# Similar to DNN model, we need to compile the defined CNN model. [*]
+# Compile model
+cnnb_mcc |> compile(
+  loss = loss_categorical_crossentropy,
+  optimizer = keras3::optimizer_adamax(0.01),
+  metrics = c('accuracy')
+)
+
+```
+
+Figure \@ref(fig:cnnb-architecture-plot) below presents the *CNNB MCC* model architecture.
+
+```{r cnnb@architecture$plot, include=FALSE}
+cnnb_mcc |> plot_keras_model(to_file = cnnb_mcc.plot_img.file,
+                             show_shapes = TRUE)
+```
+```{r cnnb-architecture-plot, echo=FALSE, out.width="70%", fig.align="center", fig.cap="The CNN-based Basic MMC Model Architecture"}
+stopifnot(file.exists(cnnb_mcc.plot_img.file))
+img <- magick::image_read(cnnb_mcc.plot_img.file)
+print(img, info = F)
+```
+
+\
+
+The [Training the Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/1.cnnb-mcc.R#L159-L218) section implements the *model training* feature.
+The following *code snippet* below trains the model and saves it, along with the training history, to the corresponding backup files on disk:
+```{r cnnb@train$demo, eval=FALSE}
+cnnb_mcc.callbacks <- list(
+  callback_early_stopping(patience = 3, monitor = 'val_accuracy'),
+  callback_model_checkpoint(filepath = cnnb_mcc.checkpoint.file.tmpl,
+                            monitor = "val_loss",
+                            mode = max,
+                            save_best_only = TRUE,
+                            verbose = 1)#,
+)
+
+put_log("Training the CNN-based Multiclass Classifier (CNN MCC) Model...")
+start <- put_start_date()
+
+cl <- makeCluster(N_pcCores)
+registerDoParallel(cl)
+
+# Train model
+cnnb_mcc.train_history <- cnnb_mcc |> 
+  fit(x_train, 
+      y_train.cat,
+      epochs = cnnb_mcc.epochs,
+      # batch_size = cnnb_mcc.batch_size,
+      callbacks = cnnb_mcc.callbacks,
+      validation_split = cnnb_mcc.vld_split
+      #validation_data = tuple(x_test, y_test.cat)
+  )
+
+stopCluster(cl)
+stopImplicitCluster()
+```
+```{r cnnb@train$save_model$demo, eval=FALSE}
+put_log("Saving the pre-trained CNN MCC Model...")
+keras3::save_model(cnnb_mcc,
+                   filepath = cnnb_mcc.file,
+                   overwrite = TRUE)
+```
+```{r cnnb@train$model_saved, echo=FALSE}
+put_log("The CNN MCC has been trained 
+and saved in the following file:
+  %1", cnnb_mcc.file)
+```
+```{r cnnb@train$save_history$demo, eval=FALSE}
+put_log("Saving the CNN MCC Model History...")
+saveRDS(cnnb_mcc.train_history,
+        file = cnnb_mcc.train_history.file)
+```
+```{r cnnb@train_history$saved, echo=FALSE}
+put_log("The CNN MCC Model History has been trained 
+and saved in the following file:
+  %1", cnnb_mcc.train_history.file)
+```
+
+
+Figure \@ref(fig:cnnb-train-history-plot) below provides a visual presentation of the *CNNB MCC* model's training history.
+
+```{r cnnb-train-history-plot, echo=FALSE, fig.cap="The CNN-based Basic MMC Model Train History"}
+plot(cnnb_mcc.train_history)
+```
+
+\newpage
+
 ##### The *CNNB MCC* Model Evaluation {#cnnb.evaluation}
+\
+
+```{r cnnb@eval$setup, include=FALSE}
+stopifnot(file.exists(cnnb_mcc.file,
+                      ds.split.train_0.8.backup.path))
+
+ds.test <- load.test_set(ds.split.train_0.8.backup.path)
+```
+
+
 
 The *CNNB MCC model evaluation* feature is implemented in the [2.cnnb-mcc.eval.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/2.cnnb-mcc.eval.R) script, which the *orchestrator* script [conditionally invokes](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L785) from its [CNN-Based Basic MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L738-L891) section during execution, provided the operation's cached result does not yet exist.
 
 
-
-###### Prepare *Test Set* {#cnnb.eval.test_set}
+###### Load the *Normalized Default Test Set* {#cnnb.test_set.load}
 \
 
-###### Evaluate the Pre-trained Model {#cnnb.best.eval}
+As with the [Training Set](#cnnb.train_set.load), we use the same dataset as for the [DNNB MCC Model](#dnnb.test_set.load) (as described in the [*DNNB MCC* Model Evaluation](#dnnb.test_set.load) section above). We also have to reshape it, *adding a color channel* as we do for the [Training Set](#cnnb.train_set.load), to meet the requirements for the input shape of the [2D Convolutional layers](https://keras3.posit.co/reference/layer_conv_2d.html), as explained in the *3.2 Data preprocessing* section of the [Deep Learning Using R with keras (CNN)](https://databricks-prod-cloudfront.cloud.databricks.com/public/4027ec902e239c93eaaa8714f173bcfc/2961012104553482/4462572393058129/1806228006848429/latest.html) article [we mentioned](#cnnb.train_set.load) above[@deepLearningRkerasCNN].
+
+The script section [Load the Normalized Default Test Set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/2.cnnb-mcc.eval.R#L13-L112) extracts the *Test subset* from the *Default Test/Test Set* prepared by the *Default Splitting*, as described above in the [Normalized Test Set Splits](#ds_norm.test_split) section, after loading it from cache.
+
+::: {.noteblock data-latex=""}
+As with the [*DNNB MCC* model](#dnnb.test_set.load), this is performed by the custom function [load.test_set](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L251) defined in the [Data Loading](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L5-L291) section of the [data-helper.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L251) script, which is executed from the [client script code](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/2.cnnb-mcc.eval.R#L26).
+:::
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/2.cnnb-mcc.eval.R#L24-L40) loads and reshapes the *test dataset* as needed:
+```{r cnnb@test_set.load, eval=FALSE}
+## Load the Normalized Default Test Set
+put_log("Loading the Test Set 
+of the standardized image data...")
+ds.test <- (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L256}{load.test_set}@*)(ds.split.train_0.8.backup.path)
+```
+```{r cnnb@test_set.loaded, echo=FALSE,  output.size="footnotesize"}
+put_log("The Test Set of the standardized image data 
+has been loaded from the following file:
+%1", ds.split.train_0.8.backup.path)
+```
+```{r cnnb@load.test_set$xy_test}
+x_test <- array_reshape(ds.test$x, 
+                   c(nrow(ds.test$x), 
+                     std_img.side, 
+                     std_img.side, 
+                     1L))
+
+y_test <- ds.test$class_groups$classID
+```
+```{r cnnb@test_set.load$y_test.struct, echo=FALSE, output.size="footnotesize"}
+put_log("The `y_test` object data structure 
+(contains the set of Target Labels):
+%1", capture.output(str(y_test)))
+```
+
+Next, the [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/2.cnnb-mcc.eval.R#L41) below verifies the *Test Set* consistency:
+```{r cnnb@test_set.load$test_set$verify}
+stopifnot(sum(as.character(y_test) != rownames(x_test)) == 0,
+          length(y_test) == nrow(x_test))
+```
+
+As with the [Training Set](#cnnb.test_set.load), we use the [categorical crossentropy loss function](https://keras3.posit.co/reference/loss_categorical_crossentropy.html), so, as explained above in the [Load the *Normalized Default Test Set*](#cnnb.test_set.load) section, we need to convert the *target class vector* (`y_test` in our case) into a *binary class matrix* as well[@keras3-sparse-categorical-crossentropy; @keras3-to-categorical].
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/2.cnnb-mcc.eval.R#L41-L49) performs this operation:
+```{r cnnb@y_test$to_categorical$do}
+y_test.cat <- to_categorical(y_test)
+colnames(y_test.cat) <- Y.Labels
+
+head(y_test.cat)
+```
+```{r cnnb@y_test$to_categorical$done, echo=FALSE,  output.size="footnotesize"}
+put_log("The Class Labels vector has been converted 
+to a categorical matrix with the following dimensions:
+%1", capture.output(dim(y_test.cat)))
+```
+
+Finally, we have the *test dataset* balanced the same way as for the [*DNNB MCC* model](#dnnb.test_set.balanced).
+
+###### Evaluate the Pre-trained Model {#cnnb.evaluate}
 \
 
+```{r cnnb@eval$setup, include=FALSE}
+```
+
+The [CNNB MCC Model Evaluation](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/2.cnnb-mcc.eval.R#L113-L197) section implements the pretrained model evaluation feature. The following *code snippet* loads the pretrained model, evaluates it, and saves the results to the cache file:
+```{r cnnb@eval@loading_model$log, echo=FALSE}
+put_log("Loading pre-trained CNNB MCC Model...")
+```
+```{r cnnb@eval$load_model}
+stopifnot(file.exists(cnnb_mcc.file))
+cnnb_mcc <- keras3::load_model(cnnb_mcc.file)
+```
+```{r cnnb@eval$model_loaded, echo=FALSE}
+put_log("The pre-trained CNN-based Multiclass Classifier model 
+has been loaded from the following backup file:
+%1", cnnb_mcc.file)
+
+put_log("Evaluating the pre-trained CNNB MCC Model...")
+```
+```{r cnnb@eval$no-eval, eval=FALSE}
+cnnb_mcc.eval.result <- cnnb_mcc |> evaluate(x_test, y_test.cat)
+```
+```{r cnnb@eval$do$no-include, include=FALSE}
+cnnb_mcc.eval.result <- cnnb_mcc |> evaluate(x_test, y_test.cat)
+```
+```{r cnnb@eval$result_struct, echo=FALSE}
+put_log("The CNN-Based Basic MCC Model 
+evaluation result:
+%1", capture.output(as.data.frame(cnnb_mcc.eval.result)))
+
+```
+```{r cnnb@eval$predict$do}
+cnnb_mcc.eval.result$predicted.probs <- cnnb_mcc |> predict(x_test) 
+colnames(cnnb_mcc.eval.result$predicted.probs) <- Y.Labels
+head(cnnb_mcc.eval.result$predicted.probs[,1:5])
+
+cnnb_mcc.preds.ts <- as_tensor(cnnb_mcc.eval.result$predicted.probs)
+cnnb_mcc.predictions <- cnnb_mcc.preds.ts |> op_argmax(2)
+cnnb_mcc.prediction.values.idx <- cnnb_mcc.predictions$numpy()
+head(cnnb_mcc.prediction.values.idx)
+
+cnnb_mcc.eval.result$predicted.values <- Y.Labels[cnnb_mcc.prediction.values.idx]
+cnnb_mcc.eval.result$targets <- y_test
+
+head(cnnb_mcc.eval.result$predicted.values)
+```
+```{r cnnb@eval$acc$log, echo=FALSE}
+cnnb_mcc.accuracy <- 
+  mean(cnnb_mcc.eval.result$predicted.values == cnnb_mcc.eval.result$targets)
+
+put_log("CNN-based Basic MCC model accuracy: 
+%1", cnnb_mcc.accuracy)
+```
+```{r cnnb@eval$save-results$no-eval, eval=FALSE}
+put_log("Saving the CNN-Based Basic MCC Model  
+Evaluation Result object...")
+saveRDS(cnnb_mcc.eval.result,
+        file = cnnb_mcc.eval.result.file)
+```
+```{r cnnb@eval$result_saved$log, echo=FALSE}
+stopifnot(file.exists(cnnb_mcc.eval.result.file))
+
+put_log("The CNN-Based Basic MCC Model  
+Evaluation Result object has been trained 
+and saved to the following file:
+  %1", cnnb_mcc.eval.result.file)
+```
+
+Now, using the custom helper function [recognition_err.table](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L410) (defined in the [Data Visualization](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L369-L518) section of the [data-helper.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/data-helper.R#L410) script), let’s determine which characters were mixed up.
+
+The following *code snippet* from the [Review Some Errors](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/models/cnn/mcc/basic/2.cnnb-mcc.eval.R#L198-L246) section performs this operation:
+```{r cnnb@eval$errors}
+recg.err.info <- recognition_err.table(cnnb_mcc.eval.result$predicted.values,
+                                        cnnb_mcc.eval.result$targets,
+                                        x_test.files)
+```
+```{r cnnb@eval$errors$log, echo=FALSE}
+put_log("The first 30 mixed-up characters are as follows::
+%1", capture.output(head(recg.err.info, n = 30)))
+```
+
+##### The *CNNB MCC* Evaluation Results {#cnnb.eval_results}
+\
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L350) from the [Visualization of Evaluation Results](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L804-L905) subsection of the [CNN-Based Basic MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L749-L905) section of the *orchestrator script* loads the *CNNB MCC model evaluation results* from the cache file:
+```{r cnnb@eval@load_results}
+stopifnot(file.exists(cnnb_mcc.eval.result.file))
+cnnb_mcc.eval.result <- readRDS(cnnb_mcc.eval.result.file)
+```
+```{r cnnb@eval@results_loaded, echo=FALSE}
+put_log("The CNNB MCC Model Evaluation Result object 
+has been loaded from the following file::
+%1", cnnb_mcc.eval.result.file)
+
+put_log("The CNNB MCC Model Evaluation Result accuracy: %1", 
+        cnnb_mcc.eval.result$accuracy)
+```
+The [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L246) below updates and renders the *Result Table* after loading it from cache.
+After that, it re-caches the updated table in the dedicated file:
+```{r cnnb@eval@result_table$load}
+stopifnot(file.exists(tblResults.tdnn.backup))
+tblResults.tdnn <- readRDS(tblResults.tdnn.backup)
+```
+```{r cnnb@eval@result_table$loaded, echo=FALSE}
+put_log("The Results Table for `TDNN MCC` Model 
+has been loading from the following file:
+%1", tblResults.tdnn.backup)
+```
+
+```{r cnnb@eval@result_table$update&show$no-eval, eval=FALSE}
+
+tblResults.cnnb <- tblResults.tdnn |> 
+  (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L19}{tblResults.AddRow}@*)(
+    method = "CNN Basic",
+    acc_value = cnnb_mcc.eval.result$accuracy,
+    loss = cnnb_mcc.eval.result$loss,
+    comment = "Convolutional Neural Network (CNN) Based Basic MCC."
+  )
+
+(*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L82}{tblResults.kable}@*)(tblResults.cnnb)
+
+put_log("Saving Results Table for `CNNB MCC` Model...")
+saveRDS(tblResults.cnnb,
+        file = tblResults.cnnb.backup)
+```
+```{r cnnb@eval@result_table$update&show, echo=FALSE}
+
+tblResults.cnnb <- tblResults.tdnn |> tblResults.AddRow(method = "CNN Basic",
+                                                        acc_value = cnnb_mcc.eval.result$accuracy,
+                                                        loss = cnnb_mcc.eval.result$loss,
+                                                        comment = "Convolutional Neural Network (CNN) Based Basic MCC.")
+tblResults.kable(tblResults.cnnb)
+
+saveRDS(tblResults.cnnb,
+        file = tblResults.cnnb.backup)
+
+put_log("The Results Table for `CNNB MCC` Model 
+has been saved to the following file:
+%1", tblResults.cnnb.backup)
+```
+
+\newpage
+
+###### Visualization of the Results
+\
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L875) prepares the input parameters for the *visualization script* based on the *model evaluation results*:
+```{r cnnb@visulalization$input_params, eval=FALSE}
+#' Initialize the `plots.args` object containing argument values 
+#' for the visualization helper functions being called in the following script 
+#' about to launch:
+plots.args <- 
+  (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L625}{init.plots_args}@*)(
+    targets = cnnb_mcc.eval.result$targets,
+    predicted.probabilities = cnnb_mcc.eval.result$predicted.probs,
+    predicted.values = cnnb_mcc.eval.result$predicted.values,
+    plots_dat.file = cnnb_mcc.eval.plots_dat.file,
+    model_type = "Basic MCC",
+    alg_name = "CNN",
+    roc.plot_title = "ROC Curves for the CNNB MCC Model",
+    pca.plot_title = "Per-Class Accuracy (PCA) for the CNNB MCC Model",
+    pca.export_img.file_name = "cnnb-mcc.eval.pca.png",
+    pca.export_img.dir = cnnb_mcc.plots.dat.dir,
+    cm.plot_title = "Confusion Matrix for the CNNB MCC Model",
+    cm.export.img_file = cnnb_mcc.eval.cm_img.file,
+    cm.print.image = TRUE
+    )
+```
+```{r cnnb@visulalization$input_params.created, echo=FALSE}
+writeLines("The `plots.args` object of class `modelEvalResultPlotArgs` 
+has been created for use to generate a visual representation 
+of the CNNB MCC model evaluation results.")
+```
+```{r cnnb@visulalization$input_params$hidden, include=FALSE}
+cnnb_pca.export_img.file_name <- "cnnb-mcc.eval.pca.png"
+
+cnnb_pca.export_img.full_path <- file.path(cnnb_mcc.plots.dat.dir, 
+                                      cnnb_pca.export_img.file_name)
+
+
+stopifnot(file.exists(cnnb_mcc.eval.plots_dat.file))
+plots.dat <- readRDS(cnnb_mcc.eval.plots_dat.file)
+plots.dat$ROC$plot.logging_off <- TRUE
+plots.args <- plots.dat
+```
+
+Below are the visual presentations of the *CNN MCC model evaluation results* produced by the helper script [model-visualization.shared.R](appndx_b.model_visual.shared).
+
+```{r cnnb@visulalization$roc, echo=FALSE}
+plots.dat$ROC <- plot.ROC_curves(plots.args)
+```
+```{r cnnb@visulalization$pca, echo=FALSE, out.width="100%", fig.height=10, fig.align="left" }
+stopifnot(file.exists(cnnb_pca.export_img.full_path))
+img <- magick::image_read(cnnb_pca.export_img.full_path)
+print(img, info = FALSE)
+
+```
+```{r cnnb@visulalization$cm, echo=FALSE, out.width="100%", fig.align="left" }
+stopifnot(file.exists(cnnb_mcc.eval.cm_img.file))
+img <- magick::image_read(cnnb_mcc.eval.cm_img.file)
+print(img, info = F)
+
+```
+
+
+
+\newpage
 
 ```{r cnnb@finalize, include=FALSE}
 log_close()
