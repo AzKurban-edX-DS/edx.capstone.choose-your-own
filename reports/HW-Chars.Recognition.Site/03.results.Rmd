@@ -1,4 +1,33 @@
 # Results
 
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L1071-L1082) loads from the cache and summarizes the results from *our study*. After that, it puts the results into the *Total Result Table* and includes the table in *this Report*:
+```{r results@summary$demo, eval=FALSE}
+if(!exists("tblResults.tcnn")) {
+  put_log("Loading Results Table for `TCNN MCC` Model...")
+  tblResults.tcnn <- readRDS(tblResults.tcnn.backup)
+  put_log("The Results Table for `TCNN MCC` Model has been loading from the following file:
+%1", tblResults.tcnn.backup)
+}
+
+# Total Results Table:
+tblTotalResults <- tblResults.tcnn |> 
+  (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L63}{tblResults.AddDiffColumn}@*)()
+
+(*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L111}{tblResults.Total_kable}@*)(tblTotalResults)
+```
+
+
+The final results of *this Project* are presented in the table below:
+```{r results@summary$do, echo=FALSE }
+  stopifnot(file.exists(tblResults.tcnn.backup))
+  tblResults.tcnn <- readRDS(tblResults.tcnn.backup)
+  put_log("The Results Table for `TCNN MCC` Model has been loading from the following file:
+%1", tblResults.tcnn.backup)
+
+tblTotalResults <- tblResults.tcnn |> 
+  tblResults.AddDiffColumn()
+
+tblResults.Total_kable(tblTotalResults)
+```
 
 ## The Most Confusing Characters for Recognition

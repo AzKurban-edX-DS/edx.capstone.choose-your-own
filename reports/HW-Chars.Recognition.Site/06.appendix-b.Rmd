@@ -33,36 +33,61 @@ The code in this Section automatically checks for required `R` packages across m
 ### [Load Libraries & resolve conflicts](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/setup.R#L86-L167) Section  
 \
 
+::: {.warningblock data-latex=""}
+Unfortunately, we didn't have time to provide more details here due to the [Course Deadline](https://learning.edx.org/course/course-v1:HarvardX+PH125.9x+1T2026/dates). We will update this section later with a detailed description if (and when) we have time for that.
+:::
+
 
 
 ### [Load Logging Helper Functions](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/setup.R#L168-L177) Section  
 \
 
+::: {.warningblock data-latex=""}
+Unfortunately, we didn't have time to provide more details here due to the [Course Deadline](https://learning.edx.org/course/course-v1:HarvardX+PH125.9x+1T2026/dates). We will update this section later with a detailed description if (and when) we have time for that.
+:::
+
 
 ### [Init Project Directories](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/setup.R#L178-L425) Section  
 \
+
+::: {.warningblock data-latex=""}
+Unfortunately, we didn't have time to provide more details here due to the [Course Deadline](https://learning.edx.org/course/course-v1:HarvardX+PH125.9x+1T2026/dates). We will update this section later with a detailed description if (and when) we have time for that.
+:::
 
 
 
 ### [Init Input Data Paths](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/setup.R#L426-L444) Section  
 \
 
+::: {.warningblock data-latex=""}
+Unfortunately, we didn't have time to provide more details here due to the [Course Deadline](https://learning.edx.org/course/course-v1:HarvardX+PH125.9x+1T2026/dates). We will update this section later with a detailed description if (and when) we have time for that.
+:::
+
 
 
 ### [Init Project Script Paths](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/setup.R#L445-L547) Section  
 \
 
+::: {.warningblock data-latex=""}
+Unfortunately, we didn't have time to provide more details here due to the [Course Deadline](https://learning.edx.org/course/course-v1:HarvardX+PH125.9x+1T2026/dates). We will update this section later with a detailed description if (and when) we have time for that.
+:::
 
 
 ### [Load Common Helper Functions](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/setup.R#L548-L557) Section  
 \
+
+::: {.warningblock data-latex=""}
+Unfortunately, we didn't have time to provide more details here due to the [Course Deadline](https://learning.edx.org/course/course-v1:HarvardX+PH125.9x+1T2026/dates). We will update this section later with a detailed description if (and when) we have time for that.
+:::
 
 
 
 ### [Load Data Helper Functions](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/setup.R#L558-L569) Section  
 \
 
-
+::: {.warningblock data-latex=""}
+Unfortunately, we didn't have time to provide more details here due to the [Course Deadline](https://learning.edx.org/course/course-v1:HarvardX+PH125.9x+1T2026/dates). We will update this section later with a detailed description if (and when) we have time for that.
+:::
 
 ### [Load Model Helper Functions](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/setup.R#L570-L581) Section  
 \
@@ -72,10 +97,20 @@ The code in this Section automatically checks for required `R` packages across m
 ### [Load `CNN_MCC.HyperModel` helper class](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/setup.R#L582-L594) Section  
 \
 
+::: {.warningblock data-latex=""}
+Unfortunately, we didn't have time to provide more details here due to the [Course Deadline](https://learning.edx.org/course/course-v1:HarvardX+PH125.9x+1T2026/dates). We will update this section later with a detailed description if (and when) we have time for that.
+:::
+
 
 
 ### [Load `CNN_MCC.HyperParameters` helper class](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/setup.R#L595-L607) Section  
 \
+
+::: {.warningblock data-latex=""}
+Unfortunately, we didn't have time to provide more details here due to the [Course Deadline](https://learning.edx.org/course/course-v1:HarvardX+PH125.9x+1T2026/dates). We will update this section later with a detailed description if (and when) we have time for that.
+:::
+
+
 
 ## [ds.kaggle.download.R](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-scripts/ds.kaggle.download.R) Script {#appndx_b.ds.kaggle.download}
 \
