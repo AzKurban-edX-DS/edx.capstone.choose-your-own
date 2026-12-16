@@ -391,6 +391,134 @@ recg.err.info <- recognition_err.table(cnnb_mcc.eval.result$predicted.values,
 put_log("The first 30 mixed-up characters are as follows::
 %1", capture.output(head(recg.err.info, n = 30)))
 ```
+
+##### The *CNNB MCC* Evaluation Results {#cnnb.eval_results}
+\
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L350) from the [Visualization of Evaluation Results](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L804-L905) subsection of the [CNN-Based Basic MCC Model](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L749-L905) section of the *orchestrator script* loads the *CNNB MCC model evaluation results* from the cache file:
+```{r cnnb@eval@load_results}
+stopifnot(file.exists(cnnb_mcc.eval.result.file))
+cnnb_mcc.eval.result <- readRDS(cnnb_mcc.eval.result.file)
+```
+```{r cnnb@eval@results_loaded, echo=FALSE}
+put_log("The CNNB MCC Model Evaluation Result object 
+has been loaded from the following file::
+%1", cnnb_mcc.eval.result.file)
+
+put_log("The CNNB MCC Model Evaluation Result accuracy: %1", 
+        cnnb_mcc.eval.result$accuracy)
+```
+The [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L246) below updates and renders the *Result Table* after loading it from cache.
+After that, it re-caches the updated table in the dedicated file:
+```{r cnnb@eval@result_table$load}
+stopifnot(file.exists(tblResults.tdnn.backup))
+tblResults.tdnn <- readRDS(tblResults.tdnn.backup)
+```
+```{r cnnb@eval@result_table$loaded, echo=FALSE}
+put_log("The Results Table for `TDNN MCC` Model 
+has been loading from the following file:
+%1", tblResults.tdnn.backup)
+```
+
+```{r cnnb@eval@result_table$update&show$no-eval, eval=FALSE}
+
+tblResults.cnnb <- tblResults.tdnn |> 
+  (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L19}{tblResults.AddRow}@*)(
+    method = "CNN Basic",
+    acc_value = cnnb_mcc.eval.result$accuracy,
+    loss = cnnb_mcc.eval.result$loss,
+    comment = "Convolutional Neural Network (CNN) Based Basic MCC."
+  )
+
+(*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/common-helper.R#L82}{tblResults.kable}@*)(tblResults.cnnb)
+
+put_log("Saving Results Table for `CNNB MCC` Model...")
+saveRDS(tblResults.cnnb,
+        file = tblResults.cnnb.backup)
+```
+```{r cnnb@eval@result_table$update&show, echo=FALSE}
+
+tblResults.cnnb <- tblResults.tdnn |> tblResults.AddRow(method = "CNN Basic",
+                                                        acc_value = cnnb_mcc.eval.result$accuracy,
+                                                        loss = cnnb_mcc.eval.result$loss,
+                                                        comment = "Convolutional Neural Network (CNN) Based Basic MCC.")
+tblResults.kable(tblResults.cnnb)
+
+saveRDS(tblResults.cnnb,
+        file = tblResults.cnnb.backup)
+
+put_log("The Results Table for `CNNB MCC` Model 
+has been saved to the following file:
+%1", tblResults.cnnb.backup)
+```
+
+\newpage
+
+###### Visualization of the Results
+\
+
+The following [code snippet](https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/index.R#L875) prepares the input parameters for the *visualization script* based on the *model evaluation results*:
+```{r cnnb@visulalization$input_params, eval=FALSE}
+#' Initialize the `plots.args` object containing argument values 
+#' for the visualization helper functions being called in the following script 
+#' about to launch:
+plots.args <- 
+  (*@\hlnk{https://github.com/AzKurban-edX-DS/edx.capstone.choose-your-own/blob/main/r/support-functions/models-helper.R#L625}{init.plots_args}@*)(
+    targets = cnnb_mcc.eval.result$targets,
+    predicted.probabilities = cnnb_mcc.eval.result$predicted.probs,
+    predicted.values = cnnb_mcc.eval.result$predicted.values,
+    plots_dat.file = cnnb_mcc.eval.plots_dat.file,
+    model_type = "Basic MCC",
+    alg_name = "CNN",
+    roc.plot_title = "ROC Curves for the CNNB MCC Model",
+    pca.plot_title = "Per-Class Accuracy (PCA) for the CNNB MCC Model",
+    pca.export_img.file_name = "cnnb-mcc.eval.pca.png",
+    pca.export_img.dir = cnnb_mcc.plots.dat.dir,
+    cm.plot_title = "Confusion Matrix for the CNNB MCC Model",
+    cm.export.img_file = cnnb_mcc.eval.cm_img.file,
+    cm.print.image = TRUE
+    )
+```
+```{r cnnb@visulalization$input_params.created, echo=FALSE}
+writeLines("The `plots.args` object of class `modelEvalResultPlotArgs` 
+has been created for use to generate a visual representation 
+of the CNNB MCC model evaluation results.")
+```
+```{r cnnb@visulalization$input_params$hidden, include=FALSE}
+cnnb_pca.export_img.file_name <- "cnnb-mcc.eval.pca.png"
+
+cnnb_pca.export_img.full_path <- file.path(cnnb_mcc.plots.dat.dir, 
+                                      cnnb_pca.export_img.file_name)
+
+
+stopifnot(file.exists(cnnb_mcc.eval.plots_dat.file))
+plots.dat <- readRDS(cnnb_mcc.eval.plots_dat.file)
+plots.dat$ROC$plot.logging_off <- TRUE
+plots.args <- plots.dat
+```
+
+Below are the visual presentations of the *CNN MCC model evaluation results* produced by the helper script [model-visualization.shared.R](appndx_b.model_visual.shared).
+
+```{r cnnb@visulalization$roc, echo=FALSE}
+plots.dat$ROC <- plot.ROC_curves(plots.args)
+```
+```{r cnnb@visulalization$pca, echo=FALSE, out.width="100%", fig.height=10, fig.align="left" }
+stopifnot(file.exists(cnnb_pca.export_img.full_path))
+img <- magick::image_read(cnnb_pca.export_img.full_path)
+print(img, info = FALSE)
+
+```
+```{r cnnb@visulalization$cm, echo=FALSE, out.width="100%", fig.align="left" }
+stopifnot(file.exists(cnnb_mcc.eval.cm_img.file))
+img <- magick::image_read(cnnb_mcc.eval.cm_img.file)
+print(img, info = F)
+
+```
+
+
+
+\newpage
+
 ```{r cnnb@finalize, include=FALSE}
 log_close()
 ```
