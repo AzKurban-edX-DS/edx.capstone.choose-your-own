@@ -73,8 +73,8 @@ The following are essential directories and files of the project:
   - ***CNN MCC:*** *CNN-based MCC*;
 - [HW-Chars.Recognition.Site](reports/HW-Chars.Recognition.Site) folder:
   Directory for the *.RMD Report* files;
-- `capstone.choose-your-own.report.pdf`: (Not implemented yet) The final
-  *.PDF report* - the ultimate product of the project;
+- [capstone-CYO.report.pdf](reports/HW-Chars.Recognition.Site/capstone-CYO.report.pdf):
+  The final *.PDF report* - the ultimate product of the project;
 - ***data*** (local) folder: (automatically created if it does not
   exist, after the first project run) Directory for all the data files
   used in the project.
